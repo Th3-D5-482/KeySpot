@@ -194,6 +194,7 @@ export const BestRoutey = ({
                 text="Easy white-key shape"
                 transposeNumber="+6"
                 transOrCapo="TRANSPOSE"
+                isGuitar = {isGuitar}
               />
             </Pressable>
 
@@ -204,6 +205,7 @@ export const BestRoutey = ({
                 text="Easy white-key shape"
                 transposeNumber="-1"
                 transOrCapo="TRANSPOSE"
+                isGuitar = {isGuitar}
               />
             </Pressable>
 
@@ -214,6 +216,7 @@ export const BestRoutey = ({
                 text="Comfortable hand position"
                 transposeNumber="+4"
                 transOrCapo="TRANSPOSE"
+                isGuitar= {isGuitar}
               />
             </Pressable>
 
@@ -224,6 +227,7 @@ export const BestRoutey = ({
                 text="Comfortable hand position"
                 transposeNumber="+4"
                 transOrCapo="TRANSPOSE"
+                isGuitar= {isGuitar}
               />
             </Pressable>
 
@@ -234,6 +238,7 @@ export const BestRoutey = ({
                 text="Comfortable hand position"
                 transposeNumber="+4"
                 transOrCapo="TRANSPOSE"
+                isGuitar = {isGuitar}
               />
             </Pressable>
           </>
@@ -267,6 +272,7 @@ export const BestRoutey = ({
                 text="Comfortable hand position"
                 transposeNumber="+4"
                 transOrCapo="CAPO FRET"
+                isGuitar ={isGuitar}
               />
             </Pressable>
 
@@ -277,6 +283,7 @@ export const BestRoutey = ({
                 text="Comfortable hand position"
                 transposeNumber="+4"
                 transOrCapo="CAPO FRET"
+                isGuitar ={isGuitar}
               />
             </Pressable>
 
@@ -287,6 +294,7 @@ export const BestRoutey = ({
                 text="Comfortable hand position"
                 transposeNumber="+4"
                 transOrCapo="CAPO FRET"
+                isGuitar ={isGuitar}
               />
             </Pressable>
 
@@ -297,6 +305,7 @@ export const BestRoutey = ({
                 text="Comfortable hand position"
                 transposeNumber="+4"
                 transOrCapo="CAPO FRET"
+                isGuitar ={isGuitar}
               />
             </Pressable>
 
@@ -307,6 +316,7 @@ export const BestRoutey = ({
                 text="Comfortable hand position"
                 transposeNumber="+4"
                 transOrCapo="CAPO FRET"
+                isGuitar ={isGuitar}
               />
             </Pressable>
           </>

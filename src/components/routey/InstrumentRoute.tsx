@@ -3,103 +3,106 @@ import { Ionicons } from '@expo/vector-icons'
 import { Text, View } from 'react-native'
 
 type InstrumentRouteProps = {
-  selected?: boolean
-  title?: string
-  text?: string
-  transposeNumber?: string
-  transOrCapo?: string
+    selected?: boolean
+    title?: string
+    text?: string
+    transposeNumber?: string
+    transOrCapo?: string
+    isGuitar?: boolean
 }
 
 export const InstrumentRoute = ({
-  selected,
-  title,
-  text,
-  transposeNumber,
-  transOrCapo,
+    selected,
+    title,
+    text,
+    transposeNumber,
+    transOrCapo,
+    isGuitar
 }: InstrumentRouteProps) => {
+    const isNegativeTranspose = !isGuitar && transposeNumber?.trim().startsWith('-')
+    const routeColor = isGuitar || isNegativeTranspose ? '#ffc02e' : '#34D399'
 
-  return (
-    <View className="mt-3">
-      <View
-        className={`flex-row border ${
-          selected
-            ? 'border-[#34D399] bg-[#12231E]'
-            : 'border-[#293240] bg-[#151922]'
-        } min-h-[92px] rounded-2xl items-center px-4 py-4`}
-      >
-
-        {/* SELECTION INDICATOR */}
-        <View
-          className={`w-6 h-6 rounded-full border-2 items-center justify-center ${
-            selected
-              ? 'border-[#34D399]'
-              : 'border-[#465366]'
-          }`}
-        >
-          {selected && (
-            <View className="w-3 h-3 rounded-full bg-[#34D399]" />
-          )}
-        </View>
-
-        {/* ROUTE INFORMATION */}
-        <View className="flex-1 ml-4 justify-center">
-
-          <View className="flex-row items-center flex-wrap gap-x-1.5">
-
-            <Text className="text-white text-[17px] font-semibold">
-              Play
-            </Text>
-
-            <Text className="text-white text-[22px] font-extrabold">
-              {title}
-            </Text>
-
-            <Text className="text-white text-[17px] font-semibold">
-              Major
-            </Text>
-
-          </View>
-
-          <Text
-            className="text-[#8491A5] text-[12px] mt-1 leading-4"
-            numberOfLines={2}
-          >
-            {text}
-          </Text>
-
-        </View>
-
-        {/* TRANSPOSE / CAPO */}
-        <View className="items-end justify-center ml-3 min-w-[76px]">
-
-          <Text
-            className="text-[#8491A5] text-[9px] font-bold tracking-[1px]"
-            numberOfLines={1}
-          >
-            {transOrCapo}
-          </Text>
-
-          <View className="flex-row items-center mt-1 gap-1">
-
-            <Text
-              className={`text-[26px] font-extrabold ${
-                selected ? 'text-[#34D399]' : 'text-[#34D399]'
-              }`}
+    return (
+        <View className="mt-3">
+            <View
+                className={`flex-row border ${selected
+                        ? isGuitar
+                            ? 'border-[#98732a] bg-[#282318]'
+                            : 'border-[#34D399] bg-[#12231E]'
+                        : 'border-[#293240] bg-[#151922]'
+                    } min-h-[92px] rounded-2xl items-center px-4 py-4`}
             >
-              {transposeNumber}
-            </Text>
+                {/* SELECTION INDICATOR */}
+                <View
+                    className={`w-6 h-6 rounded-full border-2 items-center justify-center ${isGuitar ?
+                            selected
+                                ? 'border-[#ffc02e]'
+                                : 'border-[#465366]' :
+                            'border-[#34D399]'
+                        }`}
+                >
+                    {selected && (
+                        <View className={`w-3 h-3 rounded-full ${isGuitar ? 'bg-[#ffc02e]' : 'bg-[#34D399]'}`} />
+                    )}
+                </View>
 
-            <Ionicons
-              name="arrow-forward"
-              size={13}
-              color="#34D399"
-            />
+                {/* ROUTE INFORMATION */}
+                <View className="flex-1 ml-4 justify-center">
 
-          </View>
+                    <View className="flex-row items-center flex-wrap gap-x-1.5">
 
+                        <Text className="text-white text-[17px] font-semibold">
+                            Play
+                        </Text>
+
+                        <Text className="text-white text-[22px] font-extrabold">
+                            {title}
+                        </Text>
+
+                        <Text className="text-white text-[17px] font-semibold">
+                            Major
+                        </Text>
+
+                    </View>
+
+                    <Text
+                        className="text-[#8491A5] text-[12px] mt-1 leading-4"
+                        numberOfLines={2}
+                    >
+                        {text}
+                    </Text>
+
+                </View>
+
+                {/* TRANSPOSE / CAPO */}
+                <View className="items-end justify-center ml-3 min-w-[76px]">
+
+                    <Text
+                        className="text-[#8491A5] text-[9px] font-bold tracking-[1px]"
+                        numberOfLines={1}
+                    >
+                        {transOrCapo}
+                    </Text>
+
+                    <View className="flex-row items-center mt-1 gap-1">
+
+                        <Text
+                            className={`text-[26px] font-extrabold ${routeColor === '#ffc02e' ? 'text-[#ffc02e]' : 'text-[#34D399]'}`}
+                        >
+                            {transposeNumber}
+                        </Text>
+
+                        <Ionicons
+                            name="arrow-forward"
+                            size={13}
+                            color={routeColor}
+                        />
+
+                    </View>
+
+                </View>
+
+            </View>
         </View>
-
-      </View>
-    </View>
-  )
+    )
 }
