@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "keyspot-translation-api",
+  "main": "src/i18n/worker.ts",
+  "compatibility_date": "2026-11-29",
+  "workers_dev": true,
+  "kv_namespaces": [
+    {
+      "binding": "TRANSLATION_CACHE"
+    }
+  ]
+}

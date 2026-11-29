@@ -8,6 +8,7 @@ import {
   Text,
   View,
 } from "react-native";
+import { useTranslation } from "@/i18n";
 
 type ChordsDropDownProps = {
   originalKey: string;
@@ -22,7 +23,9 @@ export const ChordsDropDown = ({
   musicalKeys,
   title = "Select Key",
 }: ChordsDropDownProps) => {
+  const { t } = useTranslation();
   const [pickerVisible, setPickerVisible] = useState(false);
+  const dialogTitle = title ?? t("selectKey");
 
   return (
     <View className="w-full">
@@ -32,7 +35,7 @@ export const ChordsDropDown = ({
       <Pressable
         onPress={() => setPickerVisible(true)}
         accessibilityRole="button"
-        accessibilityLabel={`${title}: ${originalKey}`}
+        accessibilityLabel={`${dialogTitle}: ${originalKey}`}
         className="h-[58px] w-full flex-row items-center justify-between rounded-2xl border border-[#252D3A] bg-[#202632] px-4 active:bg-[#252D3A]"
       >
 
@@ -92,11 +95,11 @@ export const ChordsDropDown = ({
               <View className="flex-1">
 
                 <Text className="text-[#F8FAFC] text-[17px] font-extrabold">
-                  {title}
+                  {dialogTitle}
                 </Text>
 
                 <Text className="text-[#8491A5] text-[12px] mt-1">
-                  Choose a musical key
+                  {t("chooseMusicalKey")}
                 </Text>
 
               </View>
@@ -104,7 +107,7 @@ export const ChordsDropDown = ({
               <Pressable
                 onPress={() => setPickerVisible(false)}
                 accessibilityRole="button"
-                accessibilityLabel="Close key selector"
+                accessibilityLabel={t("closeKeySelector")}
                 className="h-9 w-9 items-center justify-center rounded-xl border border-[#252D3A] bg-[#202632]"
               >
 
@@ -200,7 +203,7 @@ export const ChordsDropDown = ({
             <View className="border-t border-[#252D3A] px-5 py-4">
 
               <Text className="text-center text-[#64748B] text-[10px] font-bold tracking-[1.5px]">
-                {musicalKeys.length} AVAILABLE KEYS
+                {t("availableKeys", { count: musicalKeys.length })}
               </Text>
 
             </View>

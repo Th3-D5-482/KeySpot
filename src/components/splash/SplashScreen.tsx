@@ -1,7 +1,10 @@
 
 import { Image, Text, View } from "react-native";
+import { useTranslation } from "@/i18n";
 
 export const SplashScreen = () => {
+  const { t } = useTranslation();
+
   return (
     <View className="flex-1 items-center justify-center bg-[#0F1117]">
 
@@ -35,19 +38,19 @@ export const SplashScreen = () => {
 
         <View className="mt-5 flex-row items-center">
           <Text className="text-[11px] font-bold tracking-[2.5px] text-[#8491A5]">
-            HEAR
+            {t("hear")}
           </Text>
 
           <View className="mx-3 h-1 w-1 rounded-full bg-[#34D399]" />
 
           <Text className="text-[11px] font-bold tracking-[2.5px] text-[#8491A5]">
-            KNOW
+            {t("know")}
           </Text>
 
           <View className="mx-3 h-1 w-1 rounded-full bg-[#34D399]" />
 
           <Text className="text-[11px] font-bold tracking-[2.5px] text-[#8491A5]">
-            PLAY
+            {t("tagPlay")}
           </Text>
         </View>
 
@@ -58,7 +61,7 @@ export const SplashScreen = () => {
       <View className="absolute bottom-12 items-center">
 
         <Text className="text-[9px] font-bold tracking-[2.5px] text-[#64748B]">
-          CRAFTED BY
+          {t("craftedBy")}
         </Text>
 
         <Text className="mt-2 text-[13px] font-bold tracking-[1px] text-[#CBD5E1]">

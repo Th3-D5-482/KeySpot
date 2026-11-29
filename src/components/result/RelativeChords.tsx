@@ -2,6 +2,7 @@ import { Text, View } from "react-native";
 
 import { NOTE_NAMES } from "../features/detection/constants";
 import { getDiatonicChords } from "../features/detection/keys";
+import { useTranslation } from "@/i18n";
 
 type RelativeChordsProps = {
   title: string;
@@ -16,6 +17,7 @@ export const RelativeChords = ({
   subtitle,
   rootKey,
 }: RelativeChordsProps) => {
+  const { t } = useTranslation();
   const keyIndex = NOTE_NAMES.indexOf(rootKey);
   const chords =
     keyIndex === -1
@@ -63,7 +65,7 @@ export const RelativeChords = ({
 
       {chords.length === 0 && (
         <Text className="py-4 text-center text-[11px] text-[#8491A5]">
-          No chords available.
+          {t("noChordsAvailable")}
         </Text>
       )}
     </View>

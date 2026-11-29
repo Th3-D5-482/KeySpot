@@ -1,5 +1,6 @@
 
 import { Header } from '@/components/others/Header'
+import { useTranslation } from '@/i18n'
 import { Ionicons } from '@expo/vector-icons'
 import { Pressable, ScrollView, Text, View } from 'react-native'
 import { Footer } from '../others/Footer'
@@ -40,6 +41,7 @@ export const BestRoutey = ({
   keyboardNGuitarRoute4,
   keyboardNGuitarRoute5,
 }: BestRouteyProps) => {
+  const { t } = useTranslation()
 
   return (
     <View className="flex-1 bg-[#0B0D12]">
@@ -49,7 +51,7 @@ export const BestRoutey = ({
       >
 
         <Header
-          title="Play Your Way"
+          title={t("playYourWay")}
           showBackButton={true}
           onBackFunction={backFunction}
         />
@@ -59,16 +61,16 @@ export const BestRoutey = ({
           <View className="flex-row items-center gap-2">
             <View className="w-1 h-4 bg-[#34D399] rounded-full" />
             <Text className="text-[#34D399] text-xs font-bold tracking-[2px]">
-              ROUTE FINDER
+              {t("routeFinder")}
             </Text>
           </View>
 
           <Text className="text-white text-[32px] font-extrabold leading-[38px]">
-            Reach your detected key
+            {t("reachDetectedKey")}
           </Text>
 
           <Text className="text-[#8491A5] text-[15px] leading-6">
-            Choose your instrument. We&apos;ll find an easy way to play along.
+            {t("chooseInstrument")}
           </Text>
         </View>
 
@@ -88,11 +90,11 @@ export const BestRoutey = ({
 
               <View className="gap-1">
                 <Text className="text-[#A7B5C8] text-xs font-bold tracking-[1px]">
-                  DETECTED KEY
+                  {t("detectedKey")}
                 </Text>
 
                 <Text className="text-[#8491A5] text-xs">
-                  Major scale
+                  {t("majorScale")}
                 </Text>
               </View>
             </View>
@@ -101,7 +103,7 @@ export const BestRoutey = ({
               <View className="w-2 h-2 bg-[#34D399] rounded-full" />
 
               <Text className="text-[#34D399] text-[11px] font-bold tracking-[0.5px]">
-                KEY FOUND
+                {t("keyFound")}
               </Text>
             </View>
 
@@ -121,7 +123,7 @@ export const BestRoutey = ({
               />
 
               <Text className="text-[#34D399] text-sm font-semibold">
-                Ready to play
+                {t("readyToPlay")}
               </Text>
             </View>
 
@@ -135,7 +137,7 @@ export const BestRoutey = ({
             className="flex-1"
             onPress={selectInstrument}
             accessibilityRole="button"
-            accessibilityLabel="Switch instrument"
+            accessibilityLabel={t("switchInstrument")}
           >
             <InstrumentType
               icon={
@@ -145,7 +147,7 @@ export const BestRoutey = ({
                   color={isKeyboard ? '#34D399' : '#8491A5'}
                 />
               }
-              title="Keyboard"
+              title={t("keyboard")}
               selected={isKeyboard}
             />
 
@@ -157,7 +159,7 @@ export const BestRoutey = ({
                   color={isGuitar ? '#34D399' : '#8491A5'}
                 />
               }
-              title="Guitar"
+              title={t("guitar")}
               selected={isGuitar}
             />
           </Pressable>
@@ -171,18 +173,18 @@ export const BestRoutey = ({
 
               <View className="flex-row items-center justify-between">
                 <Text className="text-white text-[22px] font-bold">
-                  Keyboard routes
+                  {t("keyboardRoutes")}
                 </Text>
 
                 <View className="bg-[#202632] rounded-lg px-2.5 py-1">
                   <Text className="text-[#8491A5] text-xs font-semibold">
-                    5 OPTIONS
+                    {t("optionsCount", { count: 5 })}
                   </Text>
                 </View>
               </View>
 
               <Text className="text-[#8491A5] text-sm leading-5">
-                Play a familiar key shape, then transpose your keyboard.
+                {t("keyboardRouteDescription")}
               </Text>
 
             </View>
@@ -191,9 +193,9 @@ export const BestRoutey = ({
               <InstrumentRoute
                 selected={keyboardNGuitarRoute1}
                 title="D"
-                text="Easy white-key shape"
+                text={t("easyWhiteKey")}
                 transposeNumber="+6"
-                transOrCapo="TRANSPOSE"
+                transOrCapo={t("transposeLabel")}
                 isGuitar = {isGuitar}
               />
             </Pressable>
@@ -202,9 +204,9 @@ export const BestRoutey = ({
               <InstrumentRoute
                 selected={keyboardNGuitarRoute2}
                 title="A"
-                text="Easy white-key shape"
+                text={t("easyWhiteKey")}
                 transposeNumber="-1"
-                transOrCapo="TRANSPOSE"
+                transOrCapo={t("transposeLabel")}
                 isGuitar = {isGuitar}
               />
             </Pressable>
@@ -213,9 +215,9 @@ export const BestRoutey = ({
               <InstrumentRoute
                 selected={keyboardNGuitarRoute3}
                 title="E"
-                text="Comfortable hand position"
+                text={t("comfortableHand")}
                 transposeNumber="+4"
-                transOrCapo="TRANSPOSE"
+                transOrCapo={t("transposeLabel")}
                 isGuitar= {isGuitar}
               />
             </Pressable>
@@ -224,9 +226,9 @@ export const BestRoutey = ({
               <InstrumentRoute
                 selected={keyboardNGuitarRoute4}
                 title="E"
-                text="Comfortable hand position"
+                text={t("comfortableHand")}
                 transposeNumber="+4"
-                transOrCapo="TRANSPOSE"
+                transOrCapo={t("transposeLabel")}
                 isGuitar= {isGuitar}
               />
             </Pressable>
@@ -235,9 +237,9 @@ export const BestRoutey = ({
               <InstrumentRoute
                 selected={keyboardNGuitarRoute5}
                 title="E"
-                text="Comfortable hand position"
+                text={t("comfortableHand")}
                 transposeNumber="+4"
-                transOrCapo="TRANSPOSE"
+                transOrCapo={t("transposeLabel")}
                 isGuitar = {isGuitar}
               />
             </Pressable>
@@ -249,18 +251,18 @@ export const BestRoutey = ({
 
               <View className="flex-row items-center justify-between">
                 <Text className="text-white text-[22px] font-bold">
-                  Guitar capo routes
+                  {t("guitarCapoRoutes")}
                 </Text>
 
                 <View className="bg-[#202632] rounded-lg px-2.5 py-1">
                   <Text className="text-[#8491A5] text-xs font-semibold">
-                    5 OPTIONS
+                    {t("optionsCount", { count: 5 })}
                   </Text>
                 </View>
               </View>
 
               <Text className="text-[#8491A5] text-sm leading-5">
-                Keep your open chord shapes. A capo raises the sounding key.
+                {t("guitarRouteDescription")}
               </Text>
 
             </View>
@@ -269,9 +271,9 @@ export const BestRoutey = ({
               <InstrumentRoute
                 selected={keyboardNGuitarRoute1}
                 title="E"
-                text="Comfortable hand position"
+                text={t("comfortableHand")}
                 transposeNumber="+4"
-                transOrCapo="CAPO FRET"
+                transOrCapo={t("capoFretLabel")}
                 isGuitar ={isGuitar}
               />
             </Pressable>
@@ -280,9 +282,9 @@ export const BestRoutey = ({
               <InstrumentRoute
                 selected={keyboardNGuitarRoute2}
                 title="E"
-                text="Comfortable hand position"
+                text={t("comfortableHand")}
                 transposeNumber="+4"
-                transOrCapo="CAPO FRET"
+                transOrCapo={t("capoFretLabel")}
                 isGuitar ={isGuitar}
               />
             </Pressable>
@@ -291,9 +293,9 @@ export const BestRoutey = ({
               <InstrumentRoute
                 selected={keyboardNGuitarRoute3}
                 title="E"
-                text="Comfortable hand position"
+                text={t("comfortableHand")}
                 transposeNumber="+4"
-                transOrCapo="CAPO FRET"
+                transOrCapo={t("capoFretLabel")}
                 isGuitar ={isGuitar}
               />
             </Pressable>
@@ -302,9 +304,9 @@ export const BestRoutey = ({
               <InstrumentRoute
                 selected={keyboardNGuitarRoute4}
                 title="E"
-                text="Comfortable hand position"
+                text={t("comfortableHand")}
                 transposeNumber="+4"
-                transOrCapo="CAPO FRET"
+                transOrCapo={t("capoFretLabel")}
                 isGuitar ={isGuitar}
               />
             </Pressable>
@@ -313,9 +315,9 @@ export const BestRoutey = ({
               <InstrumentRoute
                 selected={keyboardNGuitarRoute5}
                 title="E"
-                text="Comfortable hand position"
+                text={t("comfortableHand")}
                 transposeNumber="+4"
-                transOrCapo="CAPO FRET"
+                transOrCapo={t("capoFretLabel")}
                 isGuitar ={isGuitar}
               />
             </Pressable>

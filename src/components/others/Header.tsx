@@ -1,6 +1,7 @@
 
 import { Ionicons } from "@expo/vector-icons";
 import { Text, TouchableOpacity, View } from "react-native";
+import { useTranslation } from "@/i18n";
 
 type HeaderProps = {
   title: string;
@@ -13,6 +14,8 @@ export const Header = ({
   showBackButton,
   onBackFunction,
 }: HeaderProps) => {
+  const { t } = useTranslation();
+
   return (
     <View className="flex-row items-center min-h-[72px] mb-2">
 
@@ -22,7 +25,7 @@ export const Header = ({
         <TouchableOpacity
           activeOpacity={0.75}
           accessibilityRole="button"
-          accessibilityLabel="Go back"
+          accessibilityLabel={t("back")}
           onPress={onBackFunction}
           className="h-12 w-12 items-center justify-center rounded-2xl border border-[#252D3A] bg-[#151922] mr-4"
         >

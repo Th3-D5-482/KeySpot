@@ -9,6 +9,7 @@ import {
 
 import { Footer } from "../others/Footer";
 import { Header } from "../others/Header";
+import { useTranslation } from "@/i18n";
 
 type ListenPanelProps = {
   isListening: boolean;
@@ -25,6 +26,8 @@ export const ListenPanel = ({
   firstPulse,
   secondPulse,
 }: ListenPanelProps) => {
+  const { t } = useTranslation();
+
   const pulseStyle = (value: Animated.Value) => ({
     opacity: value.interpolate({
       inputRange: [0, 1],
@@ -46,7 +49,7 @@ export const ListenPanel = ({
       {/* HEADER */}
 
       <Header
-        title="MUSIC KEY DETECTOR"
+        title={t("musicKeyDetector")}
         showBackButton={false}
       />
 
@@ -63,11 +66,11 @@ export const ListenPanel = ({
           <View className="items-center">
 
             <Text className="text-[#F8FAFC] text-[32px] font-extrabold tracking-[-1px] text-center">
-              Hear it.
+              {t("hearIt")}
             </Text>
 
             <Text className="text-[#8491A5] text-[17px] font-medium text-center mt-2 leading-6">
-              Know the key. Play along.
+              {t("knowTheKey")}
             </Text>
 
           </View>
@@ -99,8 +102,8 @@ export const ListenPanel = ({
               accessibilityRole="button"
               accessibilityLabel={
                 isListening
-                  ? "KeySpot is listening"
-                  : "Tap to identify music key"
+                  ? t("listening")
+                  : t("identifyMusicButton")
               }
               className={`
                 w-full h-full rounded-full items-center justify-center
@@ -120,7 +123,7 @@ export const ListenPanel = ({
                   />
 
                   <Text className="text-[#F8FAFC] text-base font-bold mt-4">
-                    Listening
+                    {t("listening")}
                   </Text>
                 </>
               ) : (
@@ -128,11 +131,11 @@ export const ListenPanel = ({
                   <View className="items-center">
 
                     <Text className="text-[#0F1117] text-[23px] font-extrabold tracking-tight">
-                      Tap to
+                      {t("tapTo")}
                     </Text>
 
                     <Text className="text-[#0F1117] text-[23px] font-extrabold tracking-tight">
-                      Listen
+                      {t("listen")}
                     </Text>
 
                   </View>
@@ -154,23 +157,23 @@ export const ListenPanel = ({
                   <View className="w-2 h-2 rounded-full bg-[#34D399] mr-2" />
 
                   <Text className="text-[#34D399] text-[13px] font-semibold">
-                    Listening for chord changes
+                    {t("listeningForChords")}
                   </Text>
 
                 </View>
 
                 <Text className="text-[#8491A5] text-[12px] text-center mt-3 leading-5">
-                  Keep playing through the progression
+                  {t("keepPlaying")}
                 </Text>
               </>
             ) : (
               <>
                 <Text className="text-[#E2E8F0] text-[14px] font-semibold text-center">
-                  Ready to identify your key?
+                  {t("readyIdentify")}
                 </Text>
 
                 <Text className="text-[#8491A5] text-[12px] text-center mt-2 leading-5 px-2">
-                  Play a song or chord progression and let KeySpot do the rest.
+                  {t("homeDescription")}
                 </Text>
               </>
             )}
@@ -190,11 +193,11 @@ export const ListenPanel = ({
           >
 
             <Text className="text-[#CBD5E1] text-[13px] font-medium">
-              Want to change a key?
+              {t("changeKeyPrompt")}
             </Text>
 
             <Text className="text-[#34D399] text-[13px] font-bold ml-2">
-              Transpose
+              {t("transposeTab")}
             </Text>
 
             <Text className="text-[#34D399] text-[15px] font-semibold ml-2">

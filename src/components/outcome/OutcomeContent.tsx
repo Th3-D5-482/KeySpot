@@ -6,6 +6,7 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { Header } from "../others/Header";
 import { RelativeChords } from "../result/RelativeChords";
 import { TransposeValues } from "../transpose/TransposeValues";
+import { useTranslation } from "@/i18n";
 
 type GuitarOption = {
   shapeKey: string;
@@ -18,7 +19,6 @@ type OutcomeContentProps = {
   targetKey?: string;
   getSemitones?: (fromKey?: string, toKey?: string) => number | null;
   getGuitarOptions?: (targetKey?: string, maxFret?: number) => GuitarOption[];
-  getOrdinalSuffix?: (value: number | null) => string;
 };
 
 export const OutcomeContent = ({
@@ -27,8 +27,8 @@ export const OutcomeContent = ({
   targetKey,
   getSemitones,
   getGuitarOptions,
-  getOrdinalSuffix,
 }: OutcomeContentProps) => {
+  const { t } = useTranslation();
   const [selectedGuitarOption, setSelectedGuitarOption] =
     useState<GuitarOption | null>(null);
   const [areGuitarOptionsExpanded, setAreGuitarOptionsExpanded] =
@@ -41,7 +41,7 @@ export const OutcomeContent = ({
     ? guitarOptions
     : guitarOptions.slice(0, 3);
   const capoLabel = selectedGuitarOption
-    ? `Capo ${selectedGuitarOption.fret}${getOrdinalSuffix?.(selectedGuitarOption.fret) ?? ""}`
+    ? t("capoAtFret", { fret: selectedGuitarOption.fret })
     : undefined;
 
   return (
@@ -55,7 +55,7 @@ export const OutcomeContent = ({
 
         <Header
           showBackButton={true}
-          title="TRANSPOSE RESULT"
+          title={t("transposeResult")}
           onBackFunction={onBackFunction}
         />
 
@@ -74,10 +74,10 @@ export const OutcomeContent = ({
 
             <View className="flex-1">
               <Text className="text-[13px] font-extrabold tracking-[1.5px] text-white">
-                TRANSPOSITION
+                {t("transposition")}
               </Text>
               <Text className="mt-1 text-[11px] text-[#8491A5]">
-                Your key conversion breakdown
+                {t("conversionBreakdown")}
               </Text>
             </View>
           </View>
@@ -99,7 +99,7 @@ export const OutcomeContent = ({
             <View className="h-px flex-1 bg-[#252D3A]" />
 
             <Text className="mx-4 text-[10px] font-bold tracking-[2px] text-[#64748B]">
-              OR
+              {t("or")}
             </Text>
 
             <View className="h-px flex-1 bg-[#252D3A]" />
@@ -123,11 +123,11 @@ export const OutcomeContent = ({
 
           <View className="mb-5">
             <Text className="text-[22px] font-extrabold tracking-tight text-white">
-              Instrument Guide
+              {t("instrumentGuide")}
             </Text>
 
             <Text className="mt-1.5 text-[13px] leading-5 text-[#8491A5]">
-              Apply the transposition to your instrument.
+              {t("applyTransposition")}
             </Text>
           </View>
 
@@ -146,11 +146,11 @@ export const OutcomeContent = ({
 
               <View className="flex-1 pt-0.5">
                 <Text className="text-[16px] font-bold text-white">
-                  Keyboard
+                  {t("keyboard")}
                 </Text>
 
                 <Text className="mt-1 text-[12px] leading-[19px] text-[#8491A5]">
-                  Adjust your keyboard transpose setting by the required semitones.
+                  {t("keyboardTransposeHelp")}
                 </Text>
               </View>
             </View>
@@ -166,7 +166,7 @@ export const OutcomeContent = ({
                     color="#34D399"
                   />
                   <Text className="text-[10px] font-extrabold tracking-[1.5px] text-[#34D399]">
-                    UP
+                    {t("up")}
                   </Text>
                 </View>
 
@@ -175,7 +175,7 @@ export const OutcomeContent = ({
                 </Text>
 
                 <Text className="mt-1 text-[11px] text-[#8491A5]">
-                  Semitones
+                  {t("semitones")}
                 </Text>
               </View>
 
@@ -187,7 +187,7 @@ export const OutcomeContent = ({
                     color="#FBBF24"
                   />
                   <Text className="text-[10px] font-extrabold tracking-[1.5px] text-[#FBBF24]">
-                    DOWN
+                    {t("down")}
                   </Text>
                 </View>
 
@@ -196,7 +196,7 @@ export const OutcomeContent = ({
                 </Text>
 
                 <Text className="mt-1 text-[11px] text-[#8491A5]">
-                  Semitones
+                  {t("semitones")}
                 </Text>
               </View>
             </View>
@@ -218,11 +218,11 @@ export const OutcomeContent = ({
 
               <View className="flex-1 pt-0.5">
                 <Text className="text-[16px] font-bold text-white">
-                  Guitar
+                  {t("guitar")}
                 </Text>
 
                 <Text className="mt-1 text-[12px] leading-[19px] text-[#8491A5]">
-                  Use these chord shapes with a capo to play in the target key.
+                  {t("useCapoHelp")}
                 </Text>
               </View>
             </View>
@@ -248,7 +248,10 @@ export const OutcomeContent = ({
                         )
                       }
                       accessibilityRole="button"
-                      accessibilityLabel={`Use ${option.shapeKey} chord shapes with capo at fret ${option.fret}`}
+                      accessibilityLabel={t("useChordShapeWithCapo", {
+                        key: option.shapeKey,
+                        fret: option.fret,
+                      })}
                       accessibilityState={{ selected: isSelected }}
                       className={`flex-row items-center justify-between rounded-2xl border px-4 py-4 ${
                         isSelected
@@ -272,12 +275,11 @@ export const OutcomeContent = ({
 
                       <View className="items-end">
                         <Text className="text-[15px] font-extrabold text-[#FBBF24]">
-                          Capo {option.fret}
-                          {getOrdinalSuffix?.(option.fret) ?? ""}
+                          {t("capoOption", { fret: option.fret })}
                         </Text>
 
                         <Text className="mt-1 text-[11px] text-[#8491A5]">
-                          Fret position
+                          {t("fretPosition")}
                         </Text>
                       </View>
                     </Pressable>
@@ -292,16 +294,20 @@ export const OutcomeContent = ({
                     accessibilityRole="button"
                     accessibilityLabel={
                       areGuitarOptionsExpanded
-                        ? "Show fewer capo options"
-                        : `Show ${guitarOptions.length - 3} more capo options`
+                        ? t("showFewerCapoOptions")
+                        : t("showMoreCapoOptions", {
+                            count: guitarOptions.length - 3,
+                          })
                     }
                     accessibilityState={{ expanded: areGuitarOptionsExpanded }}
                     className="flex-row items-center justify-center gap-2 rounded-2xl border border-[#252D3A] bg-[#202632] px-4 py-3"
                   >
                     <Text className="text-[13px] font-bold text-[#A3AEC0]">
                       {areGuitarOptionsExpanded
-                        ? "Show fewer options"
-                        : `Show ${guitarOptions.length - 3} more options`}
+                        ? t("showFewerOptions")
+                        : t("showMoreOptions", {
+                            count: guitarOptions.length - 3,
+                          })}
                     </Text>
 
                     <MaterialCommunityIcons
@@ -316,7 +322,7 @@ export const OutcomeContent = ({
               </View>
             ) : (
               <Text className="mt-4 text-[12px] text-[#8491A5]">
-                Guitar capo options unavailable.
+                {t("guitarOptionsUnavailable")}
               </Text>
             )}
           </View>
@@ -327,24 +333,30 @@ export const OutcomeContent = ({
         <View className="mt-8">
           <View className="mb-5">
             <Text className="text-[22px] font-extrabold tracking-tight text-white">
-              Relative Chords
+              {t("relativeChords")}
             </Text>
             <Text className="mt-1.5 text-[13px] leading-5 text-[#8491A5]">
               {selectedGuitarOption
-                ? `Compare ${selectedGuitarOption.shapeKey} chord shapes with the target key.`
-                : "Select a capo option to compare its chord shapes with the target key."}
+                ? t("compareChordShapes", {
+                    key: selectedGuitarOption.shapeKey,
+                  })
+                : t("selectCapoToCompare")}
             </Text>
           </View>
 
           <View className="flex-row gap-3">
             <RelativeChords
-              title={`Key of ${selectedGuitarOption?.shapeKey ?? originalKey ?? "N/A"}`}
-              subtitle={selectedGuitarOption ? "Guitar Shape" : "Original"}
+              title={t("keyOf", {
+                key: selectedGuitarOption?.shapeKey ?? originalKey ?? "N/A",
+              })}
+              subtitle={selectedGuitarOption ? t("guitarShape") : t("original")}
               rootKey={selectedGuitarOption?.shapeKey ?? originalKey ?? ""}
             />
             <RelativeChords
-              title={`Key of ${targetKey ?? "N/A"}`}
-              subtitle={capoLabel ? `Target · ${capoLabel}` : "Target"}
+              title={t("keyOf", { key: targetKey ?? "N/A" })}
+              subtitle={
+                capoLabel ? t("targetWithCapo", { capo: capoLabel }) : t("target")
+              }
               rootKey={targetKey ?? ""}
               forwardSemitones={forwardSemitones}
               reverseSemitones={reverseSemitones}

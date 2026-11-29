@@ -99,25 +99,6 @@ export default function Outcome() {
     });
   };
 
-  const getOrdinalSuffix = (value: number | null) => {
-    if (value === null) return "";
-
-    const lastTwoDigits = Math.abs(value) % 100;
-
-    if (lastTwoDigits >= 11 && lastTwoDigits <= 13) return "th";
-
-    switch (Math.abs(value) % 10) {
-      case 1:
-        return "st";
-      case 2:
-        return "nd";
-      case 3:
-        return "rd";
-      default:
-        return "th";
-    }
-  };
-
   return (
     <Screen>
       <OutcomeContent
@@ -126,7 +107,6 @@ export default function Outcome() {
         targetKey={normalizedTargetKey}
         getSemitones={getSemitones}
         getGuitarOptions={getGuitarOptions}
-        getOrdinalSuffix={getOrdinalSuffix}
       />
     </Screen>
   );

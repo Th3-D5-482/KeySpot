@@ -8,6 +8,7 @@ import {
 } from "react-native";
 
 import { Header } from "../others/Header";
+import { useTranslation } from "@/i18n";
 
 type DiatonicChord = {
   degree: string;
@@ -35,6 +36,14 @@ export const ResultContent = ({
   onRoutey,
   onBack,
 }: ResultContentProps) => {
+  const { t } = useTranslation();
+  const localizedMode =
+    detectedMode.toLowerCase() === "minor"
+      ? t("minor")
+      : detectedMode.toLowerCase() === "major"
+        ? t("major")
+        : detectedMode;
+
   return (
     <View className="flex-1">
 
@@ -49,7 +58,7 @@ export const ResultContent = ({
         {/* HEADER */}
 
         <Header
-          title="DETECTED KEY"
+          title={t("detectedKeyTitle")}
           showBackButton={true}
           onBackFunction={onBack}
         />
@@ -65,7 +74,7 @@ export const ResultContent = ({
             <View className="w-[7px] h-[7px] rounded-full bg-[#34D399] mr-2" />
 
             <Text className="text-[#34D399] text-[10px] font-bold tracking-[1.6px]">
-              KEY DETECTED
+              {t("keyDetected")}
             </Text>
 
           </View>
@@ -77,7 +86,7 @@ export const ResultContent = ({
           </Text>
 
           <Text className="text-[#A3AEC0] text-[16px] font-semibold mt-[-2px]">
-            {detectedMode}
+            {localizedMode}
           </Text>
 
           {/* CONFIDENCE */}
@@ -95,7 +104,7 @@ export const ResultContent = ({
                 />
 
                 <Text className="text-[#8491A5] text-[13px] font-medium ml-2">
-                  Analysis confidence
+                  {t("analysisConfidence")}
                 </Text>
 
               </View>
@@ -132,11 +141,11 @@ export const ResultContent = ({
           <View className="flex-1 ml-3">
 
             <Text className="text-[#F8FAFC] text-[14px] font-bold">
-              Transpose this key
+              {t("transposeThisKey")}
             </Text>
 
             <Text className="text-[#8491A5] text-[11px] mt-1">
-              Change the key to suit your needs
+              {t("changeKeyToSuit")}
             </Text>
 
           </View>
@@ -163,10 +172,10 @@ export const ResultContent = ({
 
             <View className="ml-3">
               <Text className="text-[#F8FAFC] text-[16px] font-bold">
-                Relative Chords
+                {t("relativeChords")}
               </Text>
               <Text className="text-[#8491A5] text-[11px] mt-1">
-                The diatonic chord family
+                {t("diatonicFamily")}
               </Text>
             </View>
           </View>
@@ -202,10 +211,10 @@ export const ResultContent = ({
 
             <View className="ml-3">
               <Text className="text-[#F8FAFC] text-[16px] font-bold">
-                Chords heard
+                {t("chordsHeard")}
               </Text>
               <Text className="text-[#8491A5] text-[11px] mt-1">
-                Identified in your recording
+                {t("identifiedRecording")}
               </Text>
             </View>
           </View>
@@ -240,7 +249,7 @@ export const ResultContent = ({
           />
 
           <Text className="text-[#0F1117] text-[14px] font-extrabold ml-2">
-            Detect Another Song
+            {t("detectAnotherSong")}
           </Text>
 
         </TouchableOpacity>

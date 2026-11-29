@@ -5,6 +5,7 @@ import { Text, TouchableOpacity, View } from "react-native";
 import { Footer } from "../others/Footer";
 import { Header } from "../others/Header";
 import { ChordsDropDown } from "./ChordsDropDown";
+import { useTranslation } from "@/i18n";
 
 type TransposePlaceholderProps = {
   originalKey: string;
@@ -27,13 +28,15 @@ export const TransposePlaceholder = ({
   onBackFunction,
   onCalculate,
 }: TransposePlaceholderProps) => {
+  const { t } = useTranslation();
+
   return (
     <View className="flex-1 pt-2">
 
       {/* HEADER */}
 
       <Header
-        title="TRANSPOSE"
+        title={t("transposeTab")}
         showBackButton={showBackButton}
         onBackFunction={onBackFunction}
       />
@@ -67,16 +70,15 @@ export const TransposePlaceholder = ({
           <View className="mt-5 items-center">
 
             <Text className="text-[#F8FAFC] text-[27px] font-extrabold tracking-[-0.8px] text-center">
-              Transpose
+              {t("transposeTitle")}
             </Text>
 
             <Text className="text-[#8491A5] text-[13px] font-medium text-center mt-2">
-              Change the key of your music.
+              {t("changeMusicKey")}
             </Text>
 
             <Text className="text-[#64748B] text-[12px] text-center mt-2 leading-5">
-              Select your original and target keys{"\n"}
-              to calculate the transposition.
+              {t("selectKeysDescription")}
             </Text>
 
           </View>
@@ -98,7 +100,7 @@ export const TransposePlaceholder = ({
                 />
 
                 <Text className="text-[#A7B2C3] text-[10px] font-bold tracking-[1.6px] ml-2">
-                  ORIGINAL KEY
+                  {t("originalKey")}
                 </Text>
 
               </View>
@@ -107,7 +109,7 @@ export const TransposePlaceholder = ({
                 originalKey={originalKey}
                 setOriginalKey={(key) => setOriginalKey(key.toString())}
                 musicalKeys={musicalKeys}
-                title="Select Original Key"
+                title={t("selectOriginalKey")}
               />
 
             </View>
@@ -141,7 +143,7 @@ export const TransposePlaceholder = ({
                 />
 
                 <Text className="text-[#A7B2C3] text-[10px] font-bold tracking-[1.6px] ml-2">
-                  TARGET KEY
+                  {t("targetKey")}
                 </Text>
 
               </View>
@@ -150,7 +152,7 @@ export const TransposePlaceholder = ({
                 originalKey={targetKey}
                 setOriginalKey={(key) => setTargetKey(key.toString())}
                 musicalKeys={musicalKeys}
-                title="Select Target Key"
+                title={t("selectTargetKey")}
               />
 
             </View>
@@ -167,7 +169,7 @@ export const TransposePlaceholder = ({
           >
 
             <Text className="text-[#0F1117] text-[14px] font-extrabold">
-              Calculate Transposition
+              {t("calculateTransposition")}
             </Text>
 
             <MaterialCommunityIcons

@@ -1,6 +1,7 @@
 
 import { Ionicons } from "@expo/vector-icons";
 import { Text, View } from "react-native";
+import { useTranslation } from "@/i18n";
 
 type TransposeValuesProps = {
   originalKey?: string;
@@ -15,6 +16,7 @@ export const TransposeValues = ({
   sign,
   semitones,
 }: TransposeValuesProps) => {
+  const { t } = useTranslation();
   const isUp = sign === "+";
 
   const accentColor = isUp ? "#34D399" : "#FBBF24";
@@ -30,7 +32,7 @@ export const TransposeValues = ({
 
         <View className="flex-1 items-center">
           <Text className="mb-2 text-[10px] font-bold tracking-[1.5px] text-[#8491A5]">
-            FROM
+            {t("from")}
           </Text>
 
           <Text
@@ -55,7 +57,7 @@ export const TransposeValues = ({
 
         <View className="flex-1 items-center">
           <Text className="mb-2 text-[10px] font-bold tracking-[1.5px] text-[#8491A5]">
-            TO
+            {t("to")}
           </Text>
 
           <Text
@@ -96,12 +98,14 @@ export const TransposeValues = ({
           style={{ color: accentColor }}
           className="text-[10px] font-extrabold uppercase tracking-[1.8px]"
         >
-          {isUp ? "Transpose Up" : "Transpose Down"}
+          {isUp ? t("transposeUp") : t("transposeDown")}
         </Text>
       </View>
 
       <Text className="mt-2 text-[11px] font-medium text-[#8491A5]">
-        {semitones === 1 ? "1 semitone" : `${semitones ?? "N/A"} semitones`}
+        {semitones === 1
+          ? `1 ${t("semitone")}`
+          : `${semitones ?? "N/A"} ${t("semitones")}`}
       </Text>
 
     </View>

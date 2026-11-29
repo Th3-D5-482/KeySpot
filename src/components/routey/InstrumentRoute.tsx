@@ -1,6 +1,7 @@
 
 import { Ionicons } from '@expo/vector-icons'
 import { Text, View } from 'react-native'
+import { useTranslation } from '@/i18n'
 
 type InstrumentRouteProps = {
     selected?: boolean
@@ -19,6 +20,7 @@ export const InstrumentRoute = ({
     transOrCapo,
     isGuitar
 }: InstrumentRouteProps) => {
+    const { t } = useTranslation()
     const isNegativeTranspose = !isGuitar && transposeNumber?.trim().startsWith('-')
     const routeColor = isGuitar || isNegativeTranspose ? '#ffc02e' : '#34D399'
 
@@ -52,7 +54,7 @@ export const InstrumentRoute = ({
                     <View className="flex-row items-center flex-wrap gap-x-1.5">
 
                         <Text className="text-white text-[17px] font-semibold">
-                            Play
+                            {t("play")}
                         </Text>
 
                         <Text className="text-white text-[22px] font-extrabold">
@@ -60,7 +62,7 @@ export const InstrumentRoute = ({
                         </Text>
 
                         <Text className="text-white text-[17px] font-semibold">
-                            Major
+                            {t("major")}
                         </Text>
 
                     </View>

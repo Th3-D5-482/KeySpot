@@ -5,11 +5,13 @@ import {
 } from "@/components/features/detection";
 import { ListenPanel } from "@/components/home/ListenPanel";
 import { Screen } from "@/components/others/Screen";
+import { useTranslation } from "@/i18n";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { Alert, Animated } from "react-native";
 
 export default function Home() {
+  const { t } = useTranslation();
   const router = useRouter();
 
   const { isListening, requestPermissionAndListen } =
@@ -71,8 +73,8 @@ export default function Home() {
 
       if (outcome.status === "empty") {
         Alert.alert(
-          "No Music Detected",
-          "KeySpot couldn't hear enough music to identify the key. Please play a song or chord progression and try again."
+          t("noMusicTitle"),
+          t("noMusicBody")
         );
         return;
       }
@@ -88,10 +90,10 @@ export default function Home() {
       console.error("Analysis error:", error);
 
       Alert.alert(
-        "Analysis Error",
+        t("analysisError"),
         error instanceof Error
           ? error.message
-          : "KeySpot could not analyse the recording."
+          : t("analysisFallback")
       );
     }
   };

@@ -2,12 +2,15 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import { Image } from "react-native";
+import { useTranslation } from "@/i18n";
 
 export const unstable_settings = {
   anchor: "home",
 };
 
 export default function TabsLayout() {
+  const { t } = useTranslation();
+
   return (
     <Tabs
       backBehavior="initialRoute"
@@ -50,7 +53,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="home"
         options={{
-          title: "Home",
+          title: t("homeTab"),
 
           tabBarIcon: ({ focused }) => (
             <Image
@@ -74,7 +77,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="transpose"
         options={{
-          title: "Transpose",
+          title: t("transposeTab"),
 
           tabBarIcon: ({ size, focused }) => (
             <Ionicons
