@@ -1,11 +1,17 @@
 import { Header } from '@/components/Header'
-import { useBackFunction } from '@/hooks/useBackFunction'
 import { Ionicons } from '@expo/vector-icons'
-import { ScrollView, Text, View } from 'react-native'
+import { Pressable, ScrollView, Text, View } from 'react-native'
 import { Footer } from '../Footer'
+import { InstrumentType } from '../InstrumentType'
 
-export const BestRoutey = () => {
-  const backFunction = useBackFunction()
+type BestRouteyProps = {
+  isKeyboard?: boolean
+  isGuitar?: boolean
+  selectInstrument?: () => void;
+  backFunction?: () => void;
+}
+
+export const BestRoutey = ({isKeyboard, isGuitar,selectInstrument,backFunction}:BestRouteyProps) => {
 
   return (
     <View className="flex-1">
@@ -34,14 +40,12 @@ export const BestRoutey = () => {
           </View>
         </View>
         <View className='mt-6 border border-[#293240] rounded-2xl h-20 bg-[#151922] flex-row px-2 py-2'>
-          <View className='flex-row w-52 bg-[#202735] rounded-2xl justify-center items-center gap-2'>
-            <Ionicons name='musical-note' size={20} color='white' />
-            <Text className='text-white text-2xl font-bold'>Keyboard</Text>
-          </View>
-          <View className='flex-row items-center pl-10'>
-            <Ionicons name='musical-note-sharp' size={20} color='white' />
-            <Text className='text-white text-2xl font-bold'>Guitar</Text>
-          </View>
+          <Pressable className='flex-row' onPress={selectInstrument}>
+            <InstrumentType icon={<Ionicons name='musical-notes' size={20} color='white' />} title='Keyboard' selected={isKeyboard} />
+          </Pressable>
+          <Pressable className='flex-row' onPress={selectInstrument}>
+            <InstrumentType icon={<Ionicons name='musical-notes' size={20} color='white' />} title='Guitar' selected={isGuitar} />
+          </Pressable>
         </View>
         <View className='mt-6 gap-2'>
           <Text className='text-white text-3xl'>Keyboard routes</Text>
