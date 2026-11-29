@@ -1,8 +1,8 @@
-import { Header } from '@/components/Header'
+import { Header } from '@/components/others/Header'
 import { Ionicons } from '@expo/vector-icons'
 import { Pressable, ScrollView, Text, View } from 'react-native'
-import { Footer } from '../Footer'
-import { InstrumentType } from '../InstrumentType'
+import { Footer } from '../others/Footer'
+import { InstrumentType } from './InstrumentType'
 
 type BestRouteyProps = {
   isKeyboard?: boolean

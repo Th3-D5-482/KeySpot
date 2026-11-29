@@ -1,5 +1,5 @@
 import { NOTE_NAMES } from "@/components/features/detection/constants";
-import { Screen } from "@/components/Screen";
+import { Screen } from "@/components/others/Screen";
 import { TransposePlaceholder } from "@/components/transpose/TransposePlaceholder";
 import { useBackFunction } from "@/hooks/useBackFunction";
 import {

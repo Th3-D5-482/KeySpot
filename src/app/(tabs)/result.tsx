@@ -2,8 +2,8 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 
 import { parseResultParams } from "@/components/features/detection";
+import { Screen } from "@/components/others/Screen";
 import { ResultContent } from "@/components/result/ResultContent";
-import { Screen } from "@/components/Screen";
 import { useCallback } from "react";
 
 export default function Result() {

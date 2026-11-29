@@ -1,14 +1,14 @@
 
 import {
-  ActivityIndicator,
-  Animated,
-  Text,
-  TouchableOpacity,
-  View,
+    ActivityIndicator,
+    Animated,
+    Text,
+    TouchableOpacity,
+    View,
 } from "react-native";
 
-import { Footer } from "../Footer";
-import { Header } from "../Header";
+import { Footer } from "../others/Footer";
+import { Header } from "../others/Header";
 
 type ListenPanelProps = {
   isListening: boolean;

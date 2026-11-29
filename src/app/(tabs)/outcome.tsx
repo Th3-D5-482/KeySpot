@@ -1,6 +1,6 @@
 import { NOTE_NAMES } from "@/components/features/detection/constants";
+import { Screen } from "@/components/others/Screen";
 import { OutcomeContent } from "@/components/outcome/OutcomeContent";
-import { Screen } from "@/components/Screen";
 import {
   useFocusEffect,
   useLocalSearchParams,

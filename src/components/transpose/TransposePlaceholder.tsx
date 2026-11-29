@@ -2,9 +2,9 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Text, TouchableOpacity, View } from "react-native";
 
-import { ChordsDropDown } from "../ChordsDropDown";
-import { Footer } from "../Footer";
-import { Header } from "../Header";
+import { Footer } from "../others/Footer";
+import { Header } from "../others/Header";
+import { ChordsDropDown } from "./ChordsDropDown";
 
 type TransposePlaceholderProps = {
   originalKey: string;

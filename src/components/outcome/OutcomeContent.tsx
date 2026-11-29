@@ -3,9 +3,9 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 
-import { Header } from "../Header";
-import { RelativeChords } from "../RelativeChords";
-import { TransposeValues } from "../TransposeValues";
+import { Header } from "../others/Header";
+import { RelativeChords } from "../result/RelativeChords";
+import { TransposeValues } from "../transpose/TransposeValues";
 
 type GuitarOption = {
   shapeKey: string;

@@ -4,7 +4,7 @@ import {
   useListenAndDetect,
 } from "@/components/features/detection";
 import { ListenPanel } from "@/components/home/ListenPanel";
-import { Screen } from "@/components/Screen";
+import { Screen } from "@/components/others/Screen";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { Alert, Animated } from "react-native";

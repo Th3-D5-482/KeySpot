@@ -1,7 +1,7 @@
 import { Text, View } from "react-native";
 
-import { NOTE_NAMES } from "./features/detection/constants";
-import { getDiatonicChords } from "./features/detection/keys";
+import { NOTE_NAMES } from "../features/detection/constants";
+import { getDiatonicChords } from "../features/detection/keys";
 
 type RelativeChordsProps = {
   title: string;

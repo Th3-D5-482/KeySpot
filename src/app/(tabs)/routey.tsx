@@ -1,6 +1,6 @@
 
+import { Screen } from "@/components/others/Screen";
 import { BestRoutey } from "@/components/routey/BestRoutey";
-import { Screen } from "@/components/Screen";
 import { useBackFunction } from "@/hooks/useBackFunction";
 import { useState } from "react";
 
