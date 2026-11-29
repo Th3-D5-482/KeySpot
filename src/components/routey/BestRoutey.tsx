@@ -1,3 +1,4 @@
+
 import { Header } from '@/components/others/Header'
 import { Ionicons } from '@expo/vector-icons'
 import { Pressable, ScrollView, Text, View } from 'react-native'
@@ -8,84 +9,314 @@ import { InstrumentType } from './InstrumentType'
 type BestRouteyProps = {
   isKeyboard?: boolean
   isGuitar?: boolean
-  selectInstrument?: () => void;
-  backFunction?: () => void;
-  isKeboardRoute?: boolean;
-  funKeyboardRoute1?: () => void;
-  funKeyboardRoute2?: () => void;
-  funKeyboardRoute3?: () => void;
-  funKeyboardRoute4?: () => void;
-  funKeyboardRoute5?: () => void;
-  keyboardRoute1?: boolean;
-  keyboardRoute2?: boolean;
-  keyboardRoute3?: boolean;
-  keyboardRoute4?: boolean;
-  keyboardRoute5?: boolean;
+  selectInstrument?: () => void
+  backFunction?: () => void
+  isKeboardRoute?: boolean
+  funKeyboardNGuitarRoute1?: () => void
+  funKeyboardNGuitarRoute2?: () => void
+  funKeyboardNGuitarRoute3?: () => void
+  funKeyboardNGuitarRoute4?: () => void
+  funKeyboardNGuitarRoute5?: () => void
+  keyboardNGuitarRoute1?: boolean
+  keyboardNGuitarRoute2?: boolean
+  keyboardNGuitarRoute3?: boolean
+  keyboardNGuitarRoute4?: boolean
+  keyboardNGuitarRoute5?: boolean
 }
 
-export const BestRoutey = ({ isKeyboard, isGuitar, selectInstrument, backFunction, isKeboardRoute, funKeyboardRoute1, funKeyboardRoute2,funKeyboardRoute3,funKeyboardRoute4,funKeyboardRoute5, keyboardRoute1,keyboardRoute2,keyboardRoute3,keyboardRoute4,keyboardRoute5 }: BestRouteyProps) => {
+export const BestRoutey = ({
+  isKeyboard,
+  isGuitar,
+  selectInstrument,
+  backFunction,
+  funKeyboardNGuitarRoute1,
+  funKeyboardNGuitarRoute2,
+  funKeyboardNGuitarRoute3,
+  funKeyboardNGuitarRoute4,
+  funKeyboardNGuitarRoute5,
+  keyboardNGuitarRoute1,
+  keyboardNGuitarRoute2,
+  keyboardNGuitarRoute3,
+  keyboardNGuitarRoute4,
+  keyboardNGuitarRoute5,
+}: BestRouteyProps) => {
 
   return (
-    <View className="flex-1">
-      <ScrollView>
+    <View className="flex-1 bg-[#0B0D12]">
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: 24 }}
+      >
+
         <Header
           title="Play Your Way"
           showBackButton={true}
           onBackFunction={backFunction}
         />
-        <View className='mt-6'>
-          <Text className='text-gray-400 text-xl font-bold'>ROUTE FINDER</Text>
-          <Text className='text-white text-4xl pt-5 font-extrabold'>Reach your detected key</Text>
-          <Text className='text-gray-400 pt-5'>Choose your instrument. We'll find an easy way to play along.</Text>
-        </View>
-        <View className='mt-6 h-40 border border-[rgb(40,91,75)] rounded-[28px] px-5 py-8 bg-[#151922] flex-row justify-between items-center gap-4'>
-          <View className='border border-[#1a3b30] w-16 h-16 rounded-2xl bg-[#1a3b30] items-center justify-center'>
-            <Ionicons name='musical-note' size={30} color="white" />
+
+        {/* INTRO */}
+        <View className="mt-8 gap-2">
+          <View className="flex-row items-center gap-2">
+            <View className="w-1 h-4 bg-[#34D399] rounded-full" />
+            <Text className="text-[#34D399] text-xs font-bold tracking-[2px]">
+              ROUTE FINDER
+            </Text>
           </View>
-          <View className='flex-1 absolute left-24 top-6 ml-4 '>
-            <Text className='text-gray-400 text-lg font-bold'>DETECTED KEY • MAJOR</Text>
-            <Text className='text-white text-6xl pt-2 font-extrabold'>C</Text>
+
+          <Text className="text-white text-[32px] font-extrabold leading-[38px]">
+            Reach your detected key
+          </Text>
+
+          <Text className="text-[#8491A5] text-[15px] leading-6">
+            Choose your instrument. We&apos;ll find an easy way to play along.
+          </Text>
+        </View>
+
+        {/* DETECTED KEY CARD */}
+        <View className="mt-7 border border-[#285B4B] rounded-[24px] bg-[#12231E] px-5 py-5">
+
+          <View className="flex-row items-center justify-between">
+
+            <View className="flex-row items-center gap-3">
+              <View className="w-12 h-12 rounded-2xl bg-[#1A3B30] items-center justify-center">
+                <Ionicons
+                  name="musical-note"
+                  size={24}
+                  color="#34D399"
+                />
+              </View>
+
+              <View className="gap-1">
+                <Text className="text-[#A7B5C8] text-xs font-bold tracking-[1px]">
+                  DETECTED KEY
+                </Text>
+
+                <Text className="text-[#8491A5] text-xs">
+                  Major scale
+                </Text>
+              </View>
+            </View>
+
+            <View className="flex-row items-center gap-2 border border-[#285B4B] bg-[#1A3B30] px-3 py-2 rounded-full">
+              <View className="w-2 h-2 bg-[#34D399] rounded-full" />
+
+              <Text className="text-[#34D399] text-[11px] font-bold tracking-[0.5px]">
+                KEY FOUND
+              </Text>
+            </View>
+
           </View>
-          <View className='flex-row border border-[#1a3b30] rounded-full bg-[#1a3b30] px-2 py-2 items-center justify-center'>
-            <View className='w-2 h-2 bg-[#31d1a1] rounded-full mr-2' />
-            <Text className='text-[#31d1a1] text-sm font-bold'>KEY FOUND</Text>
+
+          <View className="mt-5 flex-row items-end justify-between">
+
+            <Text className="text-white text-[64px] font-extrabold leading-[70px]">
+              C
+            </Text>
+
+            <View className="mb-2 flex-row items-center gap-1">
+              <Ionicons
+                name="checkmark-circle"
+                size={16}
+                color="#34D399"
+              />
+
+              <Text className="text-[#34D399] text-sm font-semibold">
+                Ready to play
+              </Text>
+            </View>
+
           </View>
         </View>
-        <View className='mt-6 border border-[#293240] rounded-2xl h-20 bg-[#151922] flex-row px-2 py-2'>
-          <Pressable className='flex-row' onPress={selectInstrument}>
-            <InstrumentType icon={<Ionicons name='musical-notes' size={20} color='white' />} title='Keyboard' selected={isKeyboard} />
-            <InstrumentType icon={<Ionicons name='musical-notes' size={20} color='white' />} title='Guitar' selected={isGuitar} />
+
+        {/* INSTRUMENT SELECTOR */}
+        <View className="mt-7 bg-[#151922] border border-[#293240] rounded-2xl p-1.5 flex-row">
+
+          <Pressable
+            className="flex-1"
+            onPress={selectInstrument}
+            accessibilityRole="button"
+            accessibilityLabel="Switch instrument"
+          >
+            <InstrumentType
+              icon={
+                <Ionicons
+                  name="musical-notes"
+                  size={19}
+                  color={isKeyboard ? '#34D399' : '#8491A5'}
+                />
+              }
+              title="Keyboard"
+              selected={isKeyboard}
+            />
+
+            <InstrumentType
+              icon={
+                <Ionicons
+                  name="musical-notes"
+                  size={19}
+                  color={isGuitar ? '#34D399' : '#8491A5'}
+                />
+              }
+              title="Guitar"
+              selected={isGuitar}
+            />
           </Pressable>
+
         </View>
-        <View className='mt-6 gap-2'>
-          <Text className='text-white text-3xl'>Keyboard routes</Text>
-          <Text className='text-gray-400'>Play a familar key shape, then set keyboard tranpose.</Text>
+
+        {/* KEYBOARD ROUTES */}
+        {isKeyboard ? (
+          <>
+            <View className="mt-8 mb-2 gap-2">
+
+              <View className="flex-row items-center justify-between">
+                <Text className="text-white text-[22px] font-bold">
+                  Keyboard routes
+                </Text>
+
+                <View className="bg-[#202632] rounded-lg px-2.5 py-1">
+                  <Text className="text-[#8491A5] text-xs font-semibold">
+                    5 OPTIONS
+                  </Text>
+                </View>
+              </View>
+
+              <Text className="text-[#8491A5] text-sm leading-5">
+                Play a familiar key shape, then transpose your keyboard.
+              </Text>
+
+            </View>
+
+            <Pressable onPress={funKeyboardNGuitarRoute1}>
+              <InstrumentRoute
+                selected={keyboardNGuitarRoute1}
+                title="D"
+                text="Easy white-key shape"
+                transposeNumber="+6"
+                transOrCapo="TRANSPOSE"
+              />
+            </Pressable>
+
+            <Pressable onPress={funKeyboardNGuitarRoute2}>
+              <InstrumentRoute
+                selected={keyboardNGuitarRoute2}
+                title="A"
+                text="Easy white-key shape"
+                transposeNumber="-1"
+                transOrCapo="TRANSPOSE"
+              />
+            </Pressable>
+
+            <Pressable onPress={funKeyboardNGuitarRoute3}>
+              <InstrumentRoute
+                selected={keyboardNGuitarRoute3}
+                title="E"
+                text="Comfortable hand position"
+                transposeNumber="+4"
+                transOrCapo="TRANSPOSE"
+              />
+            </Pressable>
+
+            <Pressable onPress={funKeyboardNGuitarRoute4}>
+              <InstrumentRoute
+                selected={keyboardNGuitarRoute4}
+                title="E"
+                text="Comfortable hand position"
+                transposeNumber="+4"
+                transOrCapo="TRANSPOSE"
+              />
+            </Pressable>
+
+            <Pressable onPress={funKeyboardNGuitarRoute5}>
+              <InstrumentRoute
+                selected={keyboardNGuitarRoute5}
+                title="E"
+                text="Comfortable hand position"
+                transposeNumber="+4"
+                transOrCapo="TRANSPOSE"
+              />
+            </Pressable>
+          </>
+        ) : (
+          <>
+            {/* GUITAR ROUTES */}
+            <View className="mt-8 mb-2 gap-2">
+
+              <View className="flex-row items-center justify-between">
+                <Text className="text-white text-[22px] font-bold">
+                  Guitar capo routes
+                </Text>
+
+                <View className="bg-[#202632] rounded-lg px-2.5 py-1">
+                  <Text className="text-[#8491A5] text-xs font-semibold">
+                    5 OPTIONS
+                  </Text>
+                </View>
+              </View>
+
+              <Text className="text-[#8491A5] text-sm leading-5">
+                Keep your open chord shapes. A capo raises the sounding key.
+              </Text>
+
+            </View>
+
+            <Pressable onPress={funKeyboardNGuitarRoute1}>
+              <InstrumentRoute
+                selected={keyboardNGuitarRoute1}
+                title="E"
+                text="Comfortable hand position"
+                transposeNumber="+4"
+                transOrCapo="CAPO FRET"
+              />
+            </Pressable>
+
+            <Pressable onPress={funKeyboardNGuitarRoute2}>
+              <InstrumentRoute
+                selected={keyboardNGuitarRoute2}
+                title="E"
+                text="Comfortable hand position"
+                transposeNumber="+4"
+                transOrCapo="CAPO FRET"
+              />
+            </Pressable>
+
+            <Pressable onPress={funKeyboardNGuitarRoute3}>
+              <InstrumentRoute
+                selected={keyboardNGuitarRoute3}
+                title="E"
+                text="Comfortable hand position"
+                transposeNumber="+4"
+                transOrCapo="CAPO FRET"
+              />
+            </Pressable>
+
+            <Pressable onPress={funKeyboardNGuitarRoute4}>
+              <InstrumentRoute
+                selected={keyboardNGuitarRoute4}
+                title="E"
+                text="Comfortable hand position"
+                transposeNumber="+4"
+                transOrCapo="CAPO FRET"
+              />
+            </Pressable>
+
+            <Pressable onPress={funKeyboardNGuitarRoute5}>
+              <InstrumentRoute
+                selected={keyboardNGuitarRoute5}
+                title="E"
+                text="Comfortable hand position"
+                transposeNumber="+4"
+                transOrCapo="CAPO FRET"
+              />
+            </Pressable>
+          </>
+        )}
+
+        {/* FOOTER */}
+        <View className="mt-10">
+          <Footer />
         </View>
-        <Pressable onPress={funKeyboardRoute1}>
-          <InstrumentRoute selected={keyboardRoute1} title='D' text='Easy-white-key shape' transposeNumber='+6' transOrCapo='Transpose' />
-          </Pressable>
-          <Pressable onPress={funKeyboardRoute2}>
-          <InstrumentRoute selected={keyboardRoute2} title='A' text='Easy-white-key shape' transposeNumber='-1' transOrCapo='Transpose' />
-          </Pressable>
-          <Pressable onPress={funKeyboardRoute3}>
-          <InstrumentRoute selected={keyboardRoute3} title='E' text='Comfotable hand position' transposeNumber='+4' transOrCapo='Transpose' />
-          </Pressable>
-          <Pressable onPress={funKeyboardRoute4}>
-          <InstrumentRoute selected={keyboardRoute4} title='E' text='Comfotable hand position' transposeNumber='+4' transOrCapo='Transpose' />
-          </Pressable>
-          <Pressable onPress={funKeyboardRoute5}>
-          <InstrumentRoute selected={keyboardRoute5} title='E' text='Comfotable hand position' transposeNumber='+4' transOrCapo='Transpose' />
-        </Pressable>
-        <View className='mt-8 gap-2'>
-          <Text className='text-white text-3xl'>Guitar capo routes</Text>
-          <Text className='text-gray-400'>Keep your open chord shapes. A capo raises the sounding key.</Text>
-        </View>
-        <InstrumentRoute selected={keyboardRoute3} title='E' text='Comfotable hand position' transposeNumber='+4' transOrCapo='CAPO FRET' />
-        <InstrumentRoute selected={keyboardRoute3} title='E' text='Comfotable hand position' transposeNumber='+4' transOrCapo='CAPO FRET' />
-        <InstrumentRoute selected={keyboardRoute3} title='E' text='Comfotable hand position' transposeNumber='+4' transOrCapo='CAPO FRET' />
-        <InstrumentRoute selected={keyboardRoute3} title='E' text='Comfotable hand position' transposeNumber='+4' transOrCapo='CAPO FRET' />
-        <InstrumentRoute selected={keyboardRoute3} title='E' text='Comfotable hand position' transposeNumber='+4' transOrCapo='CAPO FRET' />
-        <Footer />
+
       </ScrollView>
     </View>
   )

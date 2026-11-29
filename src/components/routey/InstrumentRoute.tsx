@@ -1,33 +1,105 @@
-import { Text, View } from 'react-native';
+
+import { Ionicons } from '@expo/vector-icons'
+import { Text, View } from 'react-native'
 
 type InstrumentRouteProps = {
-    selected?: boolean;
-    title?: string;
-    text?: string;
-    transposeNumber?: string;
-    transOrCapo?: string;
+  selected?: boolean
+  title?: string
+  text?: string
+  transposeNumber?: string
+  transOrCapo?: string
 }
 
-export const InstrumentRoute = ({ selected, title, text, transposeNumber,transOrCapo }: InstrumentRouteProps) => {
-    return (
-        <View className='mt-6 flex-1'>
-            <View className={`flex-row border ${selected ? 'border-[#31d1a1] bg-[#12271f]' : 'border-[#293240] bg-[#151922]'} h-20 rounded-2xl items-center justify-between px-6 py-6`}>
-                <View className={`w-6 h-6 border ${selected ? 'border-[#31d1a1]':  'border-[#667387]'} rounded-full items-center justify-center`}>
-                    <View className={`w-4 h-4 rounded-2xl ${selected ? ' bg-[#31d1a1]': 'bg-transparent'}`} />
-                </View>
-                <View className='flex'>
-                    <View className='flex-row gap-2'>
-                        <Text className='text-white pl-4 text-2xl font-bold'>Play</Text>
-                        <Text className='text-white text-2xl font-bold'>{title}</Text>
-                        <Text className='text-white text-2xl font-bold'>Major</Text>
-                    </View>
-                    <Text className='text-gray-400 pl-4 text-xl'>{text}</Text>
-                </View>
-                <View className='items-center'>
-                    <Text className='text-gray-400 font-bold text-xl'>{transOrCapo}</Text>
-                    <Text className='text-[#31d1a1] text-3xl font-extrabold'>{transposeNumber}</Text>
-                </View>
-            </View>
+export const InstrumentRoute = ({
+  selected,
+  title,
+  text,
+  transposeNumber,
+  transOrCapo,
+}: InstrumentRouteProps) => {
+
+  return (
+    <View className="mt-3">
+      <View
+        className={`flex-row border ${
+          selected
+            ? 'border-[#34D399] bg-[#12231E]'
+            : 'border-[#293240] bg-[#151922]'
+        } min-h-[92px] rounded-2xl items-center px-4 py-4`}
+      >
+
+        {/* SELECTION INDICATOR */}
+        <View
+          className={`w-6 h-6 rounded-full border-2 items-center justify-center ${
+            selected
+              ? 'border-[#34D399]'
+              : 'border-[#465366]'
+          }`}
+        >
+          {selected && (
+            <View className="w-3 h-3 rounded-full bg-[#34D399]" />
+          )}
         </View>
-    )
+
+        {/* ROUTE INFORMATION */}
+        <View className="flex-1 ml-4 justify-center">
+
+          <View className="flex-row items-center flex-wrap gap-x-1.5">
+
+            <Text className="text-white text-[17px] font-semibold">
+              Play
+            </Text>
+
+            <Text className="text-white text-[22px] font-extrabold">
+              {title}
+            </Text>
+
+            <Text className="text-white text-[17px] font-semibold">
+              Major
+            </Text>
+
+          </View>
+
+          <Text
+            className="text-[#8491A5] text-[12px] mt-1 leading-4"
+            numberOfLines={2}
+          >
+            {text}
+          </Text>
+
+        </View>
+
+        {/* TRANSPOSE / CAPO */}
+        <View className="items-end justify-center ml-3 min-w-[76px]">
+
+          <Text
+            className="text-[#8491A5] text-[9px] font-bold tracking-[1px]"
+            numberOfLines={1}
+          >
+            {transOrCapo}
+          </Text>
+
+          <View className="flex-row items-center mt-1 gap-1">
+
+            <Text
+              className={`text-[26px] font-extrabold ${
+                selected ? 'text-[#34D399]' : 'text-[#34D399]'
+              }`}
+            >
+              {transposeNumber}
+            </Text>
+
+            <Ionicons
+              name="arrow-forward"
+              size={13}
+              color="#34D399"
+            />
+
+          </View>
+
+        </View>
+
+      </View>
+    </View>
+  )
 }
