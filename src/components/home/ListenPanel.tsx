@@ -1,15 +1,17 @@
 
 import {
-    ActivityIndicator,
-    Animated,
-    Text,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  Animated,
+  StyleProp,
+  Text,
+  TouchableOpacity,
+  View,
+  ViewStyle,
 } from "react-native";
 
+import { useTranslation } from "@/i18n";
 import { Footer } from "../others/Footer";
 import { Header } from "../others/Header";
-import { useTranslation } from "@/i18n";
 
 type ListenPanelProps = {
   isListening: boolean;
@@ -17,6 +19,7 @@ type ListenPanelProps = {
   onTranspose: () => void;
   firstPulse: Animated.Value;
   secondPulse: Animated.Value;
+  pulseStyle: (pulse: Animated.Value) => StyleProp<ViewStyle>;
 };
 
 export const ListenPanel = ({
@@ -25,23 +28,9 @@ export const ListenPanel = ({
   onTranspose,
   firstPulse,
   secondPulse,
+  pulseStyle
 }: ListenPanelProps) => {
   const { t } = useTranslation();
-
-  const pulseStyle = (value: Animated.Value) => ({
-    opacity: value.interpolate({
-      inputRange: [0, 1],
-      outputRange: [0.45, 0],
-    }),
-    transform: [
-      {
-        scale: value.interpolate({
-          inputRange: [0, 1],
-          outputRange: [1, 1.6],
-        }),
-      },
-    ],
-  });
 
   return (
     <View className="flex-1">

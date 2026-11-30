@@ -12,7 +12,7 @@ export default function Index() {
     if (pathname !== "/") return;
 
     const timer = setTimeout(() => {
-      router.replace("/routey");
+      router.replace("/home");
     }, 3000);
 
     return () => {

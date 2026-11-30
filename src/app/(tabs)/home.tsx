@@ -8,7 +8,7 @@ import { Screen } from "@/components/others/Screen";
 import { useTranslation } from "@/i18n";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { Alert, Animated } from "react-native";
+import { Alert, Animated, StyleProp, ViewStyle } from "react-native";
 
 export default function Home() {
   const { t } = useTranslation();
@@ -102,6 +102,21 @@ export default function Home() {
     router.push("/transpose");
   };
 
+  const pulseStyle = (value: Animated.Value) => ({
+    opacity: value.interpolate({
+      inputRange: [0, 1],
+      outputRange: [0.45, 0],
+    }),
+    transform: [
+      {
+        scale: value.interpolate({
+          inputRange: [0, 1],
+          outputRange: [1, 1.6],
+        }),
+      },
+    ],
+  });
+
   return (
     <Screen>
       <ListenPanel
@@ -110,6 +125,9 @@ export default function Home() {
         onTranspose={handleTranspose}
         firstPulse={firstPulse}
         secondPulse={secondPulse}
+        pulseStyle={
+          pulseStyle as unknown as (pulse: Animated.Value) => StyleProp<ViewStyle>
+        }
       />
     </Screen>
   );
