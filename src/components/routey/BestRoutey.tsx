@@ -6,8 +6,10 @@ import { Pressable, ScrollView, Text, View } from 'react-native'
 import { Footer } from '../others/Footer'
 import { InstrumentRoute } from './InstrumentRoute'
 import { InstrumentType } from './InstrumentType'
+import { getRouteRecommendations } from './routeRecommendations'
 
 type BestRouteyProps = {
+  detectedKey?: string
   isKeyboard?: boolean
   isGuitar?: boolean
   selectInstrument?: () => void
@@ -26,6 +28,7 @@ type BestRouteyProps = {
 }
 
 export const BestRoutey = ({
+  detectedKey,
   isKeyboard,
   isGuitar,
   selectInstrument,
@@ -42,6 +45,22 @@ export const BestRoutey = ({
   keyboardNGuitarRoute5,
 }: BestRouteyProps) => {
   const { t } = useTranslation()
+  const isGuitarRoute = !isKeyboard
+  const routes = getRouteRecommendations(detectedKey, isGuitarRoute)
+  const routeSelections = [
+    keyboardNGuitarRoute1,
+    keyboardNGuitarRoute2,
+    keyboardNGuitarRoute3,
+    keyboardNGuitarRoute4,
+    keyboardNGuitarRoute5,
+  ]
+  const routeActions = [
+    funKeyboardNGuitarRoute1,
+    funKeyboardNGuitarRoute2,
+    funKeyboardNGuitarRoute3,
+    funKeyboardNGuitarRoute4,
+    funKeyboardNGuitarRoute5,
+  ]
 
   return (
     <View className="flex-1 bg-[#0B0D12]">
@@ -111,8 +130,8 @@ export const BestRoutey = ({
 
           <View className="mt-5 flex-row items-end justify-between">
 
-            <Text className="text-white text-[64px] font-extrabold leading-[70px]">
-              C
+            <Text className="text-white text-[48px] font-extrabold leading-[56px]">
+              {detectedKey || '?'}
             </Text>
 
             <View className="mb-2 flex-row items-center gap-1">
@@ -166,7 +185,7 @@ export const BestRoutey = ({
 
         </View>
 
-        {/* KEYBOARD ROUTES */}
+        {/* ROUTE OPTIONS */}
         {isKeyboard ? (
           <>
             <View className="mt-8 mb-2 gap-2">
@@ -178,7 +197,7 @@ export const BestRoutey = ({
 
                 <View className="bg-[#202632] rounded-lg px-2.5 py-1">
                   <Text className="text-[#8491A5] text-xs font-semibold">
-                    {t("optionsCount", { count: 5 })}
+                    {t("optionsCount", { count: routes.length })}
                   </Text>
                 </View>
               </View>
@@ -188,61 +207,6 @@ export const BestRoutey = ({
               </Text>
 
             </View>
-
-            <Pressable onPress={funKeyboardNGuitarRoute1}>
-              <InstrumentRoute
-                selected={keyboardNGuitarRoute1}
-                title="D"
-                text={t("easyWhiteKey")}
-                transposeNumber="+6"
-                transOrCapo={t("transposeLabel")}
-                isGuitar = {isGuitar}
-              />
-            </Pressable>
-
-            <Pressable onPress={funKeyboardNGuitarRoute2}>
-              <InstrumentRoute
-                selected={keyboardNGuitarRoute2}
-                title="A"
-                text={t("easyWhiteKey")}
-                transposeNumber="-1"
-                transOrCapo={t("transposeLabel")}
-                isGuitar = {isGuitar}
-              />
-            </Pressable>
-
-            <Pressable onPress={funKeyboardNGuitarRoute3}>
-              <InstrumentRoute
-                selected={keyboardNGuitarRoute3}
-                title="E"
-                text={t("comfortableHand")}
-                transposeNumber="+4"
-                transOrCapo={t("transposeLabel")}
-                isGuitar= {isGuitar}
-              />
-            </Pressable>
-
-            <Pressable onPress={funKeyboardNGuitarRoute4}>
-              <InstrumentRoute
-                selected={keyboardNGuitarRoute4}
-                title="E"
-                text={t("comfortableHand")}
-                transposeNumber="+4"
-                transOrCapo={t("transposeLabel")}
-                isGuitar= {isGuitar}
-              />
-            </Pressable>
-
-            <Pressable onPress={funKeyboardNGuitarRoute5}>
-              <InstrumentRoute
-                selected={keyboardNGuitarRoute5}
-                title="E"
-                text={t("comfortableHand")}
-                transposeNumber="+4"
-                transOrCapo={t("transposeLabel")}
-                isGuitar = {isGuitar}
-              />
-            </Pressable>
           </>
         ) : (
           <>
@@ -256,7 +220,7 @@ export const BestRoutey = ({
 
                 <View className="bg-[#202632] rounded-lg px-2.5 py-1">
                   <Text className="text-[#8491A5] text-xs font-semibold">
-                    {t("optionsCount", { count: 5 })}
+                    {t("optionsCount", { count: routes.length })}
                   </Text>
                 </View>
               </View>
@@ -266,62 +230,39 @@ export const BestRoutey = ({
               </Text>
 
             </View>
-
-            <Pressable onPress={funKeyboardNGuitarRoute1}>
-              <InstrumentRoute
-                selected={keyboardNGuitarRoute1}
-                title="E"
-                text={t("comfortableHand")}
-                transposeNumber="+4"
-                transOrCapo={t("capoFretLabel")}
-                isGuitar ={isGuitar}
-              />
-            </Pressable>
-
-            <Pressable onPress={funKeyboardNGuitarRoute2}>
-              <InstrumentRoute
-                selected={keyboardNGuitarRoute2}
-                title="E"
-                text={t("comfortableHand")}
-                transposeNumber="+4"
-                transOrCapo={t("capoFretLabel")}
-                isGuitar ={isGuitar}
-              />
-            </Pressable>
-
-            <Pressable onPress={funKeyboardNGuitarRoute3}>
-              <InstrumentRoute
-                selected={keyboardNGuitarRoute3}
-                title="E"
-                text={t("comfortableHand")}
-                transposeNumber="+4"
-                transOrCapo={t("capoFretLabel")}
-                isGuitar ={isGuitar}
-              />
-            </Pressable>
-
-            <Pressable onPress={funKeyboardNGuitarRoute4}>
-              <InstrumentRoute
-                selected={keyboardNGuitarRoute4}
-                title="E"
-                text={t("comfortableHand")}
-                transposeNumber="+4"
-                transOrCapo={t("capoFretLabel")}
-                isGuitar ={isGuitar}
-              />
-            </Pressable>
-
-            <Pressable onPress={funKeyboardNGuitarRoute5}>
-              <InstrumentRoute
-                selected={keyboardNGuitarRoute5}
-                title="E"
-                text={t("comfortableHand")}
-                transposeNumber="+4"
-                transOrCapo={t("capoFretLabel")}
-                isGuitar ={isGuitar}
-              />
-            </Pressable>
           </>
+        )}
+
+        {routes.length > 0 ? (
+          routes.map((route, index) => (
+            <Pressable key={route.key} onPress={routeActions[index]}>
+              <InstrumentRoute
+                selected={routeSelections[index]}
+                recommended={index === 0}
+                title={route.key}
+                text={
+                  isKeyboard
+                    ? t("easyWhiteKey")
+                    : route.isBarre
+                      ? t("barreChordShape")
+                      : t("comfortableHand")
+                }
+                transposeNumber={
+                  route.adjustment > 0
+                    ? `+${route.adjustment}`
+                    : `${route.adjustment}`
+                }
+                transOrCapo={
+                  isKeyboard ? t("transposeLabel") : t("capoFretLabel")
+                }
+                isGuitar={isGuitarRoute}
+              />
+            </Pressable>
+          ))
+        ) : (
+          <Text className="mt-3 text-[#8491A5] text-sm leading-5">
+            {t("routeKeyUnavailable")}
+          </Text>
         )}
 
         {/* FOOTER */}

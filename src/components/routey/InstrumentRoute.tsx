@@ -5,6 +5,7 @@ import { useTranslation } from '@/i18n'
 
 type InstrumentRouteProps = {
     selected?: boolean
+    recommended?: boolean
     title?: string
     text?: string
     transposeNumber?: string
@@ -14,6 +15,7 @@ type InstrumentRouteProps = {
 
 export const InstrumentRoute = ({
     selected,
+    recommended,
     title,
     text,
     transposeNumber,
@@ -64,6 +66,15 @@ export const InstrumentRoute = ({
                         <Text className="text-white text-[17px] font-semibold">
                             {t("major")}
                         </Text>
+
+                        {recommended && (
+                            <View className="flex-row items-center gap-1 ml-1 rounded-full bg-[#1A3B30] px-2 py-1">
+                                <Ionicons name="star" size={11} color="#34D399" />
+                                <Text className="text-[#34D399] text-[10px] font-bold">
+                                    {t("recommendedRoute")}
+                                </Text>
+                            </View>
+                        )}
 
                     </View>
 

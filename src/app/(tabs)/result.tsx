@@ -27,7 +27,10 @@ export default function Result() {
   };
 
   const handleRoutey = () => {
-    router.push("/(tabs)/routey");
+    router.push({
+      pathname: "/(tabs)/routey",
+      params: { detectedKey },
+    });
   }
 
   return (

@@ -2,9 +2,11 @@
 import { Screen } from "@/components/others/Screen";
 import { BestRoutey } from "@/components/routey/BestRoutey";
 import { useBackFunction } from "@/hooks/useBackFunction";
+import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 
 export default function Routey() {
+  const params = useLocalSearchParams<{ detectedKey?: string }>();
   const [isKeyboard, setIsKeyboard] = useState(true);
   const [selectedRoute, setSelectedRoute] = useState(1);
 
@@ -12,11 +14,13 @@ export default function Routey() {
 
   const selectInstrument = () => {
     setIsKeyboard((prev) => !prev);
+    setSelectedRoute(1);
   };
 
   return (
     <Screen>
       <BestRoutey
+        detectedKey={params.detectedKey}
         isKeyboard={isKeyboard}
         isGuitar={!isKeyboard}
         selectInstrument={selectInstrument}
