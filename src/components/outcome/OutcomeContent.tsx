@@ -3,10 +3,10 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 
+import { useTranslation } from "@/i18n";
 import { Header } from "../others/Header";
 import { RelativeChords } from "../result/RelativeChords";
 import { TransposeValues } from "../transpose/TransposeValues";
-import { useTranslation } from "@/i18n";
 
 type GuitarOption = {
   shapeKey: string;

@@ -7,8 +7,8 @@ import {
   View,
 } from "react-native";
 
-import { Header } from "../others/Header";
 import { useTranslation } from "@/i18n";
+import { Header } from "../others/Header";
 
 type DiatonicChord = {
   degree: string;
