@@ -1,8 +1,8 @@
 
+import { useTranslation } from "@/i18n";
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import { Image } from "react-native";
-import { useTranslation } from "@/i18n";
 
 export const unstable_settings = {
   anchor: "home",
@@ -73,6 +73,14 @@ export default function TabsLayout() {
         }}
       />
 
+      <Tabs.Screen name="routey" options={{
+        title: "Easy Play",
+        tabBarLabel: "Easy Play",
+        tabBarIcon: ({ size, focused }) => (
+          <Ionicons name={focused ? "options" : "options-outline"} size={23} color={focused ? "#34D399" : "#8491A5"} />
+        )
+      }} />
+
       {/* Transpose */}
       <Tabs.Screen
         name="transpose"
@@ -99,12 +107,6 @@ export default function TabsLayout() {
         }
       }} />
       <Tabs.Screen name="outcome" options={{
-        tabBarItemStyle: {
-          display: "none"
-        }
-      }} />
-
-      <Tabs.Screen name ="routey" options ={{
         tabBarItemStyle: {
           display: "none"
         }
