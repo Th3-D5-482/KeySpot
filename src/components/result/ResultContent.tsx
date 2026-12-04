@@ -9,6 +9,7 @@ import {
 
 import { useTranslation } from "@/i18n";
 import { Header } from "../others/Header";
+import { ResultOptions } from "./ResultOptions";
 
 type DiatonicChord = {
   degree: string;
@@ -24,6 +25,7 @@ type ResultContentProps = {
   onDetectAnother: () => void;
   onRoutey: () => void;
   onBack: () => void;
+  onTranspose?: () => void;
 };
 
 export const ResultContent = ({
@@ -35,6 +37,7 @@ export const ResultContent = ({
   onDetectAnother,
   onRoutey,
   onBack,
+  onTranspose
 }: ResultContentProps) => {
   const { t } = useTranslation();
   const localizedMode =
@@ -119,44 +122,12 @@ export const ResultContent = ({
 
         </View>
 
+        {/* BEST ROUTE */}
+        <ResultOptions title ="Find your Best Route" text ="Discover easier keys to play on your instrument." onPress={onRoutey} symbol="git-network-outline" isFirst={true} />
+
         {/* TRANSPOSE ACTION */}
-
-        <TouchableOpacity
-          activeOpacity={0.8}
-          onPress={onRoutey}
-          accessibilityRole="button"
-          className="flex-row items-center rounded-[20px] border border-[#285B4B] bg-[#14251F] mt-4 px-4 py-4"
-        >
-
-          <View className="w-11 h-11 items-center justify-center rounded-2xl bg-[#203D32]">
-
-            <Ionicons
-              name="swap-horizontal"
-              size={23}
-              color="#34D399"
-            />
-
-          </View>
-
-          <View className="flex-1 ml-3">
-
-            <Text className="text-[#F8FAFC] text-[14px] font-bold">
-              {t("transposeThisKey")}
-            </Text>
-
-            <Text className="text-[#8491A5] text-[11px] mt-1">
-              {t("changeKeyToSuit")}
-            </Text>
-
-          </View>
-
-          <Ionicons
-            name="chevron-forward"
-            size={20}
-            color="#34D399"
-          />
-
-        </TouchableOpacity>
+        <ResultOptions title ="Transpose this key" text ="Change your song to a different musical key." onPress={onTranspose} symbol ="sync-outline" isFirst={false} />
+        
 
         {/* DIATONIC CHORDS */}
 

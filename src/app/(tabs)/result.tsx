@@ -33,6 +33,14 @@ export default function Result() {
     });
   }
 
+  const goToTranspose = () => {
+    router.push({
+      pathname: "/(tabs)/transpose",
+      params: { detectedKey },
+    });
+  }
+
+
   return (
     <Screen>
       <ResultContent
@@ -44,6 +52,7 @@ export default function Result() {
         onDetectAnother={handleDetectAnother}
         onRoutey={handleRoutey}
         onBack={backFunction}
+        onTranspose={goToTranspose}
       />
     </Screen>
   );
