@@ -102,6 +102,10 @@ export default function Home() {
     router.push("/transpose");
   };
 
+  const goToRoutey = () => {
+    router.push("/easyPlay");
+  }
+
   const pulseStyle = (value: Animated.Value) => ({
     opacity: value.interpolate({
       inputRange: [0, 1],
@@ -128,6 +132,7 @@ export default function Home() {
         pulseStyle={
           pulseStyle as unknown as (pulse: Animated.Value) => StyleProp<ViewStyle>
         }
+        onBestPlay={goToRoutey}
       />
     </Screen>
   );
