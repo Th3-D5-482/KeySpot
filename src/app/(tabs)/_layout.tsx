@@ -73,7 +73,7 @@ export default function TabsLayout() {
         }}
       />
 
-      <Tabs.Screen name="routey" options={{
+      <Tabs.Screen name="easyPlay" options={{
         title: "Easy Play",
         tabBarLabel: "Easy Play",
         tabBarIcon: ({ size, focused }) => (
