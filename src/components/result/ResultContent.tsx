@@ -48,15 +48,14 @@ export const ResultContent = ({
         : detectedMode;
 
   return (
-    <View className="flex-1">
-
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{
-          paddingTop: 8,
-          paddingBottom: 28,
-        }}
-      >
+    <ScrollView
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={{
+        paddingTop: 8,
+        paddingBottom: 28,
+      }}
+    >
+      <View className="flex-1">
 
         {/* HEADER */}
 
@@ -123,11 +122,11 @@ export const ResultContent = ({
         </View>
 
         {/* BEST ROUTE */}
-        <ResultOptions title ="Find your Best Route" text ="Discover easier keys to play on your instrument." onPress={onRoutey} symbol="git-network-outline" isFirst={true} />
+        <ResultOptions title="Find your Best Route" text="Discover easier keys to play on your instrument." onPress={onRoutey} symbol="git-network-outline" isFirst={true} />
 
         {/* TRANSPOSE ACTION */}
-        <ResultOptions title ="Transpose this key" text ="Change your song to a different musical key." onPress={onTranspose} symbol ="sync-outline" isFirst={false} />
-        
+        <ResultOptions title="Transpose this key" text="Change your song to a different musical key." onPress={onTranspose} symbol="sync-outline" isFirst={false} />
+
 
         {/* DIATONIC CHORDS */}
 
@@ -225,8 +224,8 @@ export const ResultContent = ({
 
         </TouchableOpacity>
 
-      </ScrollView>
+      </View>
 
-    </View>
+    </ScrollView>
   );
 };

@@ -37,14 +37,13 @@ export const ListenPanel = ({
   const { t } = useTranslation();
 
   return (
-    <View className="flex-1 bg-[#0F1117]">
-
-      <ScrollView
+    <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{
           paddingBottom: 32,
         }}
       >
+    <View className="flex-1 bg-[#0F1117]">
 
         {/* HEADER */}
         <Header
@@ -259,8 +258,8 @@ export const ListenPanel = ({
           <Footer />
         </View>
 
-      </ScrollView>
+        </View>
 
-    </View>
+      </ScrollView>
   );
 };

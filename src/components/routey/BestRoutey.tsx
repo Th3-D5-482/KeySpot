@@ -63,11 +63,11 @@ export const BestRoutey = ({
   ]
 
   return (
-    <View className="flex-1 bg-[#0B0D12]">
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: 24 }}
-      >
+    <ScrollView
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={{ paddingBottom: 24 }}
+    >
+      <View className="flex-1 bg-[#0B0D12]">
 
         <Header
           title={t("playYourWay")}
@@ -270,7 +270,8 @@ export const BestRoutey = ({
           <Footer />
         </View>
 
-      </ScrollView>
-    </View>
+      </View>
+
+    </ScrollView>
   )
 }
