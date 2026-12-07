@@ -1,8 +1,15 @@
 import { Header } from '@/components/others/Header'
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons'
 import { Pressable, Text, View } from 'react-native'
+import { InstrumentSelection } from './InstrumentSelection'
 
-export const EasyPagePage = () => {
+type EasyPagePageProps = {
+  isKeyboardSelected?: boolean
+  setIsKeyboardSelected?: (value: boolean) => void
+  switchInstrument?: () => void
+}
+
+export const EasyPagePage = ({ isKeyboardSelected, setIsKeyboardSelected, switchInstrument }: EasyPagePageProps) => {
   return (
     <View className='flex-1'>
       <Header title='Easy Play' showBackButton={false} />
@@ -21,16 +28,24 @@ export const EasyPagePage = () => {
           <View className='w-0.5 bg-gray-400' />
           <View className='flex-1'>
             <Text className='text-gray-400 text-lg'>Detected Key</Text>
-            <Text className='text-white font-bold text-xl'>D# / Eb Major</Text>
+            <Text className='text-white font-bold text-lg'>D# / Eb Major</Text>
           </View>
-          <Pressable className='flex-row border border-[#143029] rounded-full bg-[#143029] p-4 gap-2'>
-            <Ionicons name='pencil' size={20} color='#2dd18b' />
-            <Text className='text-[#2dd18b] font-bold '>Change</Text>
+          <Pressable className='flex-row border border-[#143029] rounded-full bg-[#143029] p-4 gap-2 items-center justify-center'>
+            <Ionicons name='pencil' size={18} color='#2dd18b' />
+            <Text className='text-[#2dd18b] font-bold'>Change</Text>
           </Pressable>
         </View>
         <View className='mt-6 flex-row gap-2'>
-          <MaterialCommunityIcons name="piano" size={25} color="#8c96a6"/>
-          <Text className ='text-xl text-gray-400 font-bold'>INSTRUMENT</Text>
+          <MaterialCommunityIcons name="piano" size={20} color="#8c96a6" />
+          <Text className='text-gray-400 font-bold'>INSTRUMENT</Text>
+        </View>
+        <View className='flex-row mt-6 gap-3'>
+          <Pressable onPress ={switchInstrument}>
+            <InstrumentSelection instrumentName="Keyboard" instrumentDescription="Find easy keys for piano" instrumentIcon="piano" selected={isKeyboardSelected} />
+          </Pressable>
+          <Pressable onPress ={switchInstrument}>
+            <InstrumentSelection instrumentName="Guitar" instrumentDescription="Get capo suggestions" instrumentIcon="guitar-acoustic" selected={!isKeyboardSelected} />
+          </Pressable>
         </View>
       </View>
     </View>
