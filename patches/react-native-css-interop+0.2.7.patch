@@ -1,0 +1,38 @@
+diff --git a/node_modules/react-native-css-interop/src/runtime/components.ts b/node_modules/react-native-css-interop/src/runtime/components.ts
+--- a/node_modules/react-native-css-interop/src/runtime/components.ts
++++ b/node_modules/react-native-css-interop/src/runtime/components.ts
+@@ -3,8 +3,7 @@
+ import {
+   ActivityIndicator,
+   FlatList,
+   Image,
+-  ImageBackground,
+   KeyboardAvoidingView,
+   Pressable,
+   ScrollView,
+@@ -48,10 +47,6 @@ remapProps(FlatList, {
+   columnWrapperClassName: "columnWrapperStyle",
+   contentContainerClassName: "contentContainerStyle",
+ });
+-remapProps(ImageBackground, {
+-  className: "style",
+-  imageClassName: "imageStyle",
+-});
+ remapProps(KeyboardAvoidingView, {
+   className: "style",
+   contentContainerClassName: "contentContainerStyle",
+diff --git a/node_modules/react-native-css-interop/dist/runtime/components.js b/node_modules/react-native-css-interop/dist/runtime/components.js
+--- a/node_modules/react-native-css-interop/dist/runtime/components.js
++++ b/node_modules/react-native-css-interop/dist/runtime/components.js
+@@ -19,11 +19,7 @@
+     ListHeaderComponentClassName: "ListHeaderComponentStyle",
+     columnWrapperClassName: "columnWrapperStyle",
+     contentContainerClassName: "contentContainerStyle",
+ });
+-(0, api_1.remapProps)(react_native_1.ImageBackground, {
+-    className: "style",
+-    imageClassName: "imageStyle",
+-});
+ (0, api_1.remapProps)(react_native_1.KeyboardAvoidingView, {
+     className: "style",
+     contentContainerClassName: "contentContainerStyle",

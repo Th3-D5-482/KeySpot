@@ -1,5 +1,5 @@
 
-import { Ionicons } from "@expo/vector-icons";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Text, TouchableOpacity, View } from "react-native";
 import { useTranslation } from "@/i18n";
 
@@ -29,8 +29,8 @@ export const Header = ({
           onPress={onBackFunction}
           className="h-12 w-12 items-center justify-center rounded-2xl border border-[#252D3A] bg-[#151922] mr-4"
         >
-          <Ionicons
-            name="chevron-back"
+          <MaterialCommunityIcons
+            name="chevron-left"
             size={22}
             color="#E2E8F0"
           />

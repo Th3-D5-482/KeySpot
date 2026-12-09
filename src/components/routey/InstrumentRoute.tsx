@@ -1,5 +1,5 @@
 
-import { Ionicons } from '@expo/vector-icons'
+import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { Text, View } from 'react-native'
 import { useTranslation } from '@/i18n'
 
@@ -69,7 +69,7 @@ export const InstrumentRoute = ({
 
                         {recommended && (
                             <View className="flex-row items-center gap-1 ml-1 rounded-full bg-[#1A3B30] px-2 py-1">
-                                <Ionicons name="star" size={11} color="#34D399" />
+                                <MaterialCommunityIcons name="star" size={11} color="#34D399" />
                                 <Text className="text-[#34D399] text-[10px] font-bold">
                                     {t("recommendedRoute")}
                                 </Text>
@@ -105,8 +105,8 @@ export const InstrumentRoute = ({
                             {transposeNumber}
                         </Text>
 
-                        <Ionicons
-                            name="arrow-forward"
+                        <MaterialCommunityIcons
+                            name="arrow-right"
                             size={13}
                             color={routeColor}
                         />

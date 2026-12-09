@@ -1,5 +1,5 @@
 
-import { Ionicons } from "@expo/vector-icons";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Text, View } from "react-native";
 import { useTranslation } from "@/i18n";
 
@@ -46,8 +46,8 @@ export const TransposeValues = ({
         {/* ARROW */}
 
         <View className="mx-2 h-10 w-10 items-center justify-center rounded-full border border-[#303A49] bg-[#202632]">
-          <Ionicons
-            name="arrow-forward"
+          <MaterialCommunityIcons
+            name="arrow-right"
             size={19}
             color="#8491A5"
           />

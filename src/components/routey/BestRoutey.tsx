@@ -1,7 +1,7 @@
 
 import { Header } from '@/components/others/Header'
 import { useTranslation } from '@/i18n'
-import { Ionicons } from '@expo/vector-icons'
+import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { Pressable, ScrollView, Text, View } from 'react-native'
 import { Footer } from '../others/Footer'
 import { InstrumentRoute } from './InstrumentRoute'
@@ -100,8 +100,8 @@ export const BestRoutey = ({
 
             <View className="flex-row items-center gap-3">
               <View className="w-12 h-12 rounded-2xl bg-[#1A3B30] items-center justify-center">
-                <Ionicons
-                  name="musical-note"
+                <MaterialCommunityIcons
+                  name="music-note"
                   size={24}
                   color="#34D399"
                 />
@@ -135,8 +135,8 @@ export const BestRoutey = ({
             </Text>
 
             <View className="mb-2 flex-row items-center gap-1">
-              <Ionicons
-                name="checkmark-circle"
+              <MaterialCommunityIcons
+                name="check-circle"
                 size={16}
                 color="#34D399"
               />
@@ -160,8 +160,8 @@ export const BestRoutey = ({
           >
             <InstrumentType
               icon={
-                <Ionicons
-                  name="musical-notes"
+                <MaterialCommunityIcons
+                  name="piano"
                   size={19}
                   color={isKeyboard ? '#34D399' : '#8491A5'}
                 />
@@ -172,8 +172,8 @@ export const BestRoutey = ({
 
             <InstrumentType
               icon={
-                <Ionicons
-                  name="musical-notes"
+                <MaterialCommunityIcons
+                  name="guitar-acoustic"
                   size={19}
                   color={isGuitar ? '#34D399' : '#8491A5'}
                 />

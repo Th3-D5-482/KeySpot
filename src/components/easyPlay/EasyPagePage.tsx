@@ -1,6 +1,6 @@
 
 import { Header } from '@/components/others/Header'
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons'
+import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { Pressable, ScrollView, Text, View } from 'react-native'
 import { InstrumentSelection } from './InstrumentSelection'
 
@@ -79,8 +79,8 @@ export const EasyPagePage = ({
               <View className="bg-[#191f29] border border-[#2a323e] rounded-2xl p-4 flex-row items-center">
 
                 <View className="w-12 h-12 rounded-2xl bg-[#143328] items-center justify-center">
-                  <Ionicons
-                    name="musical-note"
+                  <MaterialCommunityIcons
+                    name="music-note"
                     size={24}
                     color="#30d394"
                   />
@@ -92,7 +92,7 @@ export const EasyPagePage = ({
                   </Text>
 
                   <Text className="text-white text-xl font-bold mt-1">
-                    D# / Eb Major
+                    C Major
                   </Text>
                 </View>
 
@@ -100,7 +100,7 @@ export const EasyPagePage = ({
                   onPress={onChangeDetectedKey}
                   className="flex-row items-center gap-1.5 bg-[#202b30] border border-[#315044] rounded-xl px-3 py-2.5 active:opacity-70"
                 >
-                  <Ionicons name="pencil" size={14} color="#30d394" />
+                  <MaterialCommunityIcons name="pencil-outline" size={14} color="#30d394" />
                   <Text className="text-[#30d394] text-xs font-bold">
                     Change
                   </Text>

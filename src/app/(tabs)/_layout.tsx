@@ -1,6 +1,6 @@
 
 import { useTranslation } from "@/i18n";
-import { Ionicons } from "@expo/vector-icons";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import { Image } from "react-native";
 
@@ -74,10 +74,14 @@ export default function TabsLayout() {
       />
 
       <Tabs.Screen name="easyPlay" options={{
-        title: "Easy Play",
-        tabBarLabel: "Easy Play",
-        tabBarIcon: ({ size, focused }) => (
-          <Ionicons name={focused ? "options" : "options-outline"} size={23} color={focused ? "#34D399" : "#8491A5"} />
+        title: "Best Route",
+        tabBarLabel: "Best Route",
+        tabBarIcon: ({ focused }) => (
+          <MaterialCommunityIcons
+            name={focused ? "music-note" : "music-note-outline"}
+            size={23}
+            color={focused ? "#34D399" : "#8491A5"}
+          />
         )
       }} />
 
@@ -88,12 +92,8 @@ export default function TabsLayout() {
           title: t("transposeTab"),
 
           tabBarIcon: ({ size, focused }) => (
-            <Ionicons
-              name={
-                focused
-                  ? "swap-horizontal"
-                  : "swap-horizontal-outline"
-              }
+            <MaterialCommunityIcons
+              name="swap-horizontal"
               size={23}
               color={focused ? "#34D399" : "#8491A5"}
             />

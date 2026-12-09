@@ -1,5 +1,5 @@
 
-import { Ionicons } from "@expo/vector-icons";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import {
   ScrollView,
   Text,
@@ -99,8 +99,8 @@ export const ResultContent = ({
 
               <View className="flex-row items-center">
 
-                <Ionicons
-                  name="analytics-outline"
+                <MaterialCommunityIcons
+                  name="chart-line"
                   size={18}
                   color="#8491A5"
                 />
@@ -122,10 +122,10 @@ export const ResultContent = ({
         </View>
 
         {/* BEST ROUTE */}
-        <ResultOptions title="Find your Best Route" text="Discover easier keys to play on your instrument." onPress={onRoutey} symbol="git-network-outline" isFirst={true} />
+        <ResultOptions title="Find your Best Route" text="Discover easier keys to play on your instrument." onPress={onRoutey} symbol="source-branch" isFirst={true} />
 
         {/* TRANSPOSE ACTION */}
-        <ResultOptions title="Transpose this key" text="Change your song to a different musical key." onPress={onTranspose} symbol="sync-outline" isFirst={false} />
+        <ResultOptions title="Transpose this key" text="Change your song to a different musical key." onPress={onTranspose} symbol="swap-horizontal" isFirst={false} />
 
 
         {/* DIATONIC CHORDS */}
@@ -133,8 +133,8 @@ export const ResultContent = ({
         <View className="mt-8">
           <View className="flex-row items-center">
             <View className="w-10 h-10 items-center justify-center rounded-xl border border-[#252D3A] bg-[#151922]">
-              <Ionicons
-                name="musical-notes-outline"
+              <MaterialCommunityIcons
+                name="music-note"
                 size={19}
                 color="#34D399"
               />
@@ -172,8 +172,8 @@ export const ResultContent = ({
         <View className="mt-6">
           <View className="flex-row items-center">
             <View className="w-10 h-10 items-center justify-center rounded-xl border border-[#3C3424] bg-[#242019]">
-              <Ionicons
-                name="ear-outline"
+              <MaterialCommunityIcons
+                name="ear-hearing"
                 size={19}
                 color="#FBBF24"
               />
@@ -212,8 +212,8 @@ export const ResultContent = ({
           className="w-full flex-row items-center justify-center rounded-2xl bg-[#34D399] mt-8 py-[17px]"
         >
 
-          <Ionicons
-            name="mic-outline"
+          <MaterialCommunityIcons
+            name="microphone-outline"
             size={20}
             color="#0F1117"
           />

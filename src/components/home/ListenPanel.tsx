@@ -238,14 +238,14 @@ export const ListenPanel = ({
             <ExploreOptions
               title="Find a Route"
               description="Discover easier keys to play"
-              icon="git-branch-outline"
+              icon="source-branch"
               onPress={onBestPlay}
             />
 
             <ExploreOptions
               title="Transpose"
               description="Change your song's key"
-              icon="swap-horizontal-outline"
+              icon="swap-horizontal"
               onPress={onTranspose}
             />
 

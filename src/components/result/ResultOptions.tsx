@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons'
+import { MaterialCommunityIcons } from '@expo/vector-icons'
 import type { ComponentProps } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 
@@ -6,7 +6,7 @@ type ResultOptionsProps = {
     title?: string
     text?: string
     onPress?: () => void
-    symbol?: ComponentProps<typeof Ionicons>['name']
+    symbol?: ComponentProps<typeof MaterialCommunityIcons>['name']
     isFirst?: boolean
 }
 
@@ -21,7 +21,7 @@ export const ResultOptions = ({ title, text, onPress, symbol, isFirst }: ResultO
 
             <View className={`w-11 h-11 items-center justify-center rounded-2xl ${isFirst ? 'bg-[#203D32]':'bg-[#171a24]'} `}>
 
-                <Ionicons
+                <MaterialCommunityIcons
                     name={symbol}
                     size={23}
                     color="#34D399"
@@ -41,8 +41,8 @@ export const ResultOptions = ({ title, text, onPress, symbol, isFirst }: ResultO
 
             </View>
 
-            <Ionicons
-                name="chevron-forward"
+            <MaterialCommunityIcons
+                name="chevron-right"
                 size={20}
                 color={isFirst ? "#34D399" : "#8491A5"}
             />

@@ -1,11 +1,11 @@
 
-import { Ionicons } from "@expo/vector-icons";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Pressable, Text, View } from "react-native";
 
 type ExploreOptionsProps = {
   title: string;
   description: string;
-  icon: keyof typeof Ionicons.glyphMap;
+  icon: keyof typeof MaterialCommunityIcons.glyphMap;
   onPress: () => void;
 };
 
@@ -27,15 +27,15 @@ export const ExploreOptions = ({
       <View className="flex-row items-center justify-between">
 
         <View className="w-11 h-11 rounded-[14px] bg-[#34D399]/10 items-center justify-center">
-          <Ionicons
+          <MaterialCommunityIcons
             name={icon}
             size={22}
             color="#34D399"
           />
         </View>
 
-        <Ionicons
-          name="arrow-forward"
+        <MaterialCommunityIcons
+          name="arrow-right"
           size={17}
           color="#64748B"
         />
