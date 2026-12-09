@@ -2,15 +2,62 @@
 import { Screen } from "@/components/others/Screen";
 import { BestRoutey } from "@/components/routey/BestRoutey";
 import { useBackFunction } from "@/hooks/useBackFunction";
-import { useLocalSearchParams } from "expo-router";
-import { useState } from "react";
+import {
+  useFocusEffect,
+  useLocalSearchParams,
+  useRouter,
+} from "expo-router";
+import { useCallback, useState } from "react";
 
 export default function Routey() {
-  const params = useLocalSearchParams<{ detectedKey?: string }>();
+  const router = useRouter();
+  const params = useLocalSearchParams<{
+    detectedKey?: string;
+    returnTo?: string;
+    mode?: string;
+    confidence?: string;
+    alternative?: string;
+    chords?: string;
+    progression?: string;
+    diatonic?: string;
+  }>();
   const [isKeyboard, setIsKeyboard] = useState(true);
   const [selectedRoute, setSelectedRoute] = useState(1);
 
-  const backFunction = useBackFunction();
+  const backToResult = useCallback(() => {
+    router.replace({
+      pathname: "/(tabs)/result",
+      params: {
+        detectedKey: params.detectedKey,
+        mode: params.mode,
+        confidence: params.confidence,
+        alternative: params.alternative,
+        chords: params.chords,
+        progression: params.progression,
+        diatonic: params.diatonic,
+      },
+    });
+  }, [
+    router,
+    params.detectedKey,
+    params.mode,
+    params.confidence,
+    params.alternative,
+    params.chords,
+    params.progression,
+    params.diatonic,
+  ]);
+  const backFunction = useBackFunction(
+    params.returnTo === "result" ? backToResult : undefined
+  );
+
+  useFocusEffect(
+    useCallback(() => {
+      if (params.returnTo !== "result") return;
+
+      return () => router.setParams({ returnTo: undefined });
+    }, [params.returnTo, router])
+  );
 
   const selectInstrument = () => {
     setIsKeyboard((prev) => !prev);

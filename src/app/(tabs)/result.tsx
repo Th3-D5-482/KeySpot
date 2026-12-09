@@ -29,14 +29,14 @@ export default function Result() {
   const handleRoutey = () => {
     router.push({
       pathname: "/(tabs)/routey",
-      params: { detectedKey },
+      params: { ...params, returnTo: "result" },
     });
   }
 
   const goToTranspose = () => {
     router.push({
       pathname: "/(tabs)/transpose",
-      params: { detectedKey },
+      params: { ...params, returnTo: "result" },
     });
   }
 

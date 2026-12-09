@@ -30,15 +30,30 @@ export default function Transpose() {
   const routeOriginalKey = Array.isArray(originalKeyParam)
     ? originalKeyParam[0]
     : originalKeyParam;
+  const routeDetectedKey = Array.isArray(detectedKey)
+    ? detectedKey[0]
+    : detectedKey;
   const initialOriginalKey =
     routeOriginalKey && NOTE_NAMES.includes(routeOriginalKey)
       ? routeOriginalKey
       : "C";
+  const initialTargetKey =
+    routeDetectedKey && NOTE_NAMES.includes(routeDetectedKey)
+      ? routeDetectedKey
+      : "A";
 
   const [originalKey, setOriginalKey] = useState(initialOriginalKey);
-  const [targetKey, setTargetKey] = useState("A");
+  const [targetKey, setTargetKey] = useState(initialTargetKey);
 
   const showBackButton = isFocused && returnTo === "result";
+
+  useFocusEffect(
+    useCallback(() => {
+      if (routeDetectedKey && NOTE_NAMES.includes(routeDetectedKey)) {
+        setTargetKey(routeDetectedKey);
+      }
+    }, [routeDetectedKey])
+  );
 
   const resultParams = useMemo(
     () => ({

@@ -106,6 +106,11 @@ export default function TabsLayout() {
           display: "none"
         }
       }} />
+      <Tabs.Screen name="routey" options={{
+        tabBarItemStyle: {
+          display: "none"
+        }
+      }} />
       <Tabs.Screen name="outcome" options={{
         tabBarItemStyle: {
           display: "none"
