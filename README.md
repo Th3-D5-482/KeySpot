@@ -65,7 +65,6 @@ KeySpot is an evolving project, with several ideas planned for future developmen
 - Pianists & Keyboardists 🎹
 - Singers 🎤
 - Bassists 🎵
-- Worship Musicians
 - Music Producers 🎧
 - Anyone who enjoys playing by ear.
 
