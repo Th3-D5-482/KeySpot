@@ -1,77 +1,84 @@
 # 🎹 KeySpot
 
-> Hear it. Know the key. Play along.
+> **Hear it. Know the key. Play along.**
 
-KeySpot instantly detects the musical key of any song.
+KeySpot is a music utility application built for musicians who want to identify the musical key of a song, transpose between keys, and discover easier ways to play.
 
-Perfect for musicians who want to quickly find a song's key and start playing without wasting time.
+Designed with simplicity in mind, KeySpot brings essential music tools together in one place, helping musicians spend less time figuring out chords and more time playing music.
 
 ## ✨ Features
 
-- 🎵 Key Detection
-- 🔁 Transpose between musical keys
-- 🌙 Dark Mode
-- ⚡ Fast & Simple
-- 🚫 No Login
-- 🚫 No Account
-- 🚫 No Subscription
+- 🎵 **Key Detection** – Identify a song's musical key using your device's microphone.
+- 🔁 **Transpose** – Calculate semitone differences between any two musical keys.
+- 🎹 **Keyboard Support** – Find alternative keys and easier playing routes for piano and keyboard.
+- 🎸 **Guitar Support** – Explore alternative chord shapes and suggested capo positions.
+- 🎼 **Chord Comparison** – Compare diatonic chords between original and target keys.
+- 🎨 **Dark UI** – A clean, modern interface designed for comfortable use.
+- ⚡ **Simple & Lightweight** – Focused on essential musical functionality.
+- 🔓 **No Login or Account Required** – No subscriptions or unnecessary sign-up process.
 
-## 📱 How It Works
+## 🎯 Easy Play – Find Your Best Route
 
-1. Tap **Listen**
-2. Let KeySpot analyze the song
-3. See the detected key
-4. Enter the original key and the target key to see the transposition
-5. Compare the relative chords in both keys, then play along
+One of KeySpot's core ideas is helping musicians find a more comfortable way to play a song.
 
-## 🔁 Transpose
+Instead of simply transposing a song, Easy Play explores alternative keys based on the selected instrument.
 
-Enter an original key and the key you want to play in. KeySpot shows the semitone change in both directions, so you can choose the shift that suits your instrument.
+**Keyboard**
 
-For example, moving from **A** to **C** can be shown as **+3 semitones** (up) or **−9 semitones** (down). Both shifts reach the same target key, one octave apart.
+- Discover easier keys to play.
+- View semitone shifts in both directions.
+- Explore alternative playing routes.
 
-KeySpot can also show the diatonic chords for the original and target keys side by side:
+**Guitar**
 
-| Chord degree | A major (original) | C major (target) |
-| --- | --- | --- |
-| I | A | C |
-| ii | Bm | Dm |
-| iii | C♯m | Em |
-| IV | D | F |
-| V | E | G |
-| vi | F♯m | Am |
+- Find alternative chord shapes.
+- Get suggested capo positions.
+- Play in the original song key using more familiar chord shapes.
 
-Use the semitone change to transpose a keyboard, or use the target key to find a guitar capo position that lets you play familiar chord shapes in the song's key.
+## 🔁 Transposition
 
-## 🎯 Example
+KeySpot calculates the semitone distance between an original key and a target key, showing both upward and downward transposition options.
 
-```text
-Detected Key
+For example:
 
-A Major
+- A → C: +3 semitones
+- A → C: −9 semitones
 
-Transpose to: C Major
-Semitone change: +3 up or −9 down
+Both reach the same musical key, one octave apart.
 
-Relative chords
-Degree   A Major   C Major
-I        A         C
-ii       Bm        Dm
-iii      C♯m       Em
-IV       D         F
-V        E         G
-vi       F♯m       Am
-```
+KeySpot also displays the corresponding diatonic chords side by side, making it easier to understand and follow the transposition.
 
-## 🚀 Built For
+## 🚀 Future Development
+
+KeySpot is an evolving project, with several ideas planned for future development:
+
+- 🎧 **Music Streaming Integration** – Explore key detection from Spotify, YouTube Music and Apple Music audio streams, subject to platform and API limitations.
+- 📁 **Local Audio Analysis** – Explore detecting musical keys from locally stored audio files.
+- 🥁 **Tempo & Rhythm Detection** – Identify BPM and time signatures.
+- 🎹 **Live Chord Detection** – Explore real-time chord recognition for musicians playing along with a song.
+
+*These are planned enhancements, not currently advertised as completed features.*
+
+## 🎯 Built For
 
 - Guitarists 🎸
-- Pianists 🎹
+- Pianists & Keyboardists 🎹
 - Singers 🎤
 - Bassists 🎵
-- Producers 🎧
-- Anyone who plays by ear
+- Worship Musicians
+- Music Producers 🎧
+- Anyone who enjoys playing by ear.
 
 ---
 
-Made for musicians who want to spend less time searching and more time making music.
+## 💡 The Idea Behind KeySpot
+
+KeySpot was built around a simple idea: musicians shouldn't have to spend unnecessary time figuring out musical keys, transpositions and chord arrangements before they can start playing.
+
+Whether you're playing alone, or practising with a band, KeySpot aims to make that process simpler.
+
+**Less searching. Less guessing. More playing.**
+
+---
+
+*Built with React Native, TypeScript and a passion for music.*
