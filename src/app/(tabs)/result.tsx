@@ -29,7 +29,7 @@ export default function Result() {
   const handleRoutey = () => {
     router.push({
       pathname: "/(tabs)/routey",
-      params: { ...params, returnTo: "result" },
+      params: { ...params, returnTo: "result"},
     });
   }
 

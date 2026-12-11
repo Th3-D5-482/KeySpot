@@ -73,17 +73,20 @@ export default function TabsLayout() {
         }}
       />
 
-      <Tabs.Screen name="easyPlay" options={{
-        title: "Best Route",
-        tabBarLabel: "Best Route",
-        tabBarIcon: ({ focused }) => (
-          <MaterialCommunityIcons
-            name={focused ? "music-note" : "music-note-outline"}
-            size={23}
-            color={focused ? "#34D399" : "#8491A5"}
-          />
-        )
-      }} />
+      <Tabs.Screen
+        name="easyPlay"
+        options={{
+          title: "Best Route",
+          tabBarLabel: "Best Route",
+          tabBarIcon: ({ focused }) => (
+            <MaterialCommunityIcons
+              name={focused ? "music-note" : "music-note-outline"}
+              size={23}
+              color={focused ? "#34D399" : "#8491A5"}
+            />
+          )
+        }}
+      />
 
       {/* Transpose */}
       <Tabs.Screen

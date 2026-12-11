@@ -6,17 +6,30 @@ import { useState } from "react";
 
 export default function EasyPlay() {
     const [isKeyboardSelected, setIsKeyboardSelected] = useState(true);
-    const switchInstrument =() => {
-        setIsKeyboardSelected(!isKeyboardSelected);
+    const [originalKey, setOriginalKey] = useState("C");
+
+    const switchInstrument = () => {
+        setIsKeyboardSelected((selected) => !selected);
     }
 
-    const goToRoutes = () => {
-        router.push('/(tabs)/routey');
+    const goToRoutes = (detectedKey: string) => {
+        router.push({
+            pathname: '/(tabs)/routey',
+            params: { detectedKey },
+        });
     }
 
     return (
         <Screen>
-            <EasyPagePage isKeyboardSelected={isKeyboardSelected} setIsKeyboardSelected={setIsKeyboardSelected}  switchInstrument={switchInstrument} goToRoutes={goToRoutes}/>
+            <EasyPagePage
+                isKeyboardSelected={isKeyboardSelected}
+                setIsKeyboardSelected={setIsKeyboardSelected}
+                switchInstrument={switchInstrument}
+                originalKey={originalKey}
+                setOriginalKey={setOriginalKey}
+                onChangeDetectedKey={setOriginalKey}
+                goToRoutes={goToRoutes}
+            />
         </Screen>
     )
 }

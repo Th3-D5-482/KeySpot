@@ -1,7 +1,7 @@
 
+import { useTranslation } from '@/i18n'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { Text, View } from 'react-native'
-import { useTranslation } from '@/i18n'
 
 type InstrumentRouteProps = {
     selected?: boolean

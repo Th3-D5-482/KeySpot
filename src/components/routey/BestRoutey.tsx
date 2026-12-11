@@ -5,7 +5,6 @@ import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { Pressable, ScrollView, Text, View } from 'react-native'
 import { Footer } from '../others/Footer'
 import { InstrumentRoute } from './InstrumentRoute'
-import { InstrumentType } from './InstrumentType'
 import { getRouteRecommendations } from './routeRecommendations'
 
 type BestRouteyProps = {
@@ -94,7 +93,7 @@ export const BestRoutey = ({
         </View>
 
         {/* DETECTED KEY CARD */}
-        <View className="mt-7 border border-[#285B4B] rounded-[24px] bg-[#12231E] px-5 py-5">
+        <View className="mt-7 border border-[#285B4B] rounded-[24px] bg-[#12231E] px-5 py-5 mb-7">
 
           <View className="flex-row items-center justify-between">
 
@@ -150,45 +149,11 @@ export const BestRoutey = ({
         </View>
 
         {/* INSTRUMENT SELECTOR */}
-        <View className="mt-7 bg-[#151922] border border-[#293240] rounded-2xl p-1.5 flex-row">
-
-          <Pressable
-            className="flex-1"
-            onPress={selectInstrument}
-            accessibilityRole="button"
-            accessibilityLabel={t("switchInstrument")}
-          >
-            <InstrumentType
-              icon={
-                <MaterialCommunityIcons
-                  name="piano"
-                  size={19}
-                  color={isKeyboard ? '#34D399' : '#8491A5'}
-                />
-              }
-              title={t("keyboard")}
-              selected={isKeyboard}
-            />
-
-            <InstrumentType
-              icon={
-                <MaterialCommunityIcons
-                  name="guitar-acoustic"
-                  size={19}
-                  color={isGuitar ? '#34D399' : '#8491A5'}
-                />
-              }
-              title={t("guitar")}
-              selected={isGuitar}
-            />
-          </Pressable>
-
-        </View>
 
         {/* ROUTE OPTIONS */}
         {isKeyboard ? (
           <>
-            <View className="mt-8 mb-2 gap-2">
+            <View className="mt-2 mb-2 gap-2">
 
               <View className="flex-row items-center justify-between">
                 <Text className="text-white text-[22px] font-bold">

@@ -1,167 +1,111 @@
-
-import { Header } from '@/components/others/Header'
-import { MaterialCommunityIcons } from '@expo/vector-icons'
-import { Pressable, ScrollView, Text, View } from 'react-native'
-import { InstrumentSelection } from './InstrumentSelection'
+import { NOTE_NAMES } from '@/components/features/detection/constants';
+import { Header } from '@/components/others/Header';
+import { useTranslation } from '@/i18n';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { useState } from 'react';
+import { Pressable, ScrollView, Text, View } from 'react-native';
+import { ChordsDropDown } from '../common/ChordsDropDown';
+import { InstrumentType } from '../common/InstrumentType';
 
 type EasyPagePageProps = {
-  isKeyboardSelected?: boolean
-  setIsKeyboardSelected?: (value: boolean) => void
-  switchInstrument?: () => void
-  onChangeDetectedKey?: () => void
-  goToRoutes?: () => void
-}
+  originalKey?: string;
+  setOriginalKey?: (value: string) => void;
+  musicalKeys?: string[];
+  onChangeDetectedKey?: (value: string) => void;
+  goToRoutes?: (originalKey: string) => void;
+};
 
 export const EasyPagePage = ({
-  isKeyboardSelected = true,
-  setIsKeyboardSelected,
-  switchInstrument,
+  originalKey: originalKeyProp,
+  setOriginalKey: setOriginalKeyProp,
+  musicalKeys = NOTE_NAMES,
   onChangeDetectedKey,
   goToRoutes,
 }: EasyPagePageProps) => {
+  const { t } = useTranslation();
+  const [internalOriginalKey, setInternalOriginalKey] = useState('C');
 
+  const originalKey =
+    originalKeyProp && musicalKeys.includes(originalKeyProp)
+      ? originalKeyProp
+      : internalOriginalKey;
+
+  const changeOriginalKey = (key: string) => {
+    if (setOriginalKeyProp) {
+      setOriginalKeyProp(key);
+    } else {
+      setInternalOriginalKey(key);
+    }
+
+    onChangeDetectedKey?.(key);
+  };
 
   return (
-    <View className="flex-1">
+    <View className="flex-1 bg-[#0b0f14]">
       <Header title="Easy Play" showBackButton={false} />
 
       <ScrollView
         className="flex-1"
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ flexGrow: 1 }}
+        contentContainerStyle={{ flexGrow: 1, paddingBottom: 28 }}
       >
-        <View className="flex-1 pt-6 pb-8">
-
-          {/* Main Card */}
-          <View className="flex-1 bg-[#12171f] border border-[#252c36] rounded-[28px] p-5">
-
-            {/* Hero Section */}
-            <View className="items-center pt-3 pb-7">
-
-              <View className="w-[76px] h-[76px] rounded-[26px] bg-[#102b21] border border-[#1b5139] items-center justify-center">
+        <View className="flex-1 pt-5">
+          <View className="rounded-[28px] border border-[#252d38] bg-[#121820] p-5">
+            <View className="items-center pb-8 pt-3">
+              <View className="h-[72px] w-[72px] items-center justify-center rounded-[24px] border border-[#20523d] bg-[#10291f]">
                 <MaterialCommunityIcons
                   name="music-clef-treble"
-                  size={38}
-                  color="#30d394"
+                  size={36}
+                  color="#36d995"
                 />
               </View>
 
-              <Text className="text-[#30d394] text-xs font-bold tracking-[2px] mt-5">
+              <Text className="mt-5 text-xs font-bold tracking-[2px] text-[#36d995]">
                 SMART KEY ROUTING
               </Text>
 
-              <Text className="text-white text-2xl font-bold mt-2 text-center">
+              <Text className="mt-2 text-center text-[26px] font-bold leading-8 text-white">
                 Find Your Best Route
               </Text>
 
-              <Text className="text-[#929baa] text-sm leading-6 text-center mt-2 px-2">
-                Discover easier keys to play your favourite songs on your instrument.
+              <Text className="mt-2 px-2 text-center text-sm leading-6 text-[#929eae]">
+                Discover easier keys to play your favourite songs on your
+                instrument.
               </Text>
-
             </View>
 
-            {/* Detected Key */}
             <View className="mb-7">
-
-              <View className="flex-row items-center justify-between mb-3">
-                <Text className="text-[#a0a9b7] text-xs font-bold tracking-wider">
+              <View className="mb-3 flex-row items-center justify-between">
+                <Text className="text-xs font-bold tracking-[1.5px] text-[#a0a9b7]">
                   SONG INFORMATION
                 </Text>
 
-                <View className="flex-row items-center gap-1.5">
-                  <View className="w-1.5 h-1.5 rounded-full bg-[#30d394]" />
-                  <Text className="text-[#30d394] text-xs font-semibold">
+                <View className="flex-row items-center gap-2">
+                  <View className="h-1.5 w-1.5 rounded-full bg-[#36d995]" />
+                  <Text className="text-xs font-semibold text-[#36d995]">
                     DETECTED
                   </Text>
                 </View>
               </View>
 
-              <View className="bg-[#191f29] border border-[#2a323e] rounded-2xl p-4 flex-row items-center">
-
-                <View className="w-12 h-12 rounded-2xl bg-[#143328] items-center justify-center">
-                  <MaterialCommunityIcons
-                    name="music-note"
-                    size={24}
-                    color="#30d394"
-                  />
-                </View>
-
-                <View className="flex-1 ml-3">
-                  <Text className="text-[#929baa] text-xs font-medium">
-                    ORIGINAL KEY
-                  </Text>
-
-                  <Text className="text-white text-xl font-bold mt-1">
-                    C Major
-                  </Text>
-                </View>
-
-                <Pressable
-                  onPress={onChangeDetectedKey}
-                  className="flex-row items-center gap-1.5 bg-[#202b30] border border-[#315044] rounded-xl px-3 py-2.5 active:opacity-70"
-                >
-                  <MaterialCommunityIcons name="pencil-outline" size={14} color="#30d394" />
-                  <Text className="text-[#30d394] text-xs font-bold">
-                    Change
-                  </Text>
-                </Pressable>
-
-              </View>
+              <ChordsDropDown
+                originalKey={originalKey}
+                setOriginalKey={changeOriginalKey}
+                musicalKeys={musicalKeys}
+                title="Select Best Route Key"
+              />
             </View>
 
-            {/* Instrument Selection */}
-            <View className="mb-7">
+            <InstrumentType />
 
-              <View className="flex-row items-center justify-between mb-3">
-                <Text className="text-[#a0a9b7] text-xs font-bold tracking-wider">
-                  CHOOSE YOUR INSTRUMENT
-                </Text>
-
-                <MaterialCommunityIcons
-                  name="tune-variant"
-                  size={19}
-                  color="#758092"
-                />
-              </View>
-
-              <View className="flex-row gap-3">
-
-                <Pressable
-                  onPress={() => switchInstrument?.()}
-                  className="flex-1"
-                >
-                  <InstrumentSelection
-                    instrumentName="Keyboard"
-                    instrumentDescription="Piano & keys"
-                    instrumentIcon="piano"
-                    selected={isKeyboardSelected}
-                  />
-                </Pressable>
-
-                <Pressable
-                  onPress={() => switchInstrument?.()}
-                  className="flex-1"
-                >
-                  <InstrumentSelection
-                    instrumentName="Guitar"
-                    instrumentDescription="Capo suggestions"
-                    instrumentIcon="guitar-acoustic"
-                    selected={!isKeyboardSelected}
-                  />
-                </Pressable>
-
-              </View>
-            </View>
-
-            {/* Primary Action */}
             <Pressable
-              onPress={goToRoutes}
-              className="flex-row items-center justify-center bg-[#30d394] rounded-2xl h-[58px] active:opacity-80"
+              onPress={() => goToRoutes?.(originalKey)}
+              accessibilityRole="button"
+              className="mt-1 h-[58px] flex-row items-center justify-center rounded-2xl bg-[#36d995] active:opacity-80"
             >
-              <Text className="text-[#07150f] font-bold text-base">
+              <Text className="text-base font-bold text-[#07150f]">
                 Find Best Route
               </Text>
-
               <MaterialCommunityIcons
                 name="arrow-right"
                 size={21}
@@ -169,10 +113,9 @@ export const EasyPagePage = ({
                 style={{ marginLeft: 9 }}
               />
             </Pressable>
-
           </View>
         </View>
       </ScrollView>
     </View>
-  )
-}
+  );
+};
