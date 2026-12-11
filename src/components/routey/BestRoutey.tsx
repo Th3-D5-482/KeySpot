@@ -3,6 +3,7 @@ import { Header } from '@/components/others/Header'
 import { useTranslation } from '@/i18n'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { Pressable, ScrollView, Text, View } from 'react-native'
+import { ChordsCompare } from '../common/ChordsCompare'
 import { InstrumentType } from '../common/InstrumentType'
 import { Footer } from '../others/Footer'
 import { InstrumentRoute } from './InstrumentRoute'
@@ -55,6 +56,16 @@ export const BestRoutey = ({
     keyboardNGuitarRoute4,
     keyboardNGuitarRoute5,
   ]
+  const selectedRoute =
+    routes.find((_, index) => routeSelections[index]) ?? routes[0]
+  const selectedGuitarOption =
+    isGuitarRoute && selectedRoute
+      ? { shapeKey: selectedRoute.key, fret: selectedRoute.adjustment }
+      : null
+  const capoLabel =
+    selectedGuitarOption && selectedGuitarOption.fret > 0
+      ? t("capoAtFret", { fret: selectedGuitarOption.fret })
+      : undefined
   const routeActions = [
     funKeyboardNGuitarRoute1,
     funKeyboardNGuitarRoute2,
@@ -234,6 +245,22 @@ export const BestRoutey = ({
           <Text className="mt-3 text-[#8491A5] text-sm leading-5">
             {t("routeKeyUnavailable")}
           </Text>
+        )}
+
+        {/* RELATIVE CHORDS */}
+        {selectedRoute && detectedKey && (
+          <ChordsCompare
+            selectedGuitarOption={selectedGuitarOption}
+            originalKey={selectedRoute.key}
+            targetKey={detectedKey}
+            capoLabel={capoLabel}
+            comparisonDescription={t("compareChordShapes", {
+              key: selectedRoute.key,
+            })}
+            sourceSubtitle={
+              isGuitarRoute ? t("guitarShape") : t("original")
+            }
+          />
         )}
 
         {/* FOOTER */}

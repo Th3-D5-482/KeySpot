@@ -4,8 +4,8 @@ import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 
 import { useTranslation } from "@/i18n";
+import { ChordsCompare } from "../common/ChordsCompare";
 import { Header } from "../others/Header";
-import { RelativeChords } from "../result/RelativeChords";
 import { TransposeValues } from "../transpose/TransposeValues";
 
 type GuitarOption = {
@@ -329,40 +329,14 @@ export const OutcomeContent = ({
         </View>
 
         {/* RELATIVE CHORDS */}
-
-        <View className="mt-8">
-          <View className="mb-5">
-            <Text className="text-[22px] font-extrabold tracking-tight text-white">
-              {t("relativeChords")}
-            </Text>
-            <Text className="mt-1.5 text-[13px] leading-5 text-[#8491A5]">
-              {selectedGuitarOption
-                ? t("compareChordShapes", {
-                    key: selectedGuitarOption.shapeKey,
-                  })
-                : t("selectCapoToCompare")}
-            </Text>
-          </View>
-
-          <View className="flex-row gap-3">
-            <RelativeChords
-              title={t("keyOf", {
-                key: selectedGuitarOption?.shapeKey ?? originalKey ?? "N/A",
-              })}
-              subtitle={selectedGuitarOption ? t("guitarShape") : t("original")}
-              rootKey={selectedGuitarOption?.shapeKey ?? originalKey ?? ""}
-            />
-            <RelativeChords
-              title={t("keyOf", { key: targetKey ?? "N/A" })}
-              subtitle={
-                capoLabel ? t("targetWithCapo", { capo: capoLabel }) : t("target")
-              }
-              rootKey={targetKey ?? ""}
-              forwardSemitones={forwardSemitones}
-              reverseSemitones={reverseSemitones}
-            />
-          </View>
-        </View>
+        <ChordsCompare
+          selectedGuitarOption={selectedGuitarOption}
+          originalKey={originalKey}
+          targetKey={targetKey}
+          capoLabel={capoLabel}
+          forwardSemitones={forwardSemitones}
+          reverseSemitones={reverseSemitones}
+        />
 
       </View>
     </ScrollView>
