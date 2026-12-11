@@ -3,6 +3,7 @@ import { Header } from '@/components/others/Header'
 import { useTranslation } from '@/i18n'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { Pressable, ScrollView, Text, View } from 'react-native'
+import { InstrumentType } from '../common/InstrumentType'
 import { Footer } from '../others/Footer'
 import { InstrumentRoute } from './InstrumentRoute'
 import { getRouteRecommendations } from './routeRecommendations'
@@ -11,7 +12,7 @@ type BestRouteyProps = {
   detectedKey?: string
   isKeyboard?: boolean
   isGuitar?: boolean
-  selectInstrument?: () => void
+  onInstrumentChange?: (isKeyboard: boolean) => void
   backFunction?: () => void
   isKeboardRoute?: boolean
   funKeyboardNGuitarRoute1?: () => void
@@ -30,7 +31,7 @@ export const BestRoutey = ({
   detectedKey,
   isKeyboard,
   isGuitar,
-  selectInstrument,
+  onInstrumentChange,
   backFunction,
   funKeyboardNGuitarRoute1,
   funKeyboardNGuitarRoute2,
@@ -44,7 +45,8 @@ export const BestRoutey = ({
   keyboardNGuitarRoute5,
 }: BestRouteyProps) => {
   const { t } = useTranslation()
-  const isGuitarRoute = !isKeyboard
+  const isKeyboardRoute = isKeyboard ?? true
+  const isGuitarRoute = !isKeyboardRoute
   const routes = getRouteRecommendations(detectedKey, isGuitarRoute)
   const routeSelections = [
     keyboardNGuitarRoute1,
@@ -149,14 +151,18 @@ export const BestRoutey = ({
         </View>
 
         {/* INSTRUMENT SELECTOR */}
+        <InstrumentType
+          isKeyboard={isKeyboardRoute}
+          onInstrumentChange={onInstrumentChange}
+        />
 
         {/* ROUTE OPTIONS */}
-        {isKeyboard ? (
+        {isKeyboardRoute ? (
           <>
             <View className="mt-2 mb-2 gap-2">
 
               <View className="flex-row items-center justify-between">
-                <Text className="text-white text-[22px] font-bold">
+                <Text className="text-white text-[20px] font-bold">
                   {t("keyboardRoutes")}
                 </Text>
 
@@ -179,7 +185,7 @@ export const BestRoutey = ({
             <View className="mt-8 mb-2 gap-2">
 
               <View className="flex-row items-center justify-between">
-                <Text className="text-white text-[22px] font-bold">
+                <Text className="text-white text-[20px] font-bold">
                   {t("guitarCapoRoutes")}
                 </Text>
 
@@ -206,7 +212,7 @@ export const BestRoutey = ({
                 recommended={index === 0}
                 title={route.key}
                 text={
-                  isKeyboard
+                  isKeyboardRoute
                     ? t("easyWhiteKey")
                     : route.isBarre
                       ? t("barreChordShape")
@@ -218,7 +224,7 @@ export const BestRoutey = ({
                     : `${route.adjustment}`
                 }
                 transOrCapo={
-                  isKeyboard ? t("transposeLabel") : t("capoFretLabel")
+                  isKeyboardRoute ? t("transposeLabel") : t("capoFretLabel")
                 }
                 isGuitar={isGuitarRoute}
               />

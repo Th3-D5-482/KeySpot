@@ -50,6 +50,12 @@ export default function Routey() {
   const backFunction = useBackFunction(
     params.returnTo === "result" ? backToResult : undefined
   );
+  const selectInstrument = (selectedIsKeyboard: boolean) => {
+    if (selectedIsKeyboard !== isKeyboard) {
+      setSelectedRoute(1);
+    }
+    setIsKeyboard(selectedIsKeyboard);
+  };
 
   useFocusEffect(
     useCallback(() => {
@@ -59,18 +65,13 @@ export default function Routey() {
     }, [params.returnTo, router])
   );
 
-  const selectInstrument = () => {
-    setIsKeyboard((prev) => !prev);
-    setSelectedRoute(1);
-  };
-
   return (
     <Screen>
       <BestRoutey
         detectedKey={params.detectedKey}
         isKeyboard={isKeyboard}
         isGuitar={!isKeyboard}
-        selectInstrument={selectInstrument}
+        onInstrumentChange={selectInstrument}
         backFunction={backFunction}
 
         funKeyboardNGuitarRoute1={() => setSelectedRoute(1)}

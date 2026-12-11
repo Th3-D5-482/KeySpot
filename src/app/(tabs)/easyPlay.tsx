@@ -5,12 +5,7 @@ import { router } from "expo-router";
 import { useState } from "react";
 
 export default function EasyPlay() {
-    const [isKeyboardSelected, setIsKeyboardSelected] = useState(true);
     const [originalKey, setOriginalKey] = useState("C");
-
-    const switchInstrument = () => {
-        setIsKeyboardSelected((selected) => !selected);
-    }
 
     const goToRoutes = (detectedKey: string) => {
         router.push({
@@ -22,9 +17,6 @@ export default function EasyPlay() {
     return (
         <Screen>
             <EasyPagePage
-                isKeyboardSelected={isKeyboardSelected}
-                setIsKeyboardSelected={setIsKeyboardSelected}
-                switchInstrument={switchInstrument}
                 originalKey={originalKey}
                 setOriginalKey={setOriginalKey}
                 onChangeDetectedKey={setOriginalKey}
