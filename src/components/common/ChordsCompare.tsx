@@ -1,6 +1,6 @@
 import { useTranslation } from "@/i18n";
 import { Text, View } from "react-native";
-import { RelativeChords } from "../result/RelativeChords";
+import { RelativeChords } from "./RelativeChords";
 
 type GuitarOption = {
   shapeKey: string;
