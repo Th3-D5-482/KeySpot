@@ -12,8 +12,6 @@ type ChordsCompareProps = {
   originalKey?: string;
   targetKey?: string;
   capoLabel?: string;
-  forwardSemitones?: number | null;
-  reverseSemitones?: number | null;
   comparisonDescription?: string;
   sourceSubtitle?: string;
 };
@@ -23,8 +21,6 @@ export const ChordsCompare = ({
   originalKey,
   targetKey,
   capoLabel,
-  forwardSemitones,
-  reverseSemitones,
   comparisonDescription,
   sourceSubtitle,
 }: ChordsCompareProps) => {
@@ -37,16 +33,18 @@ export const ChordsCompare = ({
           {t("relativeChords")}
         </Text>
         <Text className="mt-1.5 text-[13px] leading-5 text-[#8491A5]">
-          {comparisonDescription ??
-            (selectedGuitarOption
-              ? t("compareChordShapes", {
-                  key: selectedGuitarOption.shapeKey,
-                })
-              : t("selectCapoToCompare"))}
+          {capoLabel
+            ? t("useCapoHelp")
+            : (comparisonDescription ??
+              (selectedGuitarOption
+                ? t("compareChordShapes", {
+                    key: selectedGuitarOption.shapeKey,
+                  })
+                : t("selectCapoToCompare")))}
         </Text>
       </View>
 
-      <View className="flex-row gap-3">
+      <View className="flex-row items-stretch gap-3">
         <RelativeChords
           title={t("keyOf", {
             key: selectedGuitarOption?.shapeKey ?? originalKey ?? "N/A",
@@ -56,17 +54,12 @@ export const ChordsCompare = ({
             (selectedGuitarOption ? t("guitarShape") : t("original"))
           }
           rootKey={selectedGuitarOption?.shapeKey ?? originalKey ?? ""}
+          capoLabel={capoLabel}
         />
         <RelativeChords
           title={t("keyOf", { key: targetKey ?? "N/A" })}
-          subtitle={
-            capoLabel
-              ? t("targetWithCapo", { capo: capoLabel })
-              : t("target")
-          }
+          subtitle={t("target")}
           rootKey={targetKey ?? ""}
-          forwardSemitones={forwardSemitones}
-          reverseSemitones={reverseSemitones}
         />
       </View>
     </View>

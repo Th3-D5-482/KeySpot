@@ -7,7 +7,7 @@ import { ChordsCompare } from '../common/ChordsCompare'
 import { InstrumentType } from '../common/InstrumentType'
 import { Footer } from '../others/Footer'
 import { InstrumentRoute } from './InstrumentRoute'
-import { getRouteRecommendations } from './routeRecommendations'
+import { getRouteRecommendations, isSameKey } from './routeRecommendations'
 
 type BestRouteyProps = {
   detectedKey?: string
@@ -58,6 +58,11 @@ export const BestRoutey = ({
   ]
   const selectedRoute =
     routes.find((_, index) => routeSelections[index]) ?? routes[0]
+  const shouldShowRelativeChords = Boolean(
+    selectedRoute &&
+      detectedKey &&
+      !isSameKey(selectedRoute.key, detectedKey),
+  )
   const selectedGuitarOption =
     isGuitarRoute && selectedRoute
       ? { shapeKey: selectedRoute.key, fret: selectedRoute.adjustment }
@@ -248,7 +253,7 @@ export const BestRoutey = ({
         )}
 
         {/* RELATIVE CHORDS */}
-        {selectedRoute && detectedKey && (
+        {shouldShowRelativeChords && selectedRoute && detectedKey && (
           <ChordsCompare
             selectedGuitarOption={selectedGuitarOption}
             originalKey={selectedRoute.key}

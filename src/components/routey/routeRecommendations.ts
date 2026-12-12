@@ -29,6 +29,12 @@ const getKeyIndex = (key: string) =>
     (note) => note === key.trim() || note.split(" / ").includes(key.trim()),
   )
 
+export const isSameKey = (firstKey: string, secondKey: string) => {
+  const firstKeyIndex = getKeyIndex(firstKey)
+
+  return firstKeyIndex >= 0 && firstKeyIndex === getKeyIndex(secondKey)
+}
+
 const getSignedSemitones = (semitones: number) =>
   semitones > 6 ? semitones - 12 : semitones
 

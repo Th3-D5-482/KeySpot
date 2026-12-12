@@ -1,7 +1,6 @@
 
 import { Screen } from "@/components/others/Screen";
 import { BestRoutey } from "@/components/routey/BestRoutey";
-import { useBackFunction } from "@/hooks/useBackFunction";
 import {
   useFocusEffect,
   useLocalSearchParams,
@@ -13,6 +12,7 @@ export default function Routey() {
   const router = useRouter();
   const params = useLocalSearchParams<{
     detectedKey?: string;
+    instrument?: string;
     returnTo?: string;
     mode?: string;
     confidence?: string;
@@ -21,7 +21,9 @@ export default function Routey() {
     progression?: string;
     diatonic?: string;
   }>();
-  const [isKeyboard, setIsKeyboard] = useState(true);
+  const [isKeyboard, setIsKeyboard] = useState(
+    params.instrument !== "guitar"
+  );
   const [selectedRoute, setSelectedRoute] = useState(1);
 
   const backToResult = useCallback(() => {
@@ -47,8 +49,15 @@ export default function Routey() {
     params.progression,
     params.diatonic,
   ]);
-  const backFunction = useBackFunction(
-    params.returnTo === "result" ? backToResult : undefined
+  const backFunction = useCallback(
+    () =>
+      params.returnTo === "result"
+        ? backToResult()
+        : router.replace({
+            pathname: "/(tabs)/easyPlay",
+            params: { instrument: isKeyboard ? "keyboard" : "guitar" },
+          }),
+    [backToResult, isKeyboard, params.returnTo, router]
   );
   const selectInstrument = (selectedIsKeyboard: boolean) => {
     if (selectedIsKeyboard !== isKeyboard) {
@@ -56,6 +65,13 @@ export default function Routey() {
     }
     setIsKeyboard(selectedIsKeyboard);
   };
+
+  useFocusEffect(
+    useCallback(() => {
+      setIsKeyboard(params.instrument !== "guitar");
+      setSelectedRoute(1);
+    }, [params.instrument])
+  );
 
   useFocusEffect(
     useCallback(() => {

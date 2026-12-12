@@ -1,16 +1,24 @@
 
 import { EasyPagePage } from "@/components/easyPlay/EasyPagePage";
 import { Screen } from "@/components/others/Screen";
-import { router } from "expo-router";
-import { useState } from "react";
+import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
+import { useCallback, useState } from "react";
 
 export default function EasyPlay() {
     const [originalKey, setOriginalKey] = useState("C");
+    const params = useLocalSearchParams<{ instrument?: string }>();
+    const [isKeyboard, setIsKeyboard] = useState(params.instrument !== "guitar");
 
-    const goToRoutes = (detectedKey: string) => {
+    useFocusEffect(
+        useCallback(() => {
+            setIsKeyboard(params.instrument !== "guitar");
+        }, [params.instrument])
+    );
+
+    const goToRoutes = (detectedKey: string, isKeyboard: boolean) => {
         router.push({
             pathname: '/(tabs)/routey',
-            params: { detectedKey },
+            params: { detectedKey, instrument: isKeyboard ? "keyboard" : "guitar" },
         });
     }
 
@@ -20,6 +28,8 @@ export default function EasyPlay() {
                 originalKey={originalKey}
                 setOriginalKey={setOriginalKey}
                 onChangeDetectedKey={setOriginalKey}
+                isKeyboard={isKeyboard}
+                onInstrumentChange={setIsKeyboard}
                 goToRoutes={goToRoutes}
             />
         </Screen>

@@ -334,8 +334,6 @@ export const OutcomeContent = ({
           originalKey={originalKey}
           targetKey={targetKey}
           capoLabel={capoLabel}
-          forwardSemitones={forwardSemitones}
-          reverseSemitones={reverseSemitones}
         />
 
       </View>
