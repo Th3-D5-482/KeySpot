@@ -43,6 +43,21 @@ export const OutcomeContent = ({
   const capoLabel = selectedGuitarOption
     ? t("capoAtFret", { fret: selectedGuitarOption.fret })
     : undefined;
+  const relativeSemitones = forwardSemitones == null
+    ? null
+    : forwardSemitones > 6
+      ? forwardSemitones - 12
+      : forwardSemitones;
+  const relativeLabel = selectedGuitarOption
+    ? capoLabel
+    : relativeSemitones == null
+      ? undefined
+      : t("transposeBySemitones", {
+          semitones:
+            relativeSemitones > 0
+              ? `+${relativeSemitones}`
+              : `${relativeSemitones}`,
+        });
 
   return (
     <ScrollView
@@ -334,6 +349,7 @@ export const OutcomeContent = ({
           originalKey={originalKey}
           targetKey={targetKey}
           capoLabel={capoLabel}
+          relativeLabel={relativeLabel}
         />
 
       </View>

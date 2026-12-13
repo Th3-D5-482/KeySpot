@@ -43,11 +43,11 @@ export const RelativeChords = ({
             </Text>
           </View>
         </View>
-        <View className="mt-3 h-6 justify-center">
+        <View className="mt-3 h-7 justify-center">
           {capoLabel && (
-            <View className="self-start max-w-full rounded-md border border-[#6B5525] bg-[#2D291C] px-2 py-1">
+            <View className="self-start max-w-full rounded-lg border border-[#6B5525] bg-[#2D291C] px-2.5 py-1">
               <Text
-                className="text-[9px] font-extrabold text-[#FBBF24]"
+                className="text-[11px] font-extrabold tracking-[0.5px] text-[#FBBF24]"
                 numberOfLines={1}
               >
                 {capoLabel}

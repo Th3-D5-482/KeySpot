@@ -71,6 +71,16 @@ export const BestRoutey = ({
     selectedGuitarOption && selectedGuitarOption.fret > 0
       ? t("capoAtFret", { fret: selectedGuitarOption.fret })
       : undefined
+  const relativeLabel = selectedRoute
+    ? isGuitarRoute
+      ? capoLabel ?? t("noCapo")
+      : t("transposeBySemitones", {
+          semitones:
+            selectedRoute.adjustment > 0
+              ? `+${selectedRoute.adjustment}`
+              : `${selectedRoute.adjustment}`,
+        })
+    : undefined
   const routeActions = [
     funKeyboardNGuitarRoute1,
     funKeyboardNGuitarRoute2,
@@ -259,6 +269,7 @@ export const BestRoutey = ({
             originalKey={selectedRoute.key}
             targetKey={detectedKey}
             capoLabel={capoLabel}
+            relativeLabel={relativeLabel}
             comparisonDescription={t("compareChordShapes", {
               key: selectedRoute.key,
             })}

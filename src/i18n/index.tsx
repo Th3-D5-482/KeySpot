@@ -112,6 +112,8 @@ const es: Messages = {
   up: "SUBIR",
   down: "BAJAR",
   capoAtFret: "Cejilla en el traste {fret}",
+  noCapo: "Sin cejilla",
+  transposeBySemitones: "Transponer {semitones} semitonos",
   capoOption: "Cejilla · traste {fret}",
   fretPosition: "Posición del traste",
   useChordShapeWithCapo:
@@ -229,6 +231,8 @@ const fr: Messages = {
   up: "HAUT",
   down: "BAS",
   capoAtFret: "Capo à la case {fret}",
+  noCapo: "Sans capo",
+  transposeBySemitones: "Transposer de {semitones} demi-tons",
   capoOption: "Capo · case {fret}",
   fretPosition: "Position sur le manche",
   useChordShapeWithCapo:
@@ -346,6 +350,8 @@ const de: Messages = {
   up: "HOCH",
   down: "RUNTER",
   capoAtFret: "Kapodaster am {fret}. Bund",
+  noCapo: "Ohne Kapodaster",
+  transposeBySemitones: "Um {semitones} Halbtöne transponieren",
   capoOption: "Kapo · Bund {fret}",
   fretPosition: "Bundposition",
   useChordShapeWithCapo:
@@ -463,6 +469,8 @@ const ja: Messages = {
   up: "上げる",
   down: "下げる",
   capoAtFret: "{fret}フレットにカポ",
+  noCapo: "カポなし",
+  transposeBySemitones: "{semitones}半音移調",
   capoOption: "{fret}フレット・カポ",
   fretPosition: "フレット位置",
   useChordShapeWithCapo:

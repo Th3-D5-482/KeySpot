@@ -95,6 +95,8 @@ export const englishMessages = {
   up: "UP",
   down: "DOWN",
   capoAtFret: "Capo at fret {fret}",
+  noCapo: "No capo",
+  transposeBySemitones: "Transpose {semitones} semitones",
   capoOption: "Capo · fret {fret}",
   fretPosition: "Fret position",
   useChordShapeWithCapo:

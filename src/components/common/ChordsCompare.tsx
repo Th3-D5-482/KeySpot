@@ -12,6 +12,7 @@ type ChordsCompareProps = {
   originalKey?: string;
   targetKey?: string;
   capoLabel?: string;
+  relativeLabel?: string;
   comparisonDescription?: string;
   sourceSubtitle?: string;
 };
@@ -21,6 +22,7 @@ export const ChordsCompare = ({
   originalKey,
   targetKey,
   capoLabel,
+  relativeLabel,
   comparisonDescription,
   sourceSubtitle,
 }: ChordsCompareProps) => {
@@ -54,7 +56,7 @@ export const ChordsCompare = ({
             (selectedGuitarOption ? t("guitarShape") : t("original"))
           }
           rootKey={selectedGuitarOption?.shapeKey ?? originalKey ?? ""}
-          capoLabel={capoLabel}
+          capoLabel={relativeLabel ?? capoLabel}
         />
         <RelativeChords
           title={t("keyOf", { key: targetKey ?? "N/A" })}
