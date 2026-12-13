@@ -100,7 +100,7 @@ export const ListenPanel = ({
               <AudioSourceSelection
                 title="Device Audio"
                 description="Capture music playing on your device"
-                iconName="music-note"
+                iconName="volume-high"
                 selected={isDeviceAudio}
                 onPress={funDeviceAudio}
               />

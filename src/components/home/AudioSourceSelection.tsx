@@ -29,10 +29,9 @@ export const AudioSourceSelection = ({
                 border
                 p-4
                 justify-between
-                ${
-                    selected
-                        ? 'bg-[#151D22] border-[#24483D]'
-                        : 'bg-[#151922] border-[#252D3A]'
+                ${selected
+                    ? 'bg-[#142b22] border-[#0affb3]'
+                    : 'bg-[#151922] border-[#252D3A]'
                 }
             `}
         >
@@ -47,10 +46,9 @@ export const AudioSourceSelection = ({
                         rounded-2xl
                         items-center
                         justify-center
-                        ${
-                            selected
-                                ? 'bg-[#12382D]'
-                                : 'bg-[#202735]'
+                        ${selected
+                            ? 'bg-[#12382D]'
+                            : 'bg-[#202735]'
                         }
                     `}
                 >
