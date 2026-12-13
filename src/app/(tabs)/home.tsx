@@ -19,6 +19,18 @@ export default function Home() {
 
   const [firstPulse] = useState(() => new Animated.Value(0));
   const [secondPulse] = useState(() => new Animated.Value(0));
+  const [isMicrophone,setIsMicrophone] = useState(true);
+  const [isDeviceAudio,setIsDeviceAudio] = useState(false);
+
+  const funMicrophone = () => {
+    setIsMicrophone(true);
+    setIsDeviceAudio(false);
+  }
+
+  const funDeviceAudio = () => {
+    setIsMicrophone(false);
+    setIsDeviceAudio(true);
+  }
 
   useEffect(() => {
     if (!isListening) {
@@ -133,6 +145,10 @@ export default function Home() {
           pulseStyle as unknown as (pulse: Animated.Value) => StyleProp<ViewStyle>
         }
         onBestPlay={goToRoutey}
+        isMicrophone ={isMicrophone}
+        isDeviceAudio ={isDeviceAudio}
+        funMicrophone={funMicrophone}
+        funDeviceAudio={funDeviceAudio}
       />
     </Screen>
   );

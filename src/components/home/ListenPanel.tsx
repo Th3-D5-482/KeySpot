@@ -7,12 +7,14 @@ import {
   Text,
   TouchableOpacity,
   View,
-  ViewStyle,
+  ViewStyle
 } from "react-native";
 
 import { useTranslation } from "@/i18n";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Footer } from "../others/Footer";
 import { Header } from "../others/Header";
+import { AudioSourceSelection } from "./AudioSourceSelection";
 import { ExploreOptions } from "./ExploreOptions";
 
 type ListenPanelProps = {
@@ -23,6 +25,10 @@ type ListenPanelProps = {
   secondPulse: Animated.Value;
   pulseStyle: (pulse: Animated.Value) => StyleProp<ViewStyle>;
   onBestPlay: () => void;
+  isMicrophone: boolean;
+  isDeviceAudio: boolean;
+  funMicrophone: () => void;
+  funDeviceAudio: () => void;
 };
 
 export const ListenPanel = ({
@@ -33,17 +39,21 @@ export const ListenPanel = ({
   secondPulse,
   pulseStyle,
   onBestPlay,
+  isMicrophone,
+  isDeviceAudio,
+  funMicrophone,
+  funDeviceAudio,
 }: ListenPanelProps) => {
   const { t } = useTranslation();
 
   return (
     <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{
-          paddingBottom: 32,
-        }}
-      >
-    <View className="flex-1 bg-[#0F1117]">
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={{
+        paddingBottom: 32,
+      }}
+    >
+      <View className="flex-1 bg-[#0F1117]">
 
         {/* HEADER */}
         <Header
@@ -54,8 +64,53 @@ export const ListenPanel = ({
         {/* MAIN CONTENT */}
         <View className="flex-1">
 
+          {/* AUDIO SOURCE SELECTION */}
+          <View className="mt-2">
+
+            <View className="flex-row items-center justify-between mb-4">
+
+              <View>
+                <Text className="text-[#F8FAFC] text-[15px] font-bold">
+                  Audio Source
+                </Text>
+
+                <Text className="text-[#8491A5] text-[11px] mt-1">
+                  Choose how KeySpot listens to music
+                </Text>
+              </View>
+
+              <MaterialCommunityIcons
+                name="tune-variant"
+                size={19}
+                color="#64748B"
+              />
+
+            </View>
+
+            <View className="flex-row gap-3">
+
+              <AudioSourceSelection
+                title="Microphone"
+                description="Listen to music around you"
+                iconName="microphone"
+                selected={isMicrophone}
+                onPress={funMicrophone}
+              />
+
+              <AudioSourceSelection
+                title="Device Audio"
+                description="Capture music playing on your device"
+                iconName="music-note"
+                selected={isDeviceAudio}
+                onPress={funDeviceAudio}
+              />
+
+            </View>
+
+          </View>
+
           {/* DETECTOR CARD */}
-          <View className="rounded-[28px] border border-[#252D3A] bg-[#151922] overflow-hidden">
+          <View className="rounded-[28px] border border-[#252D3A] bg-[#151922] overflow-hidden mt-6">
 
             <View className="px-6 pt-8 pb-7">
 
@@ -119,10 +174,9 @@ export const ListenPanel = ({
                   }
                   className={`
                     w-full h-full rounded-full items-center justify-center
-                    ${
-                      isListening
-                        ? "bg-[#10151D] border-2 border-[#34D399]"
-                        : "bg-[#34D399]"
+                    ${isListening
+                      ? "bg-[#10151D] border-2 border-[#34D399]"
+                      : "bg-[#34D399]"
                     }
                   `}
                 >
@@ -258,8 +312,8 @@ export const ListenPanel = ({
           <Footer />
         </View>
 
-        </View>
+      </View>
 
-      </ScrollView>
+    </ScrollView>
   );
 };
