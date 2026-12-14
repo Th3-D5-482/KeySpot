@@ -8,6 +8,7 @@ type KeySelectionProps = {
     originalKey: string;
     musicalKeys: string[];
     setKey: (key: string) => void;
+    disabled?: boolean;
 }
 
 export const KeySelection = ({
@@ -15,7 +16,8 @@ export const KeySelection = ({
     dropdownTitle,
     originalKey,
     musicalKeys,
-    setKey
+    setKey,
+    disabled = false,
 }: KeySelectionProps) => {
 
     return (
@@ -40,6 +42,7 @@ export const KeySelection = ({
                 setOriginalKey={(key) => setKey(key.toString())}
                 musicalKeys={musicalKeys}
                 title={dropdownTitle}
+                disabled={disabled}
             />
 
         </View>

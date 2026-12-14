@@ -15,6 +15,7 @@ type ChordsDropDownProps = {
   setOriginalKey: (key: string) => void;
   musicalKeys: string[];
   title?: string;
+  disabled?: boolean;
 };
 
 export const ChordsDropDown = ({
@@ -22,6 +23,7 @@ export const ChordsDropDown = ({
   setOriginalKey,
   musicalKeys,
   title = "Select Key",
+  disabled = false,
 }: ChordsDropDownProps) => {
   const { t } = useTranslation();
   const [pickerVisible, setPickerVisible] = useState(false);
@@ -33,10 +35,14 @@ export const ChordsDropDown = ({
       {/* KEY SELECTOR */}
 
       <Pressable
+        disabled={disabled}
         onPress={() => setPickerVisible(true)}
         accessibilityRole="button"
         accessibilityLabel={`${dialogTitle}: ${originalKey}`}
-        className="h-[58px] w-full flex-row items-center justify-between rounded-2xl border border-[#252D3A] bg-[#202632] px-4 active:bg-[#252D3A]"
+        accessibilityState={{ disabled }}
+        className={`h-[58px] w-full flex-row items-center justify-between rounded-2xl border border-[#252D3A] bg-[#202632] px-4 active:bg-[#252D3A] ${
+          disabled ? "opacity-70" : ""
+        }`}
       >
 
         <View className="flex-row items-center">
@@ -58,7 +64,7 @@ export const ChordsDropDown = ({
         </View>
 
         <MaterialCommunityIcons
-          name="chevron-down"
+          name={disabled ? "lock-outline" : "chevron-down"}
           size={22}
           color="#8491A5"
         />
@@ -68,7 +74,7 @@ export const ChordsDropDown = ({
       {/* KEY PICKER MODAL */}
 
       <Modal
-        visible={pickerVisible}
+        visible={pickerVisible && !disabled}
         animationType="fade"
         onRequestClose={() => setPickerVisible(false)}
         transparent

@@ -13,6 +13,7 @@ type TransposePlaceholderProps = {
   musicalKeys: string[];
   targetKey: string;
   setTargetKey: (key: string) => void;
+  isTargetKeyLocked: boolean;
   showBackButton: boolean;
   onBackFunction?: () => void;
   onCalculate: () => void;
@@ -24,6 +25,7 @@ export const TransposePlaceholder = ({
   musicalKeys,
   targetKey,
   setTargetKey,
+  isTargetKeyLocked,
   showBackButton,
   onBackFunction,
   onCalculate,
@@ -120,6 +122,7 @@ export const TransposePlaceholder = ({
               musicalKeys={musicalKeys}
               originalKey={targetKey}
               setKey={setTargetKey}
+              disabled={isTargetKeyLocked}
             />
 
           </View>

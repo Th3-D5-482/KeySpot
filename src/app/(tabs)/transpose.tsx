@@ -125,6 +125,7 @@ export default function Transpose() {
         setOriginalKey={setOriginalKey}
         targetKey={targetKey}
         setTargetKey={setTargetKey}
+        isTargetKeyLocked={returnTo === "result"}
         musicalKeys={NOTE_NAMES}
         showBackButton={showBackButton}
         onBackFunction={backFunction}
