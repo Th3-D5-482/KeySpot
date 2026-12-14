@@ -3,7 +3,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Text, TouchableOpacity, View } from "react-native";
 
 import { useTranslation } from "@/i18n";
-import { ChordsDropDown } from "../common/ChordsDropDown";
+import { KeySelection } from "../common/KeySelection";
 import { Footer } from "../others/Footer";
 import { Header } from "../others/Header";
 
@@ -89,30 +89,12 @@ export const TransposePlaceholder = ({
 
             {/* ORIGINAL KEY */}
 
-            <View>
-
-              <View className="flex-row items-center mb-2.5">
-
-                <MaterialCommunityIcons
-                  name="music-note"
-                  size={16}
-                  color="#8491A5"
-                />
-
-                <Text className="text-[#A7B2C3] text-[10px] font-bold tracking-[1.6px] ml-2">
-                  {t("originalKey")}
-                </Text>
-
-              </View>
-
-              <ChordsDropDown
-                originalKey={originalKey}
-                setOriginalKey={(key) => setOriginalKey(key.toString())}
-                musicalKeys={musicalKeys}
-                title={t("selectOriginalKey")}
-              />
-
-            </View>
+            <KeySelection
+              title={t("originalKey")}
+              dropdownTitle={t("selectOriginalKey")}
+              musicalKeys={musicalKeys}
+              originalKey={originalKey}
+              setKey={setOriginalKey} />
 
             {/* TRANSITION INDICATOR */}
 
@@ -132,30 +114,13 @@ export const TransposePlaceholder = ({
 
             {/* TARGET KEY */}
 
-            <View>
-
-              <View className="flex-row items-center mb-2.5">
-
-                <MaterialCommunityIcons
-                  name="music-note-eighth"
-                  size={16}
-                  color="#8491A5"
-                />
-
-                <Text className="text-[#A7B2C3] text-[10px] font-bold tracking-[1.6px] ml-2">
-                  {t("targetKey")}
-                </Text>
-
-              </View>
-
-              <ChordsDropDown
-                originalKey={targetKey}
-                setOriginalKey={(key) => setTargetKey(key.toString())}
-                musicalKeys={musicalKeys}
-                title={t("selectTargetKey")}
-              />
-
-            </View>
+            <KeySelection
+              title={t("targetKey")}
+              dropdownTitle={t("selectTargetKey")}
+              musicalKeys={musicalKeys}
+              originalKey={targetKey}
+              setKey={setTargetKey}
+            />
 
           </View>
 

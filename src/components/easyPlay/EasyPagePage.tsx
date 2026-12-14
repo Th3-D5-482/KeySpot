@@ -4,8 +4,8 @@ import { useTranslation } from '@/i18n';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
-import { ChordsDropDown } from '../common/ChordsDropDown';
 import { InstrumentType } from '../common/InstrumentType';
+import { KeySelection } from '../common/KeySelection';
 
 type EasyPagePageProps = {
   originalKey?: string;
@@ -78,27 +78,15 @@ export const EasyPagePage = ({
               </Text>
             </View>
 
-            <View className="mb-7">
-              <View className="mb-3 flex-row items-center justify-between">
-                <Text className="text-xs font-bold tracking-[1.5px] text-[#a0a9b7]">
-                  SONG INFORMATION
-                </Text>
+            <KeySelection
+              title={t("originalKey")}
+              dropdownTitle={t("selectOriginalKey")}
+              musicalKeys={musicalKeys}
+              originalKey={originalKey}
+              setKey={changeOriginalKey}
+            />
 
-                <View className="flex-row items-center gap-2">
-                  <View className="h-1.5 w-1.5 rounded-full bg-[#36d995]" />
-                  <Text className="text-xs font-semibold text-[#36d995]">
-                    DETECTED
-                  </Text>
-                </View>
-              </View>
-
-              <ChordsDropDown
-                originalKey={originalKey}
-                setOriginalKey={changeOriginalKey}
-                musicalKeys={musicalKeys}
-                title="Select Best Route Key"
-              />
-            </View>
+            <View className='mt-6'/>
 
             <InstrumentType
               isKeyboard={isKeyboard}
