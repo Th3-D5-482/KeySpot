@@ -46,7 +46,7 @@ export const EasyPagePage = ({
 
   return (
     <View className="flex-1 bg-[#0b0f14]">
-      <Header title="Easy Play" showBackButton={false} />
+      <Header title={t("easyPlayTitle")} showBackButton={false} />
 
       <ScrollView
         className="flex-1"
@@ -65,16 +65,15 @@ export const EasyPagePage = ({
               </View>
 
               <Text className="mt-5 text-xs font-bold tracking-[2px] text-[#36d995]">
-                SMART KEY ROUTING
+                {t("smartKeyRouting")}
               </Text>
 
               <Text className="mt-2 text-center text-[26px] font-bold leading-8 text-white">
-                Find Your Best Route
+                {t("findYourBestRoute")}
               </Text>
 
               <Text className="mt-2 px-2 text-center text-sm leading-6 text-[#929eae]">
-                Discover easier keys to play your favourite songs on your
-                instrument.
+                {t("discoverEasyKeys")}
               </Text>
             </View>
 
@@ -99,7 +98,7 @@ export const EasyPagePage = ({
               className="mt-1 h-[58px] flex-row items-center justify-center rounded-2xl bg-[#36d995] active:opacity-80"
             >
               <Text className="text-base font-bold text-[#07150f]">
-                Find Best Route
+                {t("findBestRoute")}
               </Text>
               <MaterialCommunityIcons
                 name="arrow-right"

@@ -80,20 +80,21 @@ export const AudioSourceSelection = ({
 
             {/* BOTTOM SECTION */}
             <View className="mt-5">
-
                 <Text
-                    className="text-[#F8FAFC] text-[14px] font-bold tracking-tight"
+                    className="text-[#F8FAFC] text-[14px] font-bold tracking-tight leading-[18px]"
                     numberOfLines={1}
                 >
                     {title}
                 </Text>
 
-                <Text
-                    className="text-[#8491A5] text-[11px] leading-[17px] mt-1"
-                    numberOfLines={2}
-                >
-                    {description}
-                </Text>
+                <View className="mt-1 h-[34px]">
+                    <Text
+                        className="text-[#8491A5] text-[11px] leading-[17px]"
+                        numberOfLines={2}
+                    >
+                        {description}
+                    </Text>
+                </View>
 
             </View>
 

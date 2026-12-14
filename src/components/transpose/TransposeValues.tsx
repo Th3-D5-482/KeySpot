@@ -28,7 +28,7 @@ export const TransposeValues = ({
 
       <View className="w-full flex-row items-center justify-between">
 
-        {/* ORIGINAL KEY */}
+        {/* SELECTED KEY */}
 
         <View className="flex-1 items-center">
           <Text className="mb-2 text-[10px] font-bold tracking-[1.5px] text-[#8491A5]">

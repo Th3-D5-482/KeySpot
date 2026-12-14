@@ -11,6 +11,7 @@ import { getRouteRecommendations, isSameKey } from './routeRecommendations'
 
 type BestRouteyProps = {
   detectedKey?: string
+  isKeyDetected?: boolean
   isKeyboard?: boolean
   isGuitar?: boolean
   onInstrumentChange?: (isKeyboard: boolean) => void
@@ -30,6 +31,7 @@ type BestRouteyProps = {
 
 export const BestRoutey = ({
   detectedKey,
+  isKeyDetected = false,
   isKeyboard,
   isGuitar,
   onInstrumentChange,
@@ -112,7 +114,7 @@ export const BestRoutey = ({
           </View>
 
           <Text className="text-white text-[32px] font-extrabold leading-[38px]">
-            {t("reachDetectedKey")}
+            {isKeyDetected ? t("reachDetectedKey") : t("reachSelectedKey")}
           </Text>
 
           <Text className="text-[#8491A5] text-[15px] leading-6">
@@ -120,7 +122,7 @@ export const BestRoutey = ({
           </Text>
         </View>
 
-        {/* DETECTED KEY CARD */}
+        {/* KEY CARD */}
         <View className="mt-7 border border-[#285B4B] rounded-[24px] bg-[#12231E] px-5 py-5 mb-7">
 
           <View className="flex-row items-center justify-between">
@@ -136,11 +138,11 @@ export const BestRoutey = ({
 
               <View className="gap-1">
                 <Text className="text-[#A7B5C8] text-xs font-bold tracking-[1px]">
-                  {t("detectedKey")}
+                  {isKeyDetected ? t("detectedKey") : t("selectedKey")}
                 </Text>
 
                 <Text className="text-[#8491A5] text-xs">
-                  {t("majorScale")}
+                  {isKeyDetected ? t("majorScale") : t("selectedKeySubtitle")}
                 </Text>
               </View>
             </View>
@@ -149,7 +151,7 @@ export const BestRoutey = ({
               <View className="w-2 h-2 bg-[#34D399] rounded-full" />
 
               <Text className="text-[#34D399] text-[11px] font-bold tracking-[0.5px]">
-                {t("keyFound")}
+                {isKeyDetected ? t("keyFound") : t("keySelected")}
               </Text>
             </View>
 

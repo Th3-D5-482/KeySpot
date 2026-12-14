@@ -87,7 +87,7 @@ export const TransposePlaceholder = ({
 
           <View className="mt-7">
 
-            {/* ORIGINAL KEY */}
+            {/* SELECTED KEY */}
 
             <KeySelection
               title={t("originalKey")}

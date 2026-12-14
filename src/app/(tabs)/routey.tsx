@@ -85,6 +85,7 @@ export default function Routey() {
     <Screen>
       <BestRoutey
         detectedKey={params.detectedKey}
+        isKeyDetected={params.returnTo === "result"}
         isKeyboard={isKeyboard}
         isGuitar={!isKeyboard}
         onInstrumentChange={selectInstrument}
