@@ -1,4 +1,5 @@
 
+import { useState } from "react";
 import {
   ActivityIndicator,
   Animated,
@@ -45,24 +46,34 @@ export const ListenPanel = ({
   funDeviceAudio,
 }: ListenPanelProps) => {
   const { t } = useTranslation();
+  const [viewportHeight, setViewportHeight] = useState(0);
 
   return (
     <ScrollView
+      style={{ flex: 1 }}
+      onLayout={(event) =>
+        setViewportHeight(event.nativeEvent.layout.height)
+      }
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{
+        flexGrow: 1,
         paddingBottom: 32,
       }}
     >
       <View className="flex-1 bg-[#0F1117]">
+        <View
+          style={{ minHeight: viewportHeight || undefined }}
+          className="flex-1"
+        >
 
-        {/* HEADER */}
-        <Header
-          title={t("musicKeyDetector")}
-          showBackButton={false}
-        />
+          {/* HEADER */}
+          <Header
+            title={t("musicKeyDetector")}
+            showBackButton={false}
+          />
 
-        {/* MAIN CONTENT */}
-        <View className="flex-1">
+          {/* MAIN CONTENT */}
+          <View className="flex-1">
 
           {/* AUDIO SOURCE SELECTION */}
           <View className="mt-2">
@@ -110,12 +121,12 @@ export const ListenPanel = ({
           </View>
 
           {/* DETECTOR CARD */}
-          <View className="rounded-[28px] border border-[#252D3A] bg-[#151922] overflow-hidden mt-6">
+          <View className="flex-1 rounded-[28px] border border-[#252D3A] bg-[#151922] overflow-hidden mt-5">
 
-            <View className="px-6 pt-8 pb-7">
+            <View className="flex-1 px-5 py-5 justify-between">
 
               {/* CARD LABEL */}
-              <View className="flex-row items-center justify-center mb-6">
+              <View className="flex-row items-center justify-center">
 
                 <View className="flex-row items-center px-3 py-2 rounded-full bg-[#34D399]/10 border border-[#34D399]/20">
 
@@ -143,7 +154,7 @@ export const ListenPanel = ({
               </View>
 
               {/* LISTEN BUTTON */}
-              <View className="w-[176px] h-[176px] self-center mt-9 items-center justify-center">
+              <View className="w-[160px] h-[160px] self-center items-center justify-center">
 
                 {/* PULSE ANIMATIONS */}
                 {isListening && (
@@ -211,7 +222,7 @@ export const ListenPanel = ({
               </View>
 
               {/* STATUS AREA */}
-              <View className="mt-9 pt-6 border-t border-[#252D3A]">
+              <View className="pt-4 border-t border-[#252D3A]">
 
                 {isListening ? (
                   <View className="items-center">
@@ -257,7 +268,10 @@ export const ListenPanel = ({
 
           </View>
 
-          {/* EXPLORE HEADER */}
+          </View>
+        </View>
+
+        {/* EXPLORE HEADER */}
           <View className="mt-10 mb-5">
 
             <View className="flex-row items-center justify-between">
@@ -287,7 +301,7 @@ export const ListenPanel = ({
           </View>
 
           {/* EXPLORE OPTIONS */}
-          <View className="flex-row gap-3 mt-10">
+        <View className="flex-row gap-3">
 
             <ExploreOptions
               title="Find a Route"
@@ -304,8 +318,6 @@ export const ListenPanel = ({
             />
 
           </View>
-
-        </View>
 
         {/* FOOTER */}
         <View className="mt-8">
