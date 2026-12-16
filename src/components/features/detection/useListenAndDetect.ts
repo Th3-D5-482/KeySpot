@@ -26,9 +26,13 @@ export const useListenAndDetect = () => {
   const [isListening, setIsListening] = useState(false);
   const audioBuffers = useRef<Float32Array[]>([]);
   const isListeningRef = useRef(false);
+  const isCancellingRef = useRef(false);
   const actualSampleRate = useRef(REQUESTED_SAMPLE_RATE);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const webAudioCapture = useRef<WebAudioCapture | null>(null);
+  const resolveListenRef = useRef<((outcome: ListenOutcome) => void) | null>(
+    null
+  );
 
   const stopWebAudioCapture = useCallback(async () => {
     const capture = webAudioCapture.current;
@@ -127,7 +131,7 @@ export const useListenAndDetect = () => {
   });
 
   const startListening = async (): Promise<ListenOutcome> => {
-    if (isListeningRef.current) {
+    if (isListeningRef.current || isCancellingRef.current) {
       return { status: "cancelled" };
     }
 
@@ -146,9 +150,20 @@ export const useListenAndDetect = () => {
         }
         await audioStream.stream.start();
       }
+
+      if (!isListeningRef.current) {
+        if (Platform.OS === "web") {
+          await stopWebAudioCapture();
+        } else {
+          await audioStream.stream.stop();
+        }
+        return { status: "cancelled" };
+      }
+
       console.log("Listening for", LISTENING_TIME / 1000, "seconds...");
 
       return await new Promise((resolve, reject) => {
+        resolveListenRef.current = resolve;
         timeoutRef.current = setTimeout(async () => {
           try {
             if (Platform.OS === "web") {
@@ -173,10 +188,17 @@ export const useListenAndDetect = () => {
             reject(error);
           } finally {
             timeoutRef.current = null;
+            if (resolveListenRef.current === resolve) {
+              resolveListenRef.current = null;
+            }
           }
         }, LISTENING_TIME);
       });
     } catch (error) {
+      if (!isListeningRef.current) {
+        return { status: "cancelled" };
+      }
+
       console.error("Microphone error:", error);
       isListeningRef.current = false;
       setIsListening(false);
@@ -189,6 +211,38 @@ export const useListenAndDetect = () => {
       return { status: "cancelled" };
     }
   };
+
+  const cancelListening = useCallback(async () => {
+    if (!isListeningRef.current || isCancellingRef.current) {
+      return;
+    }
+
+    isListeningRef.current = false;
+    isCancellingRef.current = true;
+    audioBuffers.current = [];
+    const resolveListen = resolveListenRef.current;
+    resolveListenRef.current = null;
+
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+
+    try {
+      if (Platform.OS === "web") {
+        await stopWebAudioCapture();
+      } else {
+        await audioStream.stream.stop();
+      }
+    } catch (error) {
+      console.error("Could not stop audio capture:", error);
+    } finally {
+      audioBuffers.current = [];
+      setIsListening(false);
+      isCancellingRef.current = false;
+      resolveListen?.({ status: "cancelled" });
+    }
+  }, [audioStream.stream, stopWebAudioCapture]);
 
   const requestPermissionAndListen = async (): Promise<ListenOutcome> => {
     if (Platform.OS === "web") {
@@ -231,5 +285,6 @@ export const useListenAndDetect = () => {
   return {
     isListening,
     requestPermissionAndListen,
+    cancelListening,
   };
 };

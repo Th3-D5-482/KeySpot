@@ -14,7 +14,7 @@ export default function Home() {
   const { t } = useTranslation();
   const router = useRouter();
 
-  const { isListening, requestPermissionAndListen } =
+  const { isListening, requestPermissionAndListen, cancelListening } =
     useListenAndDetect();
 
   const [firstPulse] = useState(() => new Animated.Value(0));
@@ -23,11 +23,17 @@ export default function Home() {
   const [isDeviceAudio,setIsDeviceAudio] = useState(false);
 
   const funMicrophone = () => {
+    if (isDeviceAudio) {
+      void cancelListening();
+    }
     setIsMicrophone(true);
     setIsDeviceAudio(false);
   }
 
   const funDeviceAudio = () => {
+    if (isMicrophone) {
+      void cancelListening();
+    }
     setIsMicrophone(false);
     setIsDeviceAudio(true);
   }
