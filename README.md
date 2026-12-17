@@ -52,7 +52,6 @@ KeySpot also displays the corresponding diatonic chords side by side, making it 
 
 KeySpot is an evolving project, with several ideas planned for future development:
 
-- 🎧 **Music Streaming Integration** – Explore key detection from Spotify, YouTube Music and Apple Music audio streams, subject to platform and API limitations.
 - 🥁 **Tempo & Rhythm Detection** – Identify BPM and time signatures.
 
 *These are planned enhancements, not currently advertised as completed features.*
