@@ -6,6 +6,7 @@ type ExploreOptionsProps = {
   title: string;
   description: string;
   icon: keyof typeof MaterialCommunityIcons.glyphMap;
+  showDetails: boolean;
   onPress: () => void;
 };
 
@@ -13,6 +14,7 @@ export const ExploreOptions = ({
   title,
   description,
   icon,
+  showDetails,
   onPress,
 }: ExploreOptionsProps) => {
   return (
@@ -42,18 +44,19 @@ export const ExploreOptions = ({
 
       </View>
 
-      {/* TEXT */}
-      <View className="mt-5">
+      {showDetails && (
+        <View className="mt-5">
 
-        <Text className="text-[#F8FAFC] text-[14px] font-bold tracking-tight">
-          {title}
-        </Text>
+          <Text className="text-[#F8FAFC] text-[14px] font-bold tracking-tight">
+            {title}
+          </Text>
 
-        <Text className="text-[#8491A5] text-[11px] leading-[17px] mt-2">
-          {description}
-        </Text>
+          <Text className="text-[#8491A5] text-[11px] leading-[17px] mt-2">
+            {description}
+          </Text>
 
-      </View>
+        </View>
+      )}
 
     </Pressable>
   );

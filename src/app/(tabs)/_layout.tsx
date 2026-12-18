@@ -80,7 +80,7 @@ export default function TabsLayout() {
           tabBarLabel: "Best Route",
           tabBarIcon: ({ focused }) => (
             <MaterialCommunityIcons
-              name={focused ? "music-note" : "music-note-outline"}
+              name={focused ? "source-branch-plus" : "source-branch"}
               size={23}
               color={focused ? "#34D399" : "#8491A5"}
             />
