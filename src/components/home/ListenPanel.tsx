@@ -1,3 +1,5 @@
+import { useTranslation } from "@/i18n";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useState } from "react";
 import {
   ActivityIndicator,
@@ -7,14 +9,12 @@ import {
   Text,
   TouchableOpacity,
   View,
-  ViewStyle,
+  ViewStyle
 } from "react-native";
-
-import { useTranslation } from "@/i18n";
 import { Footer } from "../others/Footer";
 import { Header } from "../others/Header";
+import { AudioSourceSelection } from "./AudioSourceSelection";
 import { ExploreOptions } from "./ExploreOptions";
-
 type ListenPanelProps = {
   isListening: boolean;
   onListen: () => void;
@@ -37,243 +37,288 @@ export const ListenPanel = ({
   secondPulse,
   pulseStyle,
   onBestPlay,
+  isMicrophone,
+  isDeviceAudio,
+  funMicrophone,
+  funDeviceAudio,
 }: ListenPanelProps) => {
   const { t } = useTranslation();
-
-  const [showExploreDetails, setShowExploreDetails] = useState(false);
+  const [viewportHeight, setViewportHeight] = useState(0);
 
   return (
     <ScrollView
-      className="flex-1 bg-[#0F1117]"
+      style={{ flex: 1 }}
+      onLayout={(event) =>
+        setViewportHeight(event.nativeEvent.layout.height)
+      }
       showsVerticalScrollIndicator={false}
-      scrollEventThrottle={16}
-      onScroll={(event) => {
-        if (
-          !showExploreDetails &&
-          event.nativeEvent.contentOffset.y > 24
-        ) {
-          setShowExploreDetails(true);
-        }
-      }}
       contentContainerStyle={{
         flexGrow: 1,
-        paddingTop: 8,
-        paddingBottom: 28,
+        paddingBottom: 32,
       }}
     >
-      {/* HEADER */}
-      <Header
-        title={t("musicKeyDetector")}
-        showBackButton={false}
-      />
+      <View className="flex-1 bg-[#0F1117]">
+        <View
+          style={{ minHeight: viewportHeight || undefined }}
+          className="flex-1"
+        >
 
-      {/* MAIN DETECTOR CARD */}
-      <View className="mt-6 rounded-[30px] border border-[#252D3A] bg-[#151922] overflow-hidden">
+          {/* HEADER */}
+          <Header
+            title={t("musicKeyDetector")}
+            showBackButton={false}
+          />
 
-        <View className="px-6 py-7 min-h-[510px] justify-between">
+          {/* MAIN CONTENT */}
+          <View className="flex-1">
 
-          {/* CARD LABEL */}
-          <View className="items-center">
+          {/* AUDIO SOURCE SELECTION */}
+          <View className="mt-2">
 
-            <View className="flex-row items-center px-4 py-2.5 rounded-full bg-[#34D399]/10 border border-[#34D399]/20">
+            <View className="flex-row items-center justify-between mb-4">
 
-              <View className="w-2 h-2 rounded-full bg-[#34D399] mr-2.5" />
+              <View>
+                <Text className="text-[#F8FAFC] text-[15px] font-bold">
+                  Audio Source
+                </Text>
 
-              <Text className="text-[#34D399] text-[11px] font-extrabold tracking-[1.8px]">
-                KEY DETECTION
-              </Text>
+                <Text className="text-[#8491A5] text-[11px] mt-1">
+                  Choose how KeySpot listens to music
+                </Text>
+              </View>
+
+              <MaterialCommunityIcons
+                name="tune-variant"
+                size={19}
+                color="#64748B"
+              />
+
+            </View>
+
+            <View className="flex-row gap-3">
+
+              <AudioSourceSelection
+                title="Microphone"
+                description="Listen to music around you"
+                iconName="microphone"
+                selected={isMicrophone}
+                onPress={funMicrophone}
+              />
+
+              <AudioSourceSelection
+                title="Device Audio"
+                description="Capture music playing on your device"
+                iconName="volume-high"
+                selected={isDeviceAudio}
+                onPress={funDeviceAudio}
+              />
 
             </View>
 
           </View>
 
-          {/* INTRODUCTION */}
-          <View className="items-center mt-8">
+          {/* DETECTOR CARD */}
+          <View className="flex-1 rounded-[28px] border border-[#252D3A] bg-[#151922] overflow-hidden mt-5">
 
-            <Text className="text-[#F8FAFC] text-[32px] font-extrabold tracking-[-1.2px] text-center">
-              {t("hearIt")}
-            </Text>
+            <View className="flex-1 px-5 py-5 justify-between">
 
-            <Text className="text-[#8491A5] text-[14px] font-semibold text-center mt-2 leading-6">
-              {t("knowTheKey")}
-            </Text>
+              {/* CARD LABEL */}
+              <View className="flex-row items-center justify-center">
 
-          </View>
+                <View className="flex-row items-center px-3 py-2 rounded-full bg-[#34D399]/10 border border-[#34D399]/20">
 
-          {/* LISTEN BUTTON */}
-          <View className="w-[176px] h-[176px] self-center items-center justify-center my-10">
+                  <View className="w-1.5 h-1.5 rounded-full bg-[#34D399] mr-2" />
 
-            {/* PULSE ANIMATIONS */}
-            {isListening && (
-              <>
-                <Animated.View
-                  pointerEvents="none"
-                  className="absolute inset-0 rounded-full border border-[#34D399]"
-                  style={pulseStyle(firstPulse)}
-                />
-
-                <Animated.View
-                  pointerEvents="none"
-                  className="absolute inset-0 rounded-full border border-[#34D399]"
-                  style={pulseStyle(secondPulse)}
-                />
-              </>
-            )}
-
-            <TouchableOpacity
-              activeOpacity={0.85}
-              disabled={isListening}
-              onPress={onListen}
-              accessibilityRole="button"
-              accessibilityLabel={
-                isListening
-                  ? t("listening")
-                  : t("identifyMusicButton")
-              }
-              className={`
-                w-full h-full rounded-full items-center justify-center
-                ${
-                  isListening
-                    ? "bg-[#10151D] border-2 border-[#34D399]"
-                    : "bg-[#34D399]"
-                }
-              `}
-            >
-
-              {isListening ? (
-                <>
-                  <ActivityIndicator
-                    size="large"
-                    color="#34D399"
-                  />
-
-                  <Text className="text-[#F8FAFC] text-[14px] font-bold mt-4">
-                    {t("listening")}
-                  </Text>
-                </>
-              ) : (
-                <View className="items-center">
-
-                  <Text className="text-[#0F1117] text-[22px] font-extrabold tracking-tight">
-                    {t("tapTo")}
-                  </Text>
-
-                  <Text className="text-[#0F1117] text-[22px] font-extrabold tracking-tight">
-                    {t("listen")}
+                  <Text className="text-[#34D399] text-[10px] font-bold tracking-[1.5px]">
+                    KEY DETECTION
                   </Text>
 
                 </View>
-              )}
 
-            </TouchableOpacity>
+              </View>
 
-          </View>
-
-          {/* STATUS AREA */}
-          <View className="pt-6 border-t border-[#252D3A]">
-
-            {isListening ? (
+              {/* INTRODUCTION */}
               <View className="items-center">
 
-                <View className="flex-row items-center">
+                <Text className="text-[#F8FAFC] text-[30px] font-extrabold tracking-[-1px] text-center">
+                  {t("hearIt")}
+                </Text>
 
-                  <View className="w-2 h-2 rounded-full bg-[#34D399] mr-2.5" />
-
-                  <Text className="text-[#34D399] text-[13px] font-bold tracking-wide">
-                    {t("listeningForChords")}
-                  </Text>
-
-                </View>
-
-                <Text className="text-[#8491A5] text-[13px] text-center mt-2.5 leading-5">
-                  {t("keepPlaying")}
+                <Text className="text-[#8491A5] text-[13px] font-medium text-center mt-2 leading-5">
+                  {t("knowTheKey")}
                 </Text>
 
               </View>
-            ) : (
-              <View className="items-center">
 
-                <View className="flex-row items-center">
+              {/* LISTEN BUTTON */}
+              <View className="w-[160px] h-[160px] self-center items-center justify-center">
 
-                  <View className="w-2 h-2 rounded-full bg-[#34D399] mr-2.5" />
+                {/* PULSE ANIMATIONS */}
+                {isListening && (
+                  <>
+                    <Animated.View
+                      pointerEvents="none"
+                      className="absolute inset-0 rounded-full border border-[#34D399]"
+                      style={pulseStyle(firstPulse)}
+                    />
 
-                  <Text className="text-[#E2E8F0] text-[13px] font-bold">
-                    {t("readyIdentify")}
-                  </Text>
+                    <Animated.View
+                      pointerEvents="none"
+                      className="absolute inset-0 rounded-full border border-[#34D399]"
+                      style={pulseStyle(secondPulse)}
+                    />
+                  </>
+                )}
 
-                </View>
+                <TouchableOpacity
+                  activeOpacity={0.85}
+                  disabled={isListening}
+                  onPress={onListen}
+                  accessibilityRole="button"
+                  accessibilityLabel={
+                    isListening
+                      ? t("listening")
+                      : t("identifyMusicButton")
+                  }
+                  className={`
+                    w-full h-full rounded-full items-center justify-center
+                    ${isListening
+                      ? "bg-[#10151D] border-2 border-[#34D399]"
+                      : "bg-[#34D399]"
+                    }
+                  `}
+                >
 
-                <Text className="text-[#8491A5] text-[13px] text-center mt-2.5 leading-5 px-2">
-                  {t("homeDescription")}
-                </Text>
+                  {isListening ? (
+                    <>
+                      <ActivityIndicator
+                        size="large"
+                        color="#34D399"
+                      />
+
+                      <Text className="text-[#F8FAFC] text-sm font-bold mt-4">
+                        {t("listening")}
+                      </Text>
+                    </>
+                  ) : (
+                    <View className="items-center">
+
+                      <Text className="text-[#0F1117] text-[21px] font-extrabold tracking-tight">
+                        {t("tapTo")}
+                      </Text>
+
+                      <Text className="text-[#0F1117] text-[21px] font-extrabold tracking-tight">
+                        {t("listen")}
+                      </Text>
+
+                    </View>
+                  )}
+
+                </TouchableOpacity>
 
               </View>
-            )}
+
+              {/* STATUS AREA */}
+              <View className="pt-4 border-t border-[#252D3A]">
+
+                {isListening ? (
+                  <View className="items-center">
+
+                    <View className="flex-row items-center">
+
+                      <View className="w-2 h-2 rounded-full bg-[#34D399] mr-2" />
+
+                      <Text className="text-[#34D399] text-[12px] font-bold tracking-wide">
+                        {t("listeningForChords")}
+                      </Text>
+
+                    </View>
+
+                    <Text className="text-[#8491A5] text-[12px] text-center mt-2 leading-5">
+                      {t("keepPlaying")}
+                    </Text>
+
+                  </View>
+                ) : (
+                  <View className="items-center">
+
+                    <View className="flex-row items-center">
+
+                      <View className="w-2 h-2 rounded-full bg-[#34D399] mr-2" />
+
+                      <Text className="text-[#E2E8F0] text-[12px] font-bold">
+                        {t("readyIdentify")}
+                      </Text>
+
+                    </View>
+
+                    <Text className="text-[#8491A5] text-[12px] text-center mt-2 leading-5 px-2">
+                      {t("homeDescription")}
+                    </Text>
+
+                  </View>
+                )}
+
+              </View>
+
+            </View>
 
           </View>
 
+          </View>
         </View>
-
-      </View>
-
-      {/* EXPLORE SECTION */}
-      <View className="mt-11">
 
         {/* EXPLORE HEADER */}
-        <View className="flex-row items-center justify-between mb-5">
+          <View className="mt-10 mb-5">
 
-          <View>
+            <View className="flex-row items-center justify-between">
 
-            <Text className="text-[#F8FAFC] text-[21px] font-extrabold tracking-tight">
-              Explore
-            </Text>
+              <View>
 
-            <Text className="text-[#8491A5] text-[13px] font-medium mt-1">
-              More tools for your music
-            </Text>
+                <Text className="text-[#F8FAFC] text-[19px] font-bold tracking-tight">
+                  Explore
+                </Text>
+
+                <Text className="text-[#8491A5] text-[12px] mt-1">
+                  More tools for your music
+                </Text>
+
+              </View>
+
+              <View className="w-9 h-9 rounded-xl bg-[#171D27] border border-[#252D3A] items-center justify-center">
+
+                <Text className="text-[#34D399] text-base">
+                  ✦
+                </Text>
+
+              </View>
+
+            </View>
 
           </View>
 
-          <View className="w-11 h-11 rounded-2xl bg-[#171D27] border border-[#252D3A] items-center justify-center">
-
-            <Text className="text-[#34D399] text-xl">
-              ✦
-            </Text>
-
-          </View>
-
-        </View>
-
-        {/* EXPLORE OPTIONS */}
+          {/* EXPLORE OPTIONS */}
         <View className="flex-row gap-3">
 
-          <View className="flex-1">
             <ExploreOptions
-              title="Find a Route"
-              description="Discover easier keys to play"
-              icon="source-branch"
-              showDetails={showExploreDetails}
-              onPress={onBestPlay}
-            />
+            title="Find a Route"
+            description="Discover easier keys to play"
+            icon="source-branch"
+            onPress={onBestPlay}/>
+
+            <ExploreOptions
+            title="Transpose"
+            description="Change your song's key"
+            icon="swap-horizontal"
+            onPress={onTranspose}/>
+
           </View>
 
-          <View className="flex-1">
-            <ExploreOptions
-              title="Transpose"
-              description="Change your song's key"
-              icon="swap-horizontal"
-              showDetails={showExploreDetails}
-              onPress={onTranspose}
-            />
-          </View>
-
+        {/* FOOTER */}
+        <View className="mt-8">
+          <Footer />
         </View>
 
-      </View>
-
-      {/* FOOTER */}
-      <View className="mt-10">
-        <Footer />
       </View>
 
     </ScrollView>

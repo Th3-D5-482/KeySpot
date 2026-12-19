@@ -6,7 +6,6 @@ type ExploreOptionsProps = {
   title: string;
   description: string;
   icon: keyof typeof MaterialCommunityIcons.glyphMap;
-  showDetails: boolean;
   onPress: () => void;
 };
 
@@ -14,7 +13,6 @@ export const ExploreOptions = ({
   title,
   description,
   icon,
-  showDetails,
   onPress,
 }: ExploreOptionsProps) => {
   return (
@@ -22,7 +20,7 @@ export const ExploreOptions = ({
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`${title}. ${description}`}
-      className="flex-1 min-h-[158px] bg-[#151922] border border-[#252D3A] rounded-[20px] p-4 active:opacity-70"
+      className="flex-1 min-h-[140px] bg-[#151922] border border-[#252D3A] rounded-[20px] p-4 active:opacity-70"
     >
 
       {/* ICON + ARROW */}
@@ -44,19 +42,17 @@ export const ExploreOptions = ({
 
       </View>
 
-      {showDetails && (
-        <View className="mt-5">
+      <View className="mt-5">
 
-          <Text className="text-[#F8FAFC] text-[14px] font-bold tracking-tight">
-            {title}
-          </Text>
+        <Text className="text-[#F8FAFC] text-[14px] font-bold tracking-tight">
+          {title}
+        </Text>
 
-          <Text className="text-[#8491A5] text-[11px] leading-[17px] mt-2">
-            {description}
-          </Text>
+        <Text className="text-[#8491A5] text-[11px] leading-[17px] mt-2">
+          {description}
+        </Text>
 
-        </View>
-      )}
+      </View>
 
     </Pressable>
   );
