@@ -76,8 +76,8 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="easyPlay"
         options={{
-          title: "Best Route",
-          tabBarLabel: "Best Route",
+          title: t("bestRoute"),
+          tabBarLabel: t("bestRoute"),
           tabBarIcon: ({ focused }) => (
             <MaterialCommunityIcons
               name={focused ? "source-branch-plus" : "source-branch"}

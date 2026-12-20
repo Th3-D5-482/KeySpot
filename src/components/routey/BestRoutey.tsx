@@ -48,7 +48,7 @@ export const BestRoutey = ({
   keyboardNGuitarRoute5,
 }: BestRouteyProps) => {
   const { t } = useTranslation()
-  const isKeyboardRoute = isKeyboard ?? true
+  const isKeyboardRoute = isKeyboard ?? false
   const isGuitarRoute = !isKeyboardRoute
   const routes = getRouteRecommendations(detectedKey, isGuitarRoute)
   const routeSelections = [

@@ -122,10 +122,22 @@ export const ResultContent = ({
         </View>
 
         {/* BEST ROUTE */}
-        <ResultOptions title="Find your Best Route" text="Discover easier keys to play on your instrument." onPress={onRoutey} symbol="source-branch" isFirst={true} />
+        <ResultOptions
+          title={t("findYourBestRoute")}
+          text={t("discoverEasyKeys")}
+          onPress={onRoutey}
+          symbol="source-branch"
+          isFirst
+        />
 
         {/* TRANSPOSE ACTION */}
-        <ResultOptions title="Transpose this key" text="Change your song to a different musical key." onPress={onTranspose} symbol="swap-horizontal" isFirst={false} />
+        <ResultOptions
+          title={t("transposeThisKey")}
+          text={t("changeSongToDifferentKey")}
+          onPress={onTranspose}
+          symbol="swap-horizontal"
+          isFirst={false}
+        />
 
 
         {/* DIATONIC CHORDS */}

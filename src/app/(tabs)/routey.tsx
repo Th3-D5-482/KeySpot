@@ -22,7 +22,7 @@ export default function Routey() {
     diatonic?: string;
   }>();
   const [isKeyboard, setIsKeyboard] = useState(
-    params.instrument !== "guitar"
+    params.instrument === "keyboard"
   );
   const [selectedRoute, setSelectedRoute] = useState(1);
 
@@ -68,7 +68,7 @@ export default function Routey() {
 
   useFocusEffect(
     useCallback(() => {
-      setIsKeyboard(params.instrument !== "guitar");
+      setIsKeyboard(params.instrument === "keyboard");
       setSelectedRoute(1);
     }, [params.instrument])
   );

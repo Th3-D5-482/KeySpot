@@ -39,7 +39,7 @@ export const TransposeValues = ({
             className="text-[25px] font-extrabold tracking-tight text-white"
             numberOfLines={1}
           >
-            {originalKey ?? "N/A"}
+            {originalKey ?? t("notAvailable")}
           </Text>
         </View>
 
@@ -64,7 +64,7 @@ export const TransposeValues = ({
             className="text-[25px] font-extrabold tracking-tight text-white"
             numberOfLines={1}
           >
-            {targetKey ?? "N/A"}
+            {targetKey ?? t("notAvailable")}
           </Text>
         </View>
 
@@ -81,7 +81,7 @@ export const TransposeValues = ({
         </Text>
 
         <Text className="text-[46px] font-extrabold tracking-tight text-white">
-          {semitones ?? "N/A"}
+          {semitones ?? t("notAvailable")}
         </Text>
       </View>
 
@@ -105,7 +105,7 @@ export const TransposeValues = ({
       <Text className="mt-2 text-[11px] font-medium text-[#8491A5]">
         {semitones === 1
           ? `1 ${t("semitone")}`
-          : `${semitones ?? "N/A"} ${t("semitones")}`}
+          : `${semitones ?? t("notAvailable")} ${t("semitones")}`}
       </Text>
 
     </View>

@@ -19,23 +19,23 @@ export default function Home() {
 
   const [firstPulse] = useState(() => new Animated.Value(0));
   const [secondPulse] = useState(() => new Animated.Value(0));
-  const [isMicrophone,setIsMicrophone] = useState(true);
-  const [isDeviceAudio,setIsDeviceAudio] = useState(false);
+  const [isKeyDetection,setIsKeyDetection] = useState(true);
+  const [isBPMNTS,setIsBPMNTS] = useState(false);
 
   const funMicrophone = () => {
-    if (isDeviceAudio) {
+    if (isBPMNTS) {
       void cancelListening();
     }
-    setIsMicrophone(true);
-    setIsDeviceAudio(false);
+    setIsKeyDetection(true);
+    setIsBPMNTS(false);
   }
 
   const funDeviceAudio = () => {
-    if (isMicrophone) {
+    if (isKeyDetection) {
       void cancelListening();
     }
-    setIsMicrophone(false);
-    setIsDeviceAudio(true);
+    setIsKeyDetection(false);
+    setIsBPMNTS(true);
   }
 
   useEffect(() => {
@@ -109,9 +109,7 @@ export default function Home() {
 
       Alert.alert(
         t("analysisError"),
-        error instanceof Error
-          ? error.message
-          : t("analysisFallback")
+        t("analysisFallback")
       );
     }
   };
@@ -121,7 +119,10 @@ export default function Home() {
   };
 
   const goToRoutey = () => {
-    router.push("/easyPlay");
+    router.push({
+      pathname: "/easyPlay",
+      params: { instrument: "guitar" },
+    });
   }
 
   const pulseStyle = (value: Animated.Value) => ({
@@ -151,8 +152,8 @@ export default function Home() {
           pulseStyle as unknown as (pulse: Animated.Value) => StyleProp<ViewStyle>
         }
         onBestPlay={goToRoutey}
-        isMicrophone ={isMicrophone}
-        isDeviceAudio ={isDeviceAudio}
+        isKeyDetection ={isKeyDetection}
+        isBPMNTS ={isBPMNTS}
         funMicrophone={funMicrophone}
         funDeviceAudio={funDeviceAudio}
       />

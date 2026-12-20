@@ -22,7 +22,7 @@ export const ChordsDropDown = ({
   originalKey,
   setOriginalKey,
   musicalKeys,
-  title = "Select Key",
+  title,
   disabled = false,
 }: ChordsDropDownProps) => {
   const { t } = useTranslation();

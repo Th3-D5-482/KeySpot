@@ -5,6 +5,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Alert, Linking, Platform } from "react-native";
 
+import { useTranslation } from "@/i18n";
 import { analyzeRecording } from "./analyzeRecording";
 import { LISTENING_TIME, REQUESTED_SAMPLE_RATE } from "./constants";
 import type { AnalysisResult } from "./types";
@@ -23,6 +24,7 @@ export type ListenOutcome =
   | { status: "cancelled" };
 
 export const useListenAndDetect = () => {
+  const { t } = useTranslation();
   const [isListening, setIsListening] = useState(false);
   const audioBuffers = useRef<Float32Array[]>([]);
   const isListeningRef = useRef(false);
@@ -203,10 +205,8 @@ export const useListenAndDetect = () => {
       isListeningRef.current = false;
       setIsListening(false);
       Alert.alert(
-        "Microphone Error",
-        error instanceof Error
-          ? error.message
-          : "KeySpot could not start the microphone."
+        t("microphoneError"),
+        t("microphoneStartError")
       );
       return { status: "cancelled" };
     }
@@ -257,15 +257,15 @@ export const useListenAndDetect = () => {
       }
 
       Alert.alert(
-        "Microphone Permission Required",
-        "KeySpot needs microphone access to listen to music. Please allow microphone access in your phone settings.",
+        t("microphonePermissionRequired"),
+        t("microphonePermissionDescription"),
         [
           {
-            text: "Cancel",
+            text: t("cancel"),
             style: "cancel",
           },
           {
-            text: "Open Settings",
+            text: t("openSettings"),
             onPress: () => Linking.openSettings(),
           },
         ]
@@ -275,8 +275,8 @@ export const useListenAndDetect = () => {
     } catch (error) {
       console.error("Permission error:", error);
       Alert.alert(
-        "Permission Error",
-        "KeySpot could not request microphone permission."
+        t("permissionError"),
+        t("permissionRequestError")
       );
       return { status: "cancelled" };
     }

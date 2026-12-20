@@ -49,7 +49,10 @@ export const ChordsCompare = ({
       <View className="flex-row items-stretch gap-3">
         <RelativeChords
           title={t("keyOf", {
-            key: selectedGuitarOption?.shapeKey ?? originalKey ?? "N/A",
+            key:
+              selectedGuitarOption?.shapeKey ??
+              originalKey ??
+              t("notAvailable"),
           })}
           subtitle={
             sourceSubtitle ??
@@ -59,7 +62,7 @@ export const ChordsCompare = ({
           capoLabel={relativeLabel ?? capoLabel}
         />
         <RelativeChords
-          title={t("keyOf", { key: targetKey ?? "N/A" })}
+          title={t("keyOf", { key: targetKey ?? t("notAvailable") })}
           subtitle={t("target")}
           rootKey={targetKey ?? ""}
         />

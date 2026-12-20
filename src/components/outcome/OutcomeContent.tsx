@@ -186,7 +186,7 @@ export const OutcomeContent = ({
                 </View>
 
                 <Text className="mt-2 text-[25px] font-extrabold text-white">
-                  +{forwardSemitones ?? "N/A"}
+                  +{forwardSemitones ?? t("notAvailable")}
                 </Text>
 
                 <Text className="mt-1 text-[11px] text-[#8491A5]">
@@ -207,7 +207,7 @@ export const OutcomeContent = ({
                 </View>
 
                 <Text className="mt-2 text-[25px] font-extrabold text-white">
-                  -{reverseSemitones ?? "N/A"}
+                  -{reverseSemitones ?? t("notAvailable")}
                 </Text>
 
                 <Text className="mt-1 text-[11px] text-[#8491A5]">

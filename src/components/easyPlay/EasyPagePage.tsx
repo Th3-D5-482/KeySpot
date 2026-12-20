@@ -22,7 +22,7 @@ export const EasyPagePage = ({
   setOriginalKey: setOriginalKeyProp,
   musicalKeys = NOTE_NAMES,
   onChangeDetectedKey,
-  isKeyboard = true,
+  isKeyboard = false,
   onInstrumentChange,
   goToRoutes,
 }: EasyPagePageProps) => {

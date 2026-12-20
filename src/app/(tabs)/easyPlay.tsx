@@ -7,11 +7,11 @@ import { useCallback, useState } from "react";
 export default function EasyPlay() {
     const [originalKey, setOriginalKey] = useState("C");
     const params = useLocalSearchParams<{ instrument?: string }>();
-    const [isKeyboard, setIsKeyboard] = useState(params.instrument !== "guitar");
+    const [isKeyboard, setIsKeyboard] = useState(params.instrument === "keyboard");
 
     useFocusEffect(
         useCallback(() => {
-            setIsKeyboard(params.instrument !== "guitar");
+            setIsKeyboard(params.instrument === "keyboard");
         }, [params.instrument])
     );
 
