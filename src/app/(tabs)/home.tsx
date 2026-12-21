@@ -119,10 +119,7 @@ export default function Home() {
   };
 
   const goToRoutey = () => {
-    router.push({
-      pathname: "/easyPlay",
-      params: { instrument: "guitar" },
-    });
+    router.push("/easyPlay");
   }
 
   const pulseStyle = (value: Animated.Value) => ({

@@ -16,7 +16,7 @@ export const InstrumentType = ({
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
   const optionWidth = Math.min((width - 40 - 20 - 12) / 2, 220);
-  const [internalIsKeyboard, setInternalIsKeyboard] = useState(false);
+  const [internalIsKeyboard, setInternalIsKeyboard] = useState(true);
   const isKeyboard = isKeyboardProp ?? internalIsKeyboard;
 
   const switchInstrument = (selectedIsKeyboard: boolean) => {
@@ -41,19 +41,19 @@ export const InstrumentType = ({
 
       <View className="mt-4 flex-row gap-3">
         <InstrumentOptions
-          instrumentName={t('guitar')}
-          instrumentDescription={t('guitarInstrumentDescription')}
-          iconName="guitar-acoustic"
-          isSelected={!isKeyboard}
-          switchInstrument={() => switchInstrument(false)}
-          style={{ width: optionWidth }}
-        />
-        <InstrumentOptions
           instrumentName={t('keyboard')}
           instrumentDescription={t('keyboardInstrumentDescription')}
           iconName="piano"
           isSelected={isKeyboard}
           switchInstrument={() => switchInstrument(true)}
+          style={{ width: optionWidth }}
+        />
+        <InstrumentOptions
+          instrumentName={t('guitar')}
+          instrumentDescription={t('guitarInstrumentDescription')}
+          iconName="guitar-acoustic"
+          isSelected={!isKeyboard}
+          switchInstrument={() => switchInstrument(false)}
           style={{ width: optionWidth }}
         />
       </View>

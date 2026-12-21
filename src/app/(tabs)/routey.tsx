@@ -1,18 +1,19 @@
 
 import { Screen } from "@/components/others/Screen";
 import { BestRoutey } from "@/components/routey/BestRoutey";
+import { useInstrumentPreference } from "@/components/common/InstrumentPreference";
 import {
   useFocusEffect,
   useLocalSearchParams,
   useRouter,
 } from "expo-router";
 import { useCallback, useState } from "react";
+import { ActivityIndicator, View } from "react-native";
 
 export default function Routey() {
   const router = useRouter();
   const params = useLocalSearchParams<{
     detectedKey?: string;
-    instrument?: string;
     returnTo?: string;
     mode?: string;
     confidence?: string;
@@ -21,9 +22,7 @@ export default function Routey() {
     progression?: string;
     diatonic?: string;
   }>();
-  const [isKeyboard, setIsKeyboard] = useState(
-    params.instrument === "keyboard"
-  );
+  const { isKeyboard, isLoaded, setIsKeyboard } = useInstrumentPreference();
   const [selectedRoute, setSelectedRoute] = useState(1);
 
   const backToResult = useCallback(() => {
@@ -55,9 +54,8 @@ export default function Routey() {
         ? backToResult()
         : router.replace({
             pathname: "/(tabs)/easyPlay",
-            params: { instrument: isKeyboard ? "keyboard" : "guitar" },
           }),
-    [backToResult, isKeyboard, params.returnTo, router]
+    [backToResult, params.returnTo, router]
   );
   const selectInstrument = (selectedIsKeyboard: boolean) => {
     if (selectedIsKeyboard !== isKeyboard) {
@@ -68,9 +66,8 @@ export default function Routey() {
 
   useFocusEffect(
     useCallback(() => {
-      setIsKeyboard(params.instrument === "keyboard");
       setSelectedRoute(1);
-    }, [params.instrument])
+    }, [])
   );
 
   useFocusEffect(
@@ -80,6 +77,16 @@ export default function Routey() {
       return () => router.setParams({ returnTo: undefined });
     }, [params.returnTo, router])
   );
+
+  if (!isLoaded) {
+    return (
+      <Screen>
+        <View className="flex-1 items-center justify-center">
+          <ActivityIndicator color="#36d995" />
+        </View>
+      </Screen>
+    );
+  }
 
   return (
     <Screen>

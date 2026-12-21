@@ -1,25 +1,30 @@
 
 import { EasyPagePage } from "@/components/easyPlay/EasyPagePage";
+import { useInstrumentPreference } from "@/components/common/InstrumentPreference";
 import { Screen } from "@/components/others/Screen";
-import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
-import { useCallback, useState } from "react";
+import { router } from "expo-router";
+import { useState } from "react";
+import { ActivityIndicator, View } from "react-native";
 
 export default function EasyPlay() {
     const [originalKey, setOriginalKey] = useState("C");
-    const params = useLocalSearchParams<{ instrument?: string }>();
-    const [isKeyboard, setIsKeyboard] = useState(params.instrument === "keyboard");
+    const { isKeyboard, isLoaded, setIsKeyboard } = useInstrumentPreference();
 
-    useFocusEffect(
-        useCallback(() => {
-            setIsKeyboard(params.instrument === "keyboard");
-        }, [params.instrument])
-    );
-
-    const goToRoutes = (detectedKey: string, isKeyboard: boolean) => {
+    const goToRoutes = (detectedKey: string) => {
         router.push({
             pathname: '/(tabs)/routey',
-            params: { detectedKey, instrument: isKeyboard ? "keyboard" : "guitar" },
+            params: { detectedKey },
         });
+    }
+
+    if (!isLoaded) {
+        return (
+            <Screen>
+                <View className="flex-1 items-center justify-center">
+                    <ActivityIndicator color="#36d995" />
+                </View>
+            </Screen>
+        );
     }
 
     return (

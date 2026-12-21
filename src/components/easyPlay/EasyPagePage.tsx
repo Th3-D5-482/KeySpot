@@ -14,7 +14,7 @@ type EasyPagePageProps = {
   onChangeDetectedKey?: (value: string) => void;
   isKeyboard?: boolean;
   onInstrumentChange?: (isKeyboard: boolean) => void;
-  goToRoutes?: (originalKey: string, isKeyboard: boolean) => void;
+  goToRoutes?: (originalKey: string) => void;
 };
 
 export const EasyPagePage = ({
@@ -22,7 +22,7 @@ export const EasyPagePage = ({
   setOriginalKey: setOriginalKeyProp,
   musicalKeys = NOTE_NAMES,
   onChangeDetectedKey,
-  isKeyboard = false,
+  isKeyboard = true,
   onInstrumentChange,
   goToRoutes,
 }: EasyPagePageProps) => {
@@ -93,7 +93,7 @@ export const EasyPagePage = ({
             />
 
             <Pressable
-              onPress={() => goToRoutes?.(originalKey, isKeyboard)}
+              onPress={() => goToRoutes?.(originalKey)}
               accessibilityRole="button"
               className="mt-1 h-[58px] flex-row items-center justify-center rounded-2xl bg-[#36d995] active:opacity-80"
             >
