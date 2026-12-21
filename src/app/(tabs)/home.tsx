@@ -82,6 +82,11 @@ export default function Home() {
   }, [isListening, firstPulse, secondPulse]);
 
   const handleListen = async () => {
+    if (isBPMNTS) {
+      router.push("/bpmResult");
+      return;
+    }
+
     try {
       const outcome = await requestPermissionAndListen();
 

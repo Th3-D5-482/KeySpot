@@ -119,6 +119,11 @@ export default function TabsLayout() {
           display: "none"
         }
       }} />
+      <Tabs.Screen name="bpmResult" options={{
+        tabBarItemStyle: {
+          display: "none"
+        }
+      }} />
     </Tabs>
   );
 }
