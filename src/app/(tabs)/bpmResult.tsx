@@ -1,11 +1,19 @@
 
 import { BPMNTS } from "@/components/bpmResult/BPMNTS";
 import { Screen } from "@/components/others/Screen";
+import { useRouter } from "expo-router";
+import { useCallback } from "react";
 
-export default function bpmResult() {
+export default function BPMResult() {
+    const router = useRouter();
+
+    const backFunction = useCallback(() => {
+        router.replace("/home");
+    }, [router]);
+
     return (
         <Screen>
-            <BPMNTS />
+            <BPMNTS onBack={backFunction} />
         </Screen>
     )
 }

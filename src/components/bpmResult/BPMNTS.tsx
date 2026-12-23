@@ -4,11 +4,19 @@ import { Pressable, Text, View } from 'react-native'
 import { Footer } from '../others/Footer'
 import { Header } from '../others/Header'
 
-export const BPMNTS = () => {
+type BPMNTSProps = {
+    onBack: () => void
+}
+
+export const BPMNTS = ({ onBack }: BPMNTSProps) => {
     return (
         <View className="flex-1 bg-[#0F1117]">
 
-            <Header title="Detected Result" showBackButton={true} />
+            <Header
+                title="Detected Result"
+                showBackButton={true}
+                onBackFunction={onBack}
+            />
 
             {/* Main Result Container */}
             <View className="mt-8 rounded-[26px] bg-[#151B24] border border-[#242D38] p-5">
