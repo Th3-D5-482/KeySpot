@@ -6,9 +6,10 @@ import { Header } from '../others/Header'
 
 type BPMNTSProps = {
     onBack: () => void
+    goToHome: () => void
 }
 
-export const BPMNTS = ({ onBack }: BPMNTSProps) => {
+export const BPMNTS = ({ onBack, goToHome }: BPMNTSProps) => {
     return (
         <View className="flex-1 bg-[#0F1117]">
 
@@ -88,7 +89,7 @@ export const BPMNTS = ({ onBack }: BPMNTSProps) => {
             </View>
 
             {/* Try Again Button */}
-            <Pressable className="mt-6 h-[54px] rounded-2xl bg-[#26D995] flex-row items-center justify-center gap-2 active:opacity-80">
+            <Pressable className="mt-6 h-[54px] rounded-2xl bg-[#26D995] flex-row items-center justify-center gap-2 active:opacity-80" onPress={goToHome}>
 
                 <MaterialCommunityIcons
                     name="refresh"

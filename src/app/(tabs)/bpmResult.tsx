@@ -11,9 +11,13 @@ export default function BPMResult() {
         router.replace("/home");
     }, [router]);
 
+    const goToHome = () => {
+        router.push('/(tabs)/home')
+    }
+
     return (
         <Screen>
-            <BPMNTS onBack={backFunction} />
+            <BPMNTS onBack={backFunction} goToHome={goToHome} />
         </Screen>
     )
 }
