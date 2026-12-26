@@ -1,15 +1,15 @@
 
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import {
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  View,
+    ScrollView,
+    Text,
+    TouchableOpacity,
+    View,
 } from "react-native";
 
 import { useTranslation } from "@/i18n";
+import { ResultOptions } from "../common/ResultOptions";
 import { Header } from "../others/Header";
-import { ResultOptions } from "./ResultOptions";
 
 type DiatonicChord = {
   degree: string;

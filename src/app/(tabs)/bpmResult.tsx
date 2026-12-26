@@ -37,11 +37,16 @@ export default function BPMResult() {
         router.replace("/home");
     }, [router]);
 
+    const goToKeyDetection = useCallback(() => {
+        router.replace({ pathname: "/home", params: { detector: "key" } });
+    }, [router]);
+
     return (
         <Screen>
             <BPMNTS
                 onBack={backFunction}
                 goToHome={goToHome}
+                onFindKey={goToKeyDetection}
                 bpm={bpm}
                 timeSignature={timeSignature}
                 tempoConfidence={getPercentage(params.tempoConfidence)}

@@ -11,17 +11,18 @@ import {
 import { ListenPanel } from "@/components/home/ListenPanel";
 import { Screen } from "@/components/others/Screen";
 import { useTranslation } from "@/i18n";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { Alert, Animated, StyleProp, ViewStyle } from "react-native";
 
 export default function Home() {
   const { t } = useTranslation();
   const router = useRouter();
+  const { detector } = useLocalSearchParams<{ detector?: "key" | "bpm" }>();
   const [firstPulse] = useState(() => new Animated.Value(0));
   const [secondPulse] = useState(() => new Animated.Value(0));
-  const [isKeyDetection,setIsKeyDetection] = useState(true);
-  const [isBPMNTS,setIsBPMNTS] = useState(false);
+  const isKeyDetection = detector !== "bpm";
+  const isBPMNTS = detector === "bpm";
   const analyzer = isBPMNTS ? analyzeTempoRecording : analyzeRecording;
   const { isListening, requestPermissionAndListen, cancelListening } =
     useListenAndDetect<AnalysisResult | TempoAnalysisResult>(
@@ -33,16 +34,14 @@ export default function Home() {
     if (isBPMNTS) {
       void cancelListening();
     }
-    setIsKeyDetection(true);
-    setIsBPMNTS(false);
+    router.setParams({ detector: "key" });
   }
 
   const funDeviceAudio = () => {
     if (isKeyDetection) {
       void cancelListening();
     }
-    setIsKeyDetection(false);
-    setIsBPMNTS(true);
+    router.setParams({ detector: "bpm" });
   }
 
   useEffect(() => {

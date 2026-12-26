@@ -1,13 +1,15 @@
 import { BPMNTSOutcome } from '@/components/bpmResult/BPMNTSOutcome'
+import { useTranslation } from '@/i18n'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { Pressable, Text, View } from 'react-native'
-import { useTranslation } from '@/i18n'
+import { ResultOptions } from '../common/ResultOptions'
 import { Footer } from '../others/Footer'
 import { Header } from '../others/Header'
 
 type BPMNTSProps = {
     onBack: () => void
     goToHome: () => void
+    onFindKey: () => void
     bpm: string
     timeSignature: string
     tempoConfidence: number
@@ -17,6 +19,7 @@ type BPMNTSProps = {
 export const BPMNTS = ({
     onBack,
     goToHome,
+    onFindKey,
     bpm,
     timeSignature,
     tempoConfidence,
@@ -125,6 +128,8 @@ export const BPMNTS = ({
                 </View>
 
             </View>
+
+            <ResultOptions title='Find the Songs Key' text="Discover the key to play on your instrument" onPress={onFindKey} symbol='source-branch' isFirst={true} />
 
             {/* Try Again Button */}
             <Pressable className="mt-6 h-[54px] rounded-2xl bg-[#26D995] flex-row items-center justify-center gap-2 active:opacity-80" onPress={goToHome}>

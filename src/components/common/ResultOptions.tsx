@@ -3,11 +3,11 @@ import type { ComponentProps } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 
 type ResultOptionsProps = {
-    title?: string
-    text?: string
-    onPress?: () => void
-    symbol?: ComponentProps<typeof MaterialCommunityIcons>['name']
-    isFirst?: boolean
+    title: string
+    text: string
+    onPress: () => void
+    symbol: ComponentProps<typeof MaterialCommunityIcons>['name']
+    isFirst: boolean
 }
 
 export const ResultOptions = ({ title, text, onPress, symbol, isFirst }: ResultOptionsProps) => {
