@@ -6,9 +6,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Alert, Linking, Platform } from "react-native";
 
 import { useTranslation } from "@/i18n";
-import { analyzeRecording } from "./analyzeRecording";
 import { LISTENING_TIME, REQUESTED_SAMPLE_RATE } from "./constants";
-import type { AnalysisResult } from "./types";
+import type { AnalysisResult, AudioAnalyzer } from "./types";
 
 type WebAudioCapture = {
   mediaStream: MediaStream;
@@ -18,12 +17,15 @@ type WebAudioCapture = {
   silentGain: GainNode;
 };
 
-export type ListenOutcome =
-  | { status: "success"; result: AnalysisResult }
+export type ListenOutcome<Result = AnalysisResult> =
+  | { status: "success"; result: Result }
   | { status: "empty" }
   | { status: "cancelled" };
 
-export const useListenAndDetect = () => {
+export const useListenAndDetect = <Result,>(
+  analyze: AudioAnalyzer<Result>,
+  listeningTime = LISTENING_TIME
+) => {
   const { t } = useTranslation();
   const [isListening, setIsListening] = useState(false);
   const audioBuffers = useRef<Float32Array[]>([]);
@@ -32,9 +34,9 @@ export const useListenAndDetect = () => {
   const actualSampleRate = useRef(REQUESTED_SAMPLE_RATE);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const webAudioCapture = useRef<WebAudioCapture | null>(null);
-  const resolveListenRef = useRef<((outcome: ListenOutcome) => void) | null>(
-    null
-  );
+  const resolveListenRef = useRef<
+    ((outcome: ListenOutcome<Result>) => void) | null
+  >(null);
 
   const stopWebAudioCapture = useCallback(async () => {
     const capture = webAudioCapture.current;
@@ -132,7 +134,7 @@ export const useListenAndDetect = () => {
     },
   });
 
-  const startListening = async (): Promise<ListenOutcome> => {
+  const startListening = async (): Promise<ListenOutcome<Result>> => {
     if (isListeningRef.current || isCancellingRef.current) {
       return { status: "cancelled" };
     }
@@ -162,7 +164,7 @@ export const useListenAndDetect = () => {
         return { status: "cancelled" };
       }
 
-      console.log("Listening for", LISTENING_TIME / 1000, "seconds...");
+      console.log("Listening for", listeningTime / 1000, "seconds...");
 
       return await new Promise((resolve, reject) => {
         resolveListenRef.current = resolve;
@@ -176,10 +178,9 @@ export const useListenAndDetect = () => {
             isListeningRef.current = false;
             setIsListening(false);
 
-            const result = analyzeRecording(
-              audioBuffers.current,
-              actualSampleRate.current
-            );
+            const capturedBuffers = audioBuffers.current;
+            audioBuffers.current = [];
+            const result = analyze(capturedBuffers, actualSampleRate.current);
 
             resolve(
               result ? { status: "success", result } : { status: "empty" }
@@ -194,7 +195,7 @@ export const useListenAndDetect = () => {
               resolveListenRef.current = null;
             }
           }
-        }, LISTENING_TIME);
+        }, listeningTime);
       });
     } catch (error) {
       if (!isListeningRef.current) {
@@ -244,7 +245,8 @@ export const useListenAndDetect = () => {
     }
   }, [audioStream.stream, stopWebAudioCapture]);
 
-  const requestPermissionAndListen = async (): Promise<ListenOutcome> => {
+  const requestPermissionAndListen =
+    async (): Promise<ListenOutcome<Result>> => {
     if (Platform.OS === "web") {
       return await startListening();
     }

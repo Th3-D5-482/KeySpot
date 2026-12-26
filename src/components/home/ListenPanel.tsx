@@ -233,13 +233,17 @@ export const ListenPanel = ({
                         <View className="w-2 h-2 rounded-full bg-[#34D399] mr-2" />
 
                         <Text className="text-[#34D399] text-[12px] font-bold tracking-wide">
-                          {t("listeningForChords")}
+                            {isBPMNTS
+                              ? t("listeningForRhythm")
+                              : t("listeningForChords")}
                         </Text>
 
                       </View>
 
                       <Text className="text-[#8491A5] text-[12px] text-center mt-2 leading-5">
-                        {t("keepPlaying")}
+                        {isBPMNTS
+                          ? t("keepMusicPlaying")
+                          : t("keepPlaying")}
                       </Text>
 
                     </View>

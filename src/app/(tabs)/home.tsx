@@ -1,6 +1,11 @@
 
 import {
+  analyzeTempoRecording,
+  analyzeRecording,
+  TEMPO_LISTENING_TIME,
   toResultParams,
+  type AnalysisResult,
+  type TempoAnalysisResult,
   useListenAndDetect,
 } from "@/components/features/detection";
 import { ListenPanel } from "@/components/home/ListenPanel";
@@ -13,14 +18,16 @@ import { Alert, Animated, StyleProp, ViewStyle } from "react-native";
 export default function Home() {
   const { t } = useTranslation();
   const router = useRouter();
-
-  const { isListening, requestPermissionAndListen, cancelListening } =
-    useListenAndDetect();
-
   const [firstPulse] = useState(() => new Animated.Value(0));
   const [secondPulse] = useState(() => new Animated.Value(0));
   const [isKeyDetection,setIsKeyDetection] = useState(true);
   const [isBPMNTS,setIsBPMNTS] = useState(false);
+  const analyzer = isBPMNTS ? analyzeTempoRecording : analyzeRecording;
+  const { isListening, requestPermissionAndListen, cancelListening } =
+    useListenAndDetect<AnalysisResult | TempoAnalysisResult>(
+      analyzer,
+      isBPMNTS ? TEMPO_LISTENING_TIME : undefined
+    );
 
   const funMicrophone = () => {
     if (isBPMNTS) {
@@ -82,11 +89,6 @@ export default function Home() {
   }, [isListening, firstPulse, secondPulse]);
 
   const handleListen = async () => {
-    if (isBPMNTS) {
-      router.push("/bpmResult");
-      return;
-    }
-
     try {
       const outcome = await requestPermissionAndListen();
 
@@ -96,10 +98,31 @@ export default function Home() {
 
       if (outcome.status === "empty") {
         Alert.alert(
-          t("noMusicTitle"),
-          t("noMusicBody")
+          isBPMNTS ? t("bpmNoMusicTitle") : t("noMusicTitle"),
+          isBPMNTS ? t("bpmNoMusicBody") : t("noMusicBody")
         );
         return;
+      }
+
+      if (isBPMNTS) {
+        if (!("bpm" in outcome.result)) {
+          throw new Error("Tempo analysis returned a key detection result.");
+        }
+
+        router.push({
+          pathname: "/bpmResult",
+          params: {
+            bpm: String(outcome.result.bpm),
+            timeSignature: outcome.result.timeSignature,
+            tempoConfidence: String(outcome.result.tempoConfidence),
+            meterConfidence: String(outcome.result.meterConfidence),
+          },
+        });
+        return;
+      }
+
+      if (!("key" in outcome.result)) {
+        throw new Error("Key analysis returned a tempo analysis result.");
       }
 
       router.push({
@@ -114,7 +137,7 @@ export default function Home() {
 
       Alert.alert(
         t("analysisError"),
-        t("analysisFallback")
+        isBPMNTS ? t("bpmAnalysisFallback") : t("analysisFallback")
       );
     }
   };

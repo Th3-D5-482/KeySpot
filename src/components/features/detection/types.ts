@@ -35,3 +35,8 @@ export type AnalysisResult = {
   progression: string[];
   diatonicChords: string[];
 };
+
+export type AudioAnalyzer<Result> = (
+  buffers: Float32Array[],
+  sampleRate: number
+) => Result | null;

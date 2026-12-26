@@ -1,15 +1,29 @@
 import { BPMNTSOutcome } from '@/components/bpmResult/BPMNTSOutcome'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { Pressable, Text, View } from 'react-native'
+import { useTranslation } from '@/i18n'
 import { Footer } from '../others/Footer'
 import { Header } from '../others/Header'
 
 type BPMNTSProps = {
     onBack: () => void
     goToHome: () => void
+    bpm: string
+    timeSignature: string
+    tempoConfidence: number
+    meterConfidence: number
 }
 
-export const BPMNTS = ({ onBack, goToHome }: BPMNTSProps) => {
+export const BPMNTS = ({
+    onBack,
+    goToHome,
+    bpm,
+    timeSignature,
+    tempoConfidence,
+    meterConfidence,
+}: BPMNTSProps) => {
+    const { t } = useTranslation()
+
     return (
         <View className="flex-1 bg-[#0F1117]">
 
@@ -28,24 +42,32 @@ export const BPMNTS = ({ onBack, goToHome }: BPMNTSProps) => {
                     <View className="w-2 h-2 rounded-full bg-[#26D995]" />
 
                     <Text className="text-[#26D995] text-[10px] font-bold tracking-[1.5px]">
-                        ANALYSIS COMPLETE
+                        {t("bpmAnalysisComplete")}
                     </Text>
 
                 </View>
 
                 {/* Section Title */}
                 <Text className="text-[#8995A5] text-xs font-semibold tracking-wider text-center mt-6">
-                    BPM & TIME SIGNATURE
+                    {t("bpmResultHeading")}
                 </Text>
 
                 {/* Results */}
                 <View className="flex-row gap-3 mt-4">
 
                     {/* BPM Card */}
-                    <BPMNTSOutcome heading="120" subHeading='BPM' icon="metronome" />
+                    <BPMNTSOutcome
+                        heading={bpm}
+                        subHeading={t("beatsPerMinute")}
+                        icon="metronome"
+                    />
 
                     {/* Time Signature Card */}
-                    <BPMNTSOutcome heading='4/4' subHeading='Time Signature' icon='music' />
+                    <BPMNTSOutcome
+                        heading={timeSignature}
+                        subHeading={t("detectedTimeSignature")}
+                        icon="music"
+                    />
 
                 </View>
 
@@ -66,13 +88,13 @@ export const BPMNTS = ({ onBack, goToHome }: BPMNTSProps) => {
                             />
 
                             <Text className="text-[#A0AAB8] text-xs font-medium">
-                                Analysis Confidence
+                                {t("tempoConfidence")}
                             </Text>
 
                         </View>
 
                         <Text className="text-[#26D995] text-sm font-bold">
-                            92.5%
+                            {tempoConfidence}%
                         </Text>
 
                     </View>
@@ -80,9 +102,25 @@ export const BPMNTS = ({ onBack, goToHome }: BPMNTSProps) => {
                     {/* Confidence Progress */}
                     <View className="h-[5px] w-full rounded-full bg-[#29333E] mt-3 overflow-hidden">
 
-                        <View className="h-full w-[92.5%] bg-[#26D995] rounded-full" />
+                        <View
+                            className="h-full bg-[#26D995] rounded-full"
+                            style={{ width: `${tempoConfidence}%` }}
+                        />
 
                     </View>
+
+                    {meterConfidence > 0 && <View className="mt-4 flex-row items-center justify-between">
+                        <Text className="text-[#A0AAB8] text-xs font-medium">
+                            {t("meterConfidence")}
+                        </Text>
+                        <Text className="text-[#26D995] text-sm font-bold">
+                            {meterConfidence}%
+                        </Text>
+                    </View>}
+
+                    <Text className="mt-4 text-center text-[#8491A1] text-[11px] leading-4">
+                        {t("bpmEstimateNote")}
+                    </Text>
 
                 </View>
 
@@ -98,7 +136,7 @@ export const BPMNTS = ({ onBack, goToHome }: BPMNTSProps) => {
                 />
 
                 <Text className="text-[#0B1712] font-bold text-[15px]">
-                    Try Again
+                    {t("tryAgain")}
                 </Text>
 
             </Pressable>

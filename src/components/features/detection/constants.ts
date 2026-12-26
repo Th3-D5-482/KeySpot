@@ -2,6 +2,8 @@ import type { ChordQuality } from "./types";
 
 export const LISTENING_TIME = 15000;
 
+export const TEMPO_LISTENING_TIME = 15000;
+
 export const REQUESTED_SAMPLE_RATE = 44100;
 
 export const FFT_SIZE = 16384;
