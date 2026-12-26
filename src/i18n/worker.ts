@@ -185,7 +185,7 @@ export default {
       );
     }
 
-    const cacheKey = `catalog-v1:${targetLanguage.toLowerCase()}`;
+    const cacheKey = `catalog-v2:${targetLanguage.toLowerCase()}`;
     try {
       const cached = await env.TRANSLATION_CACHE.get(cacheKey);
       if (cached) {

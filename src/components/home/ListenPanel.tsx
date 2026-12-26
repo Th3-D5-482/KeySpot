@@ -212,7 +212,7 @@ export const ListenPanel = ({
                         </Text>
 
                         <Text className="text-[#0F1117] text-[21px] font-extrabold tracking-tight">
-                          {isKeyDetection ? t("listen") : t("analyze")}
+                          {t("listen")}
                         </Text>
 
                       </View>

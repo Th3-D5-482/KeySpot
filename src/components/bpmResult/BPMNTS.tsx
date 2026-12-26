@@ -31,7 +31,7 @@ export const BPMNTS = ({
         <View className="flex-1 bg-[#0F1117]">
 
             <Header
-                title="Detected Result"
+                title={t("detectedResult")}
                 showBackButton={true}
                 onBackFunction={onBack}
             />
@@ -129,7 +129,13 @@ export const BPMNTS = ({
 
             </View>
 
-            <ResultOptions title='Find the Songs Key' text="Discover the key to play on your instrument" onPress={onFindKey} symbol='source-branch' isFirst={true} />
+            <ResultOptions
+                title={t("findSongsKey")}
+                text={t("discoverKeyForInstrument")}
+                onPress={onFindKey}
+                symbol='source-branch'
+                isFirst={true}
+            />
 
             {/* Try Again Button */}
             <Pressable className="mt-6 h-[54px] rounded-2xl bg-[#26D995] flex-row items-center justify-center gap-2 active:opacity-80" onPress={goToHome}>
