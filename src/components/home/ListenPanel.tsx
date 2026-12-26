@@ -1,5 +1,4 @@
 import { useTranslation } from "@/i18n";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useState } from "react";
 import {
   ActivityIndicator,
@@ -13,7 +12,6 @@ import {
 } from "react-native";
 import { Footer } from "../others/Footer";
 import { Header } from "../others/Header";
-import { AudioSourceSelection } from "./AudioSourceSelection";
 import { ExploreOptions } from "./ExploreOptions";
 type ListenPanelProps = {
   isListening: boolean;
@@ -37,8 +35,6 @@ export const ListenPanel = ({
   secondPulse,
   pulseStyle,
   onBestPlay,
-  isKeyDetection,
-  isBPMNTS,
   funMicrophone,
   funDeviceAudio,
 }: ListenPanelProps) => {
@@ -65,57 +61,12 @@ export const ListenPanel = ({
 
           {/* HEADER */}
           <Header
-            title={t("musicKeyDetector")}
+            title={t("musicAnalysis")}
             showBackButton={false}
           />
 
           {/* MAIN CONTENT */}
           <View className="flex-1">
-
-            {/* AUDIO SOURCE SELECTION */}
-            <View className="mt-2">
-
-              <View className="flex-row items-center justify-between mb-4">
-
-                <View>
-                  <Text className="text-[#F8FAFC] text-[15px] font-bold">
-                    {t("audioSource")}
-                  </Text>
-
-                  <Text className="text-[#8491A5] text-[11px] mt-1">
-                    {t("audioSourceHelp")}
-                  </Text>
-                </View>
-
-                <MaterialCommunityIcons
-                  name="tune-variant"
-                  size={19}
-                  color="#64748B"
-                />
-
-              </View>
-
-              <View className="flex-row gap-3">
-
-                <AudioSourceSelection
-                  title={t("keyDetectionOption")}
-                  description={t("keyDetectionDescription")}
-                  iconName="piano"
-                  selected={isKeyDetection}
-                  onPress={funMicrophone}
-                />
-
-                <AudioSourceSelection
-                  title={t("bpmTimeSignature")}
-                  description={t("bpmTimeSignatureDescription")}
-                  iconName="metronome"
-                  selected={isBPMNTS}
-                  onPress={funDeviceAudio}
-                />
-
-              </View>
-
-            </View>
 
             {/* DETECTOR CARD */}
             <View className="flex-1 rounded-[28px] border border-[#252D3A] bg-[#151922] overflow-hidden mt-5">
@@ -129,11 +80,22 @@ export const ListenPanel = ({
 
                     <View className="w-1.5 h-1.5 rounded-full bg-[#34D399] mr-2" />
 
-                    <Text className="text-[#34D399] text-[10px] font-bold tracking-[1.5px]">
-                      {isKeyDetection
-                        ? t("keyDetectionBadge")
-                        : t("bpmTimeSignatureBadge")}
+                    <Text className="text-[#34D399] text-[10px] font-bold tracking-[1.5px] mr-2">
+                      {t("keyLabel")}
                     </Text>
+
+                    <View className="w-1.5 h-1.5 rounded-full bg-[#34D399] mr-2" />
+
+                    <Text className="text-[#34D399] text-[10px] font-bold tracking-[1.5px] mr-2">
+                      {t("tempoLabel")}
+                    </Text>
+
+                    <View className="w-1.5 h-1.5 rounded-full bg-[#34D399] mr-2" />
+
+                    <Text className="text-[#34D399] text-[10px] font-bold tracking-[1.5px]">
+                      {t("rhythmLabel")}
+                    </Text>
+
 
                   </View>
 
@@ -143,13 +105,11 @@ export const ListenPanel = ({
                 <View className="items-center">
 
                   <Text className="text-[#F8FAFC] text-[30px] font-extrabold tracking-[-1px] text-center">
-                    {isKeyDetection ? t("hearIt") : t("feelIt")}
+                    {t("hearIt")}
                   </Text>
 
                   <Text className="text-[#8491A5] text-[13px] font-medium text-center mt-2 leading-5">
-                    {isKeyDetection
-                      ? t("knowTheKey")
-                      : t("findTempoAndFeelRhythm")}
+                    {t("knowKeyFeelRhythm")}
                   </Text>
 
                 </View>
@@ -233,17 +193,13 @@ export const ListenPanel = ({
                         <View className="w-2 h-2 rounded-full bg-[#34D399] mr-2" />
 
                         <Text className="text-[#34D399] text-[12px] font-bold tracking-wide">
-                            {isBPMNTS
-                              ? t("listeningForRhythm")
-                              : t("listeningForChords")}
+                          {t("listeningForChords")}
                         </Text>
 
                       </View>
 
                       <Text className="text-[#8491A5] text-[12px] text-center mt-2 leading-5">
-                        {isBPMNTS
-                          ? t("keepMusicPlaying")
-                          : t("keepPlaying")}
+                        {t("keepPlaying")}
                       </Text>
 
                     </View>
@@ -255,17 +211,13 @@ export const ListenPanel = ({
                         <View className="w-2 h-2 rounded-full bg-[#34D399] mr-2" />
 
                         <Text className="text-[#E2E8F0] text-[12px] font-bold">
-                          {isKeyDetection
-                            ? t("readyIdentify")
-                            : t("readyAnalyzeRhythm")}
+                          {t("readyAnalyzeMusic")}
                         </Text>
 
                       </View>
 
                       <Text className="text-[#8491A5] text-[12px] text-center mt-2 leading-5 px-2">
-                        {isKeyDetection
-                          ? t("homeDescription")
-                          : t("bpmHomeDescription")}
+                        {t("playSongAnalyzeMusic")}
                       </Text>
 
                     </View>
